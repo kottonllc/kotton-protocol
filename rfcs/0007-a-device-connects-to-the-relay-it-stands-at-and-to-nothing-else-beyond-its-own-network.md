@@ -939,12 +939,15 @@ own setting is open for that contact. Inside the circuit, in the pair's channel,
 opened it, which is the channel's initiator and the one side that asks there (RFC 0005), makes a
 first request that carries no address and asks one thing, whether the path is open. The answer,
 after the one byte every answer begins with, says open or not open, and carries the answering
-device's addresses only where it says open. Only after an answer that says open does the
+device's addresses only where it says open. The device that answers asks a relay what address it
+is seen at only on a first request, and only where its own setting is open for that contact;
+otherwise it answers not open and asks no relay. Only after an answer that says open does the
 initiator ask a relay what address it is seen at, below, so no relay is told of an attempt that
-could not be made; and only then does it make a second request, which carries its own
-addresses. So a device shows its address to no device that has the path off. The addresses a
-device gives are each one that a relay it stands at sees it at, and no address it holds on the
-network it is on, which is not what the person was told is shown.
+could not be made; and only then does it make a second request, which carries its own addresses.
+The answer to the second request is the one byte every answer begins with, and nothing more. So
+a device shows its address to no device that has the path off. The addresses a device gives are
+each one that a relay it stands at sees it at, and no address it holds on the network it is on,
+which is not what the person was told is shown.
 
 What a device does with the addresses it is handed is bounded, and each bound is stated with
 what it rests on. It tries only an address of kind 4, below, of the class reached from anywhere
@@ -954,34 +957,41 @@ no more. To each it sends RFC 0005's first message, under the keys the pair deri
 hour, and nothing else before the handshake completes, at most 5 times to each address and
 within 10 seconds of the answer to its second request, so that what a handed address is sent is
 small, sealed and soon over. The initiator on the direct path is the device that opened the
-circuit, and the handshake that completes is the one it began; the other device sends the same
-first message toward the initiator's addresses, under the same bounds, so that the network it is
-on lets the initiator's through, and that message is answered by nobody. A path that connects is
-used once RFC 0005's handshake has proved, on it, the keys the pair derives for the hour. Where
-none connects they stay on the circuit, which is not a fallback to be found: it is the path
-already made, at relays the two people added. What the standing answer would have moved then
-goes by the circuit, as with nothing set; a share that named this path is not sent by another
-(RFC 0003). A device tries where a share names this path (RFC 0003), and otherwise where what it
-has to hand that contact is more than one frame of the pair's channel holds; it does not try
-for a message. Size chooses the use of a path a person already set, and never sets one.
+circuit, and the handshake that completes is the one it began; the other device sends a first
+message of its own, of the same form and under the same keys and bounds, toward the initiator's
+addresses, so that the network it is on lets the initiator's through, and that message is
+answered by nobody. A path that connects is used once RFC 0005's handshake has proved, on it,
+the keys the pair derives for the hour. Where none connects they stay on the circuit, which is
+not a fallback to be found: it is the path already made, at relays the two people added. What
+the standing answer would have moved then goes by the circuit, as with nothing set; a share that
+named this path is not sent by another (RFC 0003). A device tries where a share names this path
+(RFC 0003), and otherwise where what it has to hand that contact is more than one frame of the
+pair's channel holds; it does not try for a message. Size chooses the use of a path a person
+already set, and never sets one.
 
-No server of anyone else's takes part. A device learns the address it is seen at from a relay
-it stands at, which is handed that address already, and what the relay says of an address it
-says under its key. The device makes an ask of a kind of its own, its kind byte first as any
-ask's is, in a channel, under a tag that lets it stand; the ask carries a value of 32 bytes the
-device drew for it. A path through a network that rewrites addresses is made of datagrams, so
-the device then sends datagrams that bear that value and nothing else, to the address its
-channel is connected to, at the same port; nothing is added to a relay's line or its list for
-it. The relay holds the ask at most 10 seconds and gives its one answer in the channel: the
-address the connection came from and, where a datagram that bears the value arrived, the
-address and port the first such datagram came from. A relay sends no datagram to anyone, passes
-none on, and carries none. A relay whose rule is anyone reads no tag and answers this ask for
-nobody. No relay carries this ask to another: a relay that carries passes on an open and
-nothing else. The value crosses its datagram in the clear, once, so that the datagram the relay
-took was the device's rests on nobody else having sent that value first; what the relay then
-says of it crosses sealed. No address of a device is published under any label, in any note or
-at any relay: the addresses cross sealed in the pair's channel, for one attempt, and neither
-side keeps the other's after it.
+No server of anyone else's takes part. A device learns the address it is seen at from a relay it
+stands at, which is handed that address already, and what the relay says of an address it says
+under its key. The device makes an ask of a kind of its own, its kind byte first as any ask's
+is, in a channel, under a tag that lets it stand; the ask carries a value of 32 bytes the device
+drew for it. A path through a network that rewrites addresses is made of datagrams, so the
+device then sends datagrams that bear that value and nothing else, to the address its channel is
+connected to, at the same port; nothing is added to a relay's line or its list for it. The relay
+holds the ask at most 10 seconds and gives its one answer in the channel, when the first such
+datagram arrives or at 10 seconds: the address the connection came from and, where a datagram
+that bears the value arrived, the address and port the first such datagram came from. A relay
+sends no datagram to anyone, passes none on, and carries none. A relay whose rule is anyone
+reads no tag and answers this ask for nobody. No relay carries this ask to another: a relay that
+carries passes on an open and nothing else. The value crosses its datagram in the clear, once,
+so that the datagram the relay took was the device's rests on nobody else having sent that value
+first; what the relay then says of it crosses sealed. A device gives the address a datagram came
+from only where its host is the host the relay saw the channel's connection come from, which the
+device made itself and the relay says under its key; where the two differ it gives no address
+from that relay. So a value sent on from elsewhere obtains nothing, and one sent from the same
+host is sent by the network the device is on, which is already shown the contact's devices'
+addresses while the path is open. A network that sends datagrams out from another address than
+its streams makes no direct path through that relay. No address of a device is published under
+any label, in any note or at any relay: the addresses cross sealed in the pair's channel, for
+one attempt, and neither side keeps the other's after it.
 
 On the wire this is two kinds of request inside a channel RFC 0005's handshake makes, the
 pair's or, between a person's own devices, theirs; one kind of ask of a relay; and one kind of
@@ -1231,9 +1241,9 @@ answer this page gives is a relay a few people share, run by one of them.
   path open, each time it connects, for ten minutes or until the setting is turned off. The
   contact knows whose device it is: kept, it is where a named person's device has been. The
   network the device is on sees the addresses of the contact's devices. The way back is to turn
-  the setting off for that contact, asking no one, or to put a network of the person's own
-  choosing beneath, so the address shown is that network's; what they were shown they keep. (9)
-  A proxy a person named is handed where their device is beside what it reaches through it: the
+  the setting off for that contact, asking no one, or to put a tunnel that carries the whole
+  machine beneath, so the address shown is that tunnel's; what they were shown they keep. (9) A
+  proxy a person named is handed where their device is beside what it reaches through it: the
   name or address of each machine, times and sizes; of what crosses, a version byte, fresh
   values, lengths and sealed bytes, and nothing it can read of what is sealed; and, with `device
   direct on`, which relays the device reaches, as a rented relay is handed. The way back is to

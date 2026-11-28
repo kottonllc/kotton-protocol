@@ -43,9 +43,11 @@ answer them on its network, and `status` names them at the door's line. A share 
 that shows, which includes that the contact's device, where it is on that network with its own
 door open, learns that the sender is there and tried, whether or not it answers; the recipient's
 door is open to the sender only by the recipient's own act, at a device of theirs. Naming one
-more party while a door is open is the same opening: no new name and no new port, so a listener
-sees nothing but that the opening may last longer. One person cannot open another's door, and a
-sender is told only that no device of the contact's is open to them on this network.
+more party while a door is open is the same opening: no new name and no new port, and the
+announcement lasts until the last party's time ends, while each party's knock is held for that
+party's own ten minutes; so a listener sees nothing but that the opening may last longer. One
+person cannot open another's door, and a sender is told only that no device of the contact's is
+open to them on this network.
 
 **Nothing moves to a local path unasked between people.** To a contact, a delivery goes by the
 local network only where a share names that path, or where `device direct on` is set for that
@@ -80,12 +82,12 @@ device. It cannot tell from an announcement whose door it is, so to each announc
 it sends the knock for that one party and no other; the number of knocks follows what is being
 handed, and never the person's devices or contacts. Opening a door sends no knock. To a datagram
 that bears a knock the door holds and is not a first message the door can open, the door answers
-nothing. A knock crosses in the clear, and whoever heard one may send it again, for the hour it
-was made for and the one after, while that door holds it; what that obtains is what RFC 0005
-gives a first message sent twice. A knock admits nobody. It lets a datagram through to RFC
-0005's handshake, which runs behind it as it runs at a relay: under the keys the pair derives
-for the hour at a contact's door, and under the two devices' keys between a person's own. So
-what is proved on a local path, and to whom, is what is proved on any.
+nothing. A knock crosses in the clear, and whoever heard one may send it again, for as long as
+that door holds it, which is the hour and the one before, as above; what that obtains is what
+RFC 0005 gives a first message sent twice. A knock admits nobody. It lets a datagram through to
+RFC 0005's handshake, which runs behind it as it runs at a relay: under the keys the pair
+derives for the hour at a contact's door, and under the two devices' keys between a person's
+own. So what is proved on a local path, and to whom, is what is proved on any.
 
 - *What a knock rests on.* The exchange is between two lasting keys, in their Montgomery forms,
   as the derivation of a pair's keys for the hour already is, and its output goes into the
@@ -204,7 +206,8 @@ port or a field that would be the same at two openings.
   that the room hears no announcement, which tells each the other's address on a private network
   whether or not they share one and does nothing where no relay is reached; a request the
   sender's device makes that the recipient's person answers at the moment, where a device can
-  draw a prompt, in place of a door opened beforehand; a radio transport; a share to more than
+  draw a prompt, in place of a door opened beforehand; a radio transport; the six works named
+  under *Why*, read as published, and the list held to what they report; a share to more than
   one person, or to a channel, by a named path, and an attachment by one; the value two devices
   derive from the network they are on, and the bytes of an announcement and a knock, which the
   golden encodings fix.
