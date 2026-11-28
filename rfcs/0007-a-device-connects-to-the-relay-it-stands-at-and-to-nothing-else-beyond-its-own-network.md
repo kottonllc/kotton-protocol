@@ -51,10 +51,11 @@ things, relays, vaults and other people's devices, a device opens a connection t
 stands at and to no other beyond its own network. It reaches a door at another relay, a
 contact's or the one its own vault stands at, by asking a relay it stands at to carry a circuit
 there: one hop, through a relay its person chose. The far relay is shown a relay's address and
-no device's. A device resolves no name but that of a relay it stands at. Three things are
-outside this sentence and are not changed by it: how a person's own devices reach each other,
-doors on a local network, and an operator's device reaching the relay or vault it operates, at
-the `host` verbs. One thing sets it aside, the person's own setting, below.
+no device's. A device resolves no name but that of a relay it stands at. A person's own devices
+reach each other as they reach anyone's, through the relays they stand at. Two things are
+outside this sentence and are not changed by it: a door on a local network, which is RFC
+0009's, and an operator's device reaching the relay or vault it operates, at the `host` verbs.
+What sets the sentence aside is a setting of the person's own, below, and nothing else does.
 
 **A person's relays are a set they add to, any number, and one is enough.** A relay is one a
 person rents, runs, or was invited to by whoever does, and they add it by its line. A device
@@ -89,15 +90,21 @@ is one stream, opened outward, and nothing on it needs the device's own address 
 so it runs over any network that carries a stream. A relay carries a stream and no datagram:
 every ask of a relay is made on a stream, a circuit is bytes in order, and nothing a relay
 passes between two connections is a datagram. What a relay is handed as a device's address
-is whatever that network presents. A relay carries only to an address reached from anywhere,
-below, so a relay that answers only on an onion route is stood at by the devices of the person
-who added it and is carried to by no other relay: its person reaches others through it and is
-reached by them only at another relay of their set.
+is whatever that network presents. A relay carries to an address reached from anywhere, and
+to an address of another kind only where its operator said what the relay reaches that kind by,
+below. So a relay that answers only on an onion route is stood at by the devices of the person
+who added it, and is carried to by the relays whose operators named that kind and by no other:
+its person reaches others through it, and is reached there by those contacts whose relays carry
+to it. A tunnel that carries the whole machine is not Kotton's to see, and `status` says
+nothing of it. A proxy that ends TLS on the network a device is on, as a workplace's does, is
+that network: it reads what crosses in the clear, below, and nothing is set for it. A network
+that carries a stream and is reached through a proxy, an onion route or a mixnet among them, is
+reached by the setting that names a proxy, below.
 
-- *Not built.* The reference's device opens that stream itself and has no setting that names a
-  proxy, so it runs beneath a tunnel that carries the whole machine and not yet through a proxy
-  it must be told of. A device set to dial a vault directly reaches it by QUIC, which is
-  datagrams, and an onion route carries none; that is conceded, in Consequences.
+- *Not built.* The setting that names a proxy: the reference's device opens its streams itself
+  and runs beneath a tunnel that carries the whole machine. The stream to a vault a device is
+  set to dial: the reference's device reaches such a vault by QUIC alone. A kind of address for
+  an onion service, and a relay that carries to one.
 
 **A relay answers every ask under its key.** A caller, a device, a vault or a relay carrying for
 one, makes each ask of a relay on a connection of its own, inside a channel the relay keys: the
@@ -471,6 +478,15 @@ necessary, and where a shape does the work no rule is added.
   relay's operator may name addresses outside the class that the relay carries to, which is how
   two relays on one machine or one network meet: in the relay's own configuration, on its
   machine, by address and port; no ask and no `host` verb sets it; and it is empty until named.
+  A relay's operator may name, in the same way, a kind of address the relay carries to and what
+  the relay reaches that kind by: a proxy for an onion route, an interface for an overlay. That
+  too is in the relay's own configuration, on its machine, set by no ask and no `host` verb, and
+  empty until named; the proof of the far relay's key is asked there as for any. This page
+  builds no onion route into a relay: a relay reaches such an address through a proxy its
+  operator runs or named. A kind of address for an onion service is defined by the page that
+  builds one, as a kind is added, above; version 1 defines none. An overlay needs none: its
+  addresses are a host and a port, which an operator already names. A device is not told which
+  kinds its relay carries to: it asks, and not reached is the answer, as for any far relay.
   To any other address the relay opens nothing, and where it opens to no address of a list it
   answers not reached. The registries are those
   RFC 6890 set up; that RFC could not be reached when this page was written and is cited by its
@@ -642,7 +658,8 @@ far relay refused the open; nobody holds the door there; a relay it stands at de
 or is full. `status` shows the same for what is waiting. What is waiting stays in the outbox and
 is tried again. A person none of whose relays answers sends nothing beyond their network until
 one returns or they add another, which is `host relay add` and a reach note their devices sign
-again, asking no one. Nothing falls back to a direct dial by itself.
+again, asking no one. Nothing falls back to a direct dial by itself, or to any path a setting
+below opens.
 
 - *Not built.* The carry. The reference makes a delivery on every path at once, each relay in
   the note and the device's own, by opening each itself; it keeps one copy by the envelope's key
@@ -722,10 +739,10 @@ off it. Pairing by invitation onto one relay stays, for people who mean to share
 vault stands at the relay its operator told it, and its line names that relay by key and
 addresses. It holds a door there for each device its tenants' logs name, under the label the
 pair derives for the hour, and a device opens that door, through a relay it stands at where the
-relay is another, and runs RFC 0005's handshake with the vault inside. A device takes no other
-path to a vault: no direct connection, no hole punch and no TURN relay, and it publishes its
-address under no label a vault derives. So a vault learns who and never where, and a relay
-learns where and never who.
+relay is another, and runs RFC 0005's handshake with the vault inside. With nothing set a device
+takes no other path to a vault: no direct connection, no hole punch and no TURN relay, and it
+publishes its address under no label a vault derives. So a vault learns who and never where, and
+a relay learns where and never who.
 
 - *The first knock.* A device enrolling a vault by its invite meets it as first contact meets,
   at a door the invite's code derives, at the relay the invite names. A device the vault has not
@@ -774,9 +791,137 @@ it is on. A device that stands at no relay reaches nobody beyond its network wit
 says so, naming `host relay add` and the setting, when a person asks it to. With it on and no
 relay, a device sends, and is reached only on a local network.
 
+**Every path is available, and the one that shows nothing is the default.** No path the internet
+offers between two parties is refused because it is not the default. With nothing set, no
+machine the person did not choose is shown where their device is: that is this page's first
+sentence, and every row of the first table below. A path that shows a device's address, or a
+relay's, to a party the person did not choose is the person's setting, for each device, off
+until set. So is a path that shows a device's address to a contact: a contact is a person the
+device's owner chose, and knows whose device it is, so what the path makes is who beside where.
+What a setting shows, and to whom, is said before it is set, and `status` says it at every
+showing for as long as it is on. Nothing moves onto such a path by itself: no failure, no size
+and no delay sets one, and what does not go by the default waits, as above. A path a relay's
+operator must open is the operator's setting, in the relay's own configuration, empty until
+named. The network beneath a device is the person's to choose and is no setting of Kotton's,
+but where Kotton must be told of it, which is a proxy, below.
+
+What is declined is not a path. Four things asked of a design that carries everything are an
+authority or a directory, and each is declined by the sentence that declines it, with the
+nearest thing that keeps the bar beside it. Relays that have standing with each other are
+declined under "The far relay admits the open as it admits any"; in their place is the carry,
+to any machine that proves the key named. A route the protocol picks needs relays to pick from,
+and a list of relays is declined by the same sentence; in its place are the network beneath,
+which is the person's, and the relays they added. A topic kept at a relay, or a buffer, is a
+list of who is in it or of what waits for whom, at a party that needs neither to carry, and
+principles VII and X decline it; in its place a copy goes to each member from the sender's own
+device, and what waits, waits at the person's own vault and in their own outbox. A relay nobody
+added, found by a default or a directory, and a front the protocol picks for a relay, are
+declined under "What a relay may refuse"; in their place is `host relay add`.
+
+- *What it costs.* No relay a new person finds without being told, no route chosen for them,
+  and no group larger than a sender's own line will carry: a large channel is sent once for
+  each member.
+
+**A path between two people's devices is each person's setting, for each contact, and is made
+through the circuit they have.** `device direct off|10m|on <contact>` says whether this device
+connects with that contact's devices, and is connected to by them, with no relay between. It
+has three answers, and off is where it starts. `10m` ends by itself after ten minutes, is kept
+in memory only and ends with a restart, so nothing of it is written down. `on` stands until the
+person sets it off. Before either is set the person is told what it shows: that contact's
+devices see the address this device connects from, each time it does, and a contact who keeps
+it holds where this device has been; and the network this device is on sees their devices'
+addresses. `status` says it at every showing while it is open, with the minutes left. The
+setting does nothing until a device of the contact's has `10m` or `on` for this person, by that
+person's own act at that device. No one opens it for another, and a device is told only that
+no device of the contact's has the path open, and never which answer the contact gave. A
+person's own devices take the same setting, naming the device, off until set and set at each:
+the network each is on is shown the other's address.
+
+The circuit comes first and stays. The two devices meet as they do with nothing set, at the
+pair's door, through the relays they stand at. Inside that circuit, in the pair's channel, each
+tells the other the addresses it may be reached at for this attempt: each one that a relay it
+stands at sees it at, and no address it holds on the network it is on, which is not what the
+person was told is shown. Each tries the other's, and a path that connects is used once RFC
+0005's handshake has proved, on it, the keys the pair derives for the hour. Where none connects
+they stay on the circuit, which is not a fallback to be found: it is the path already made, at
+relays the two people added. What the standing answer would have moved then goes by the circuit,
+as with nothing set; a share that named this path is not sent by another (RFC 0003). A device
+tries where a share names this path (RFC 0003), and otherwise where what it has to hand that
+contact is more than one frame of the pair's channel holds; it does not try for a message.
+
+No server of anyone else's takes part. A device learns the address it is seen at from a relay
+it stands at, which is handed that address already: it asks, in a channel, under a tag that
+lets it stand, and the answer says the address that connection came from. A relay whose rule is
+anyone reads no tag and answers this ask for nobody. A path through a network that rewrites
+addresses is made of datagrams, so the answer also carries a value, drawn fresh, good for one
+datagram and for 10 seconds; to a datagram that bears it the relay answers, once, the address
+and port that datagram came from, and to any other datagram it answers nothing. A relay passes
+no datagram on, and carries none. No address of a device is published under any label, in any
+note or at any relay: the addresses cross sealed in the pair's channel, for one attempt, and
+neither side keeps the other's after it.
+
+On the wire this is one kind of request inside the pair's channel, which carries addresses
+written as a relay's are, a kind and its bytes, in kinds defined with the request, and one kind
+of ask of a relay. Each is added as VERSIONING.md has a request added. A device that does not
+know the request answers not known (RFC 0005), a contact's device that has not opened the path
+answers that it is not open, and a relay that does not know the ask answers not admitted; on
+any of the three the two devices stay on the circuit, and the person is told that the path is
+not open there. The value a relay hands, and the address a datagram is answered with, cross
+that datagram in the clear: a value used once, and an address the datagram itself bears.
+
+- *What it shows, and whose.* With nothing set no party holds who beside where but one
+  landlord who runs both a person's relay and their vault. With this set, a contact holds
+  both: they know the person and are shown the device's address. It is in the hands of a
+  person the device's owner chose and set this for, each side owns its copy (principle V), and
+  it is at no operator, so principle VII is not reached. One address shown once is an
+  observation; the standing answer is a history of where a device has been, in a contact's
+  hands. That is why the timed answer exists and is the one a share opens: a person who wants
+  the path for one file is not asked for the second to get the first.
+- *Not built.* Any of it. It follows the first release, and RFC 0003 marks each verb.
+
+**What must arrive in time rides a stream, and datagrams ride a direct path.** A call, or
+anything else where a late byte is worth less than a lost one, rides a circuit's stream with
+nothing set. It works wherever a stream does, on every network the default runs over, and on a
+network that loses packets a person notices it as delay, since a stream waits for what was
+lost. Datagrams are carried on a direct path between two people's devices, the one above, and
+on no other: each is sealed under the keys RFC 0005's handshake made for that path, and how is
+RFC 0005's to say when one is built; the handshake's frames do not change. A person who wants a
+call without that delay sets the path, and is told what it shows as for any use of it. A call
+among more than two is each pair's path, as a channel copy goes to each member: nothing mixes
+and nothing forwards. A vault a device is set to dial keeps QUIC and gains a stream, below, and
+no datagram is carried to it but QUIC's own.
+
+- *Not built.* Datagrams on a direct path, which follow the first release with the path. What
+  must arrive in time is not in the test of the release.
+
+**A device may be told of a proxy, and reaches a vault it dials by a stream.** `device proxy
+<address>` names a SOCKS or an HTTP proxy for this device's connections beyond its own network:
+the leg to each relay it stands at, and what `device direct` dials, a relay or a vault. `device
+proxy off` names none, and none is named until the person names one. It is the person's
+setting, for each device. Before it is set the person is told what it shows: the proxy is
+handed the address this device connects from beside the address of each machine the device
+reaches through it, with times and sizes, and nothing it can read of what is sealed; and each
+of those machines is handed the proxy's address and not the device's. `status` says it at
+every showing. A proxy that asks a name and a password is given them from the device's own
+settings, and nothing of either crosses to a relay. While a proxy is named the device opens no
+connection beyond its own network but through it: a setting that needs a path the proxy does
+not carry, a direct path between two people's devices among them, says so and does nothing,
+and does not go round the proxy. A device set to dial a vault reaches it by QUIC where
+datagrams pass and, where they do not, a proxy or an onion route among the cases, by the stream
+RFC 0005 names; the handshake inside is the same, and the vault is shown no more by the one
+than by the other.
+
+- *What it shows, and whose.* A proxy is a party the person named, and holds a record only as
+  that party keeps one. With `device direct on` through a proxy, no relay a person rents is
+  handed where they reach, and each far relay is handed the proxy's address: it is a way back
+  from the first concession, in Consequences.
+- *Not built.* The setting and the stream. Neither changes a byte a relay or a vault reads, and
+  each follows the first release.
+
 **What each party holds, what it could become, and whose.** Over months, under this page, with
-the setting to dial directly off. The question of each row is the one this project asks of any
-surface: does what is held there compose into a record, and whose would it be?
+nothing set; what a setting adds is the second table. The question of each row is the one this
+project asks of any surface: does what is held there compose into a record, and whose would it
+be?
 
 | Party | Is handed | Of that, what lasts | What it could compose, and whose |
 |---|---|---|---|
@@ -790,6 +935,19 @@ surface: does what is held there compose into a record, and whose would it be?
 | One landlord running a relay a person stands at and their vault | the second row and the person's own vault's, together | the identity, and the relays it reaches | who the person is beside which relays they reach and are reached from, and when |
 | The network a device is on | one remote address at a time for each relay the device stands at, one of those the relay's line names; when and how much, and how many connections the device holds there, one for each door it stands at, a number that follows its contacts | those addresses | nothing of whom the person reaches |
 | A listener between two relays | the two relays' addresses, when and how much | both addresses | where each relay carries one person, that those two people's relays speak |
+
+With a setting on, what it adds, and to whom:
+
+| Party | Is handed | Of that, what lasts | What it could compose, and whose |
+|---|---|---|---|
+| A contact a device is set to reach directly, and each device of theirs that has the path open | the address this device connects from, each time it connects on that path, when and how much | what they keep | where a named person's device has been, for ten minutes or for as long as the setting stood; in the hands of a person its owner chose and set this for, who owns their copy (principle V); at no operator |
+| The network a device is on, while that path is open | the addresses of the contact's devices it connects with, and the datagrams between | those addresses | that this device speaks with those addresses; whom, where an address stands for a person |
+| A relay a device stands at, while that path is open | that the device asked what address it is seen at, and when; one datagram from it | nothing the rows above do not hold | that a direct path was tried, and not with whom |
+| A proxy a person named | the address the device connects from beside the address of each machine it reaches through it, when and how much; of what crosses, what the network a device is on is shown | both addresses | one address beside the relays that device stands at and, with `device direct on`, each far relay and vault it reaches: a record at a party the person named and replaces asking no one |
+| A relay or a vault reached through a proxy | the proxy's address in place of the device's | that address | what its own row says, of the proxy's address |
+| A relay that carries to a kind of address its operator named | the far relay's address of that kind, as it is handed any far relay's | that address and the far relay's key | what its own row says |
+| A relay reached at an address that is not reached from anywhere | no address of the relay that carried | nothing | nothing of who reaches it |
+| What a relay's operator put in front of a relay or beneath it, a content network among them | the address of every device that stands at that relay, when and how much, at every relay it fronts | those addresses | who stands at which relay and from where, at a party no person there chose and no person there can see; inside the first concession |
 
 Each party holds something lasting only as an address or a relay's key. The join keys the design
 removes are two: the device's address at every relay the person did not choose, and, at a relay
@@ -867,7 +1025,7 @@ answer this page gives is a relay a few people share, run by one of them.
   party they chose and leave asking no one. What a person's own relays are handed then turns on
   that person's choices. What is handed about a relay they stand at, its address, goes to the
   relays their contacts chose.
-- **Seven concessions, each with its way back, on the concessions page in this pull request.**
+- **Nine concessions, each with its way back, on the concessions page in this pull request.**
   (1) A relay a person rents and stands at is handed which relays that person's device reaches,
   with times and sizes, beside the address the device connects from: no content and no identity.
   What lasts of it is the device's address and the far relays' addresses and keys. If its
@@ -885,31 +1043,41 @@ answer this page gives is a relay a few people share, run by one of them.
   the carry: it is to run the relay, or to set the device to dial directly over a network of the
   person's own choosing beneath, so that no relay they rent is handed where they reach and each
   far relay is handed that network's address. This protocol builds no hop of its own for it;
-  what it leaves open is the setting that names a proxy for a device's connections. This is what
-  a person has with one rented relay and no more said, and `status` says it. (2) A relay one
-  person alone stands at is that person's address at every relay their contacts stand at: one
-  lasting address, the relay's and no device's, and where the relay is kept at home, the home's.
-  The way back is to stand at a relay others stand at too, which asks whoever runs it, and to
-  remove the relay they stand at alone: a delivery goes by every relay a person stands at, so a
-  relay kept is a relay still handed on. (3) Those admitted to a relay share a key, so one
-  person is removed by a key rotated for all; the seam is a token of admission that cannot be
-  linked, which is not designed. (4) A vault's door for the hour is a label whoever holds the
+  the setting that names a proxy is how a device is told of one. What a rented relay's operator
+  puts in front of the relay or beneath it, a content network among them, is handed the same
+  addresses, times and sizes; the protocol cannot show a person what stands there, since
+  nothing a relay sends says what carried it, and it is part of what renting concedes. This is
+  what a person has with one rented relay and no more said, and `status` says it. (2) A relay
+  one person alone stands at is that person's address at every relay their contacts stand at:
+  one lasting address, the relay's and no device's, and where the relay is kept at home, the
+  home's. The way back is to stand at a relay others stand at too, which asks whoever runs it,
+  and to remove the relay they stand at alone: a delivery goes by every relay a person stands
+  at, so a relay kept is a relay still handed on. (3) Those admitted to a relay share a key, so
+  one person is removed by a key rotated for all; the seam is a token of admission that cannot
+  be linked, which is not designed. (4) A vault's door for the hour is a label whoever holds the
   vault's line can make, so a relay admits to it any such holder its rule lets stand; the seam
   is a label only the vault can stand under, a key blinded for each hour, which is not designed.
-  (5) A device set to dial a vault directly reaches it by datagrams, which an onion route does
-  not carry, so that setting and such a route are not used together; the seam is the stream RFC
-  0005 already names for a vault that cannot accept QUIC. And a relay that answers only on an
-  onion route is carried to by no other relay; no seam is sought, since its person adds another
-  relay to be reached at. (6) The network a device is on is shown how many doors the device
-  holds, a count that follows its contacts; the seam is a reservation that carries many labels
-  on one connection, which is not built. (7) A carried open is sealed under a fresh value of the
-  far relay that the relay carrying it reports. Reported truly, nothing a carrying relay kept is
-  opened by the far relay's key, should that key later be taken. Reported otherwise, the far
-  relay refused that open, and the relay that reported would read that open's two labels with
-  that key; and at first contact, where a device holds no key for the far relay, it seals to the
-  key its relay reports. The seam is a channel of the device's own to the far relay, made
-  through the relay that carries, in which the far relay proves its fresh value to the device;
-  it costs an exchange more on every open and is not built.
+  (5) A relay that answers only at an address that is not reached from anywhere, an onion
+  route's among them, is carried to only by a relay whose operator named that kind of address,
+  so its person is reached there by some contacts and not by others; the way back is to add
+  another relay to be reached at. A device set to dial a vault directly is no longer among the
+  concessions: it reaches the vault by a stream where datagrams do not pass. (6) The network a
+  device is on is shown how many doors the device holds, a count that follows its contacts; the
+  seam is a reservation that carries many labels on one connection, which is not built. (7) A
+  carried open is sealed under a fresh value of the far relay that the relay carrying it
+  reports. Reported truly, nothing a carrying relay kept is opened by the far relay's key,
+  should that key later be taken. Reported otherwise, the far relay refused that open, and the
+  relay that reported would read that open's two labels with that key; and at first contact,
+  where a device holds no key for the far relay, it seals to the key its relay reports. The seam
+  is a channel of the device's own to the far relay, made through the relay that carries, in
+  which the far relay proves its fresh value to the device; it costs an exchange more on every
+  open and is not built. (8) A contact a person set a device to reach directly is shown where
+  that device connects from, each time it connects, for ten minutes or until the setting is
+  turned off, and the contact knows whose device it is. The way back is to turn the setting off
+  for that contact, asking no one; what they were shown they keep. (9) A proxy a person named is
+  handed where their device is beside what it reaches through it: addresses, times and sizes,
+  and nothing it can read of what is sealed. The way back is to name another, or none, asking no
+  one.
 - **`status` names each relay a person has, what is held there, and which relay said what.** Of
   a relay the person operates it says the record of where they reach is on their own machine. Of
   a relay they rent it says that where the device is and which relays it reaches are held there,
@@ -939,7 +1107,11 @@ answer this page gives is a relay a few people share, run by one of them.
   between a device and its vault, so a large drive moves at the speed of the slowest relay on
   the way; the way back is the person's setting. A message that does not go says which relay did
   not reach the far one and not why. A person removed from a relay is removed by a key rotated
-  for everyone there. Nothing else differs from a product that connects to its provider.
+  for everyone there. A call, with nothing set, rides a stream, and on a network that loses
+  packets it is delayed where a product that sends media through its provider's server is not;
+  the way to a call without that delay is the setting that shows a contact where the device
+  is. That is the one place where the default is noticed for what it is, and it is said here.
+  Nothing else differs from a product that connects to its provider.
 - **A second pattern, beside RFC 0005's.** The relay's channel is not the handshake that admits
   a device: it has no static key on the caller's side and admits nobody. It exists so that a
   relay's key is proved without a signature and what is asked of a relay crosses sealed, on a
@@ -953,6 +1125,12 @@ answer this page gives is a relay a few people share, run by one of them.
 - **A hosted vault that cannot hold a connection open to a relay** cannot stand at one, and is
   then reached only by a device its person set to dial it. What such a vault does instead is the
   adapter's RFC's to say.
+- **A path that is not the default has a standing, and a person is told what it shows.** RFC
+  0003 gains `device direct off|10m|on <contact>`, `device proxy`, the path a share is made by,
+  and what `status` says of each, every one of them following the first release. RFC 0005's
+  sentence on the stream to a vault is corrected, the threat model gains a section for a contact
+  reached directly and one for a proxy, and the concessions page its rows. A door on a local
+  network is RFC 0009's.
 - **RFC 0003 is amended in this pull request:** `host relay add|remove` in place of
   `set|clear`, with its row in the table of renamed verbs, `contact pair` and `contact join`,
   `device direct`, what `host relay invite` hands, `status`, the test of the release, in which
@@ -970,36 +1148,45 @@ answer this page gives is a relay a few people share, run by one of them.
 - **Built in what order.** The wire carries the whole of this page from the first tag: a list of
   relays in a note, each with its list of addresses, an address that says its kind, the answer
   to a version, the carry, the seal of an open, and a delivery's id. The reference may build
-  the smallest set first, one relay stood at. A device at a rented relay reaches across relays
-  by the carry as a device at its person's own does.
+  the smallest set first, one relay stood at. Of the settings, the first release builds `device
+  direct on` and `device direct on <vault>`; the others follow it. A device at a rented relay
+  reaches across relays by the carry as a device at its person's own does.
 - **An open is sealed from the first tag.** The seal is how an open is made, so it is the first
   version's shape: the channel's version is 1 with it, no open is made unsealed under any
   version, and no relay reads one. A relay that carries is handed which relay and nothing that
   names a door. On that surface this page does what the design read under Prior art does, which
   seals a sender's command to the destination router, short of what (7) concedes; on which
   relays are handed which addresses the two were already the same. What stays conceded is in the
-  seven above: a relay a device stands at is handed the far relays it carries to, with times and
-  sizes; the relay that admits an open is handed its two labels and the address of the relay
-  that carried it; and a relay one person alone stands at is that person's address at every
-  relay their contacts stand at.
+  concessions above: a relay a device stands at is handed the far relays it carries to, with
+  times and sizes; the relay that admits an open is handed its two labels and the address of the
+  relay that carried it; and a relay one person alone stands at is that person's address at
+  every relay their contacts stand at.
 - **Left open,** each a follow-up and not a reason to wait: whether a person may say which relay
-  of a set carries what; a setting that names a proxy for the leg to a relay, and for a device
-  set to dial directly; whether the far relay's answer to a carried open is sealed to the
+  of a set carries what; whether the far relay's answer to a carried open is sealed to the
   device, so that a relay that carries reads whether it joined and nothing else; a channel of
   the device's own to the far relay through the relay that carries; relays that prove themselves
-  to each other, which this page sets aside for the reason given; how a person's own devices
-  reach each other, and doors on a local network; reaching someone new without a spoken code;
+  to each other, which this page sets aside for the reason given; the door two of a
+  person's own devices meet at, at the relays they stand at; a circuit in which a relay passes
+  datagrams between two legs, so that a call has the default's property with no delay from a
+  stream, which gives a relay a port for datagrams and lets it tell a call from everything else
+  it carries, and so is a row and a page of its own; a second hop that a person names from the
+  relays they added, so that no one relay holds both where they are and where they reach; an
+  offer that crosses the pair's channel and is answered at the moment, in place of a path
+  opened beforehand; whether one note sets an address reached from anywhere beside one that is
+  not, under one key, which tells whoever holds the note that the two are one relay and is the
+  person's to decide when they add the relay by its line; reaching someone new without a spoken
+  code;
   what a vault that holds doors learns, and removing a contact (#66); padding and timing across
   relays, which the threat model names as not covered; a label for a vault's door that only the
   vault can stand under; a vault standing at more than one relay; a reservation that carries
   many labels on one connection; whether the tag at an open guards anything the door's label
   does not; how a holder shows it still stands on a channel that is idle; a person's relay for
   each person on a machine two people share; the resolver a carrying relay asks for a far
-  relay's name, a party that has no row yet; the bytes of the asks and answers, which the golden
-  encodings fix, with the bound on a list of addresses; how a vault's own address is written,
-  for a device set to dial it; whether a relay says, inside a channel's answer, the address it
-  announces, which the signed answer carried; a token of admission that cannot be linked, in
-  place of a key shared by those admitted.
+  relay's name, or a proxy for any, a party that has no row yet; the bytes of the asks and
+  answers, which the golden encodings fix, with the bound on a list of addresses; how a vault's
+  own address is written, for a device set to dial it; whether a relay says, inside a channel's
+  answer, the address it announces, which the signed answer carried; a token of admission that
+  cannot be linked, in place of a key shared by those admitted.
 
 ## Prior art
 
@@ -1117,6 +1304,9 @@ reached when this page was written, the entry says so and asserts nothing.
   key, a label and the signature of an open are a key and a signature by its rule. The processes
   page's row for the relay changes when the system does. It ships in the minor version that
   names this RFC.
+- `kotton-relay`, following the first release: a kind of address its operator named and what
+  reaches it, in its configuration and set by no ask; the ask to be told the address a caller
+  is seen at, with its one datagram.
 - `kotton-relay`: the relay's channel on one route for every ask, a reservation and a holder's
   coming among them, and a key that signs nothing; the byte it answers a version with, and not
   admitted to an ask of a kind it does not know; each address of a list tried, one kept; no
@@ -1136,7 +1326,10 @@ reached when this page was written, the entry says so and asserts nothing.
   key; a device's delivery, first contact and path to a vault through a relay it stands at;
   every open sealed to the relay that admits it; each failure said by name, a far relay's as the
   word of the relay that carried; a vault's door for the hour, and no address published for a
-  vault; the setting to dial directly; the reach note handing the key that opens. Done when it
+  vault; the setting to dial directly; the reach note handing the key that opens. Following the
+  first release: the path between two people's devices, with its three answers and its request
+  in the pair's channel; the proxy; the stream to a vault a device is set to dial; datagrams on
+  a direct path. Done when it
   includes the same run, in which the device holds one remote address for each relay it stands
   at, and the test of the release as amended; and, following it, when a device stands at two
   relays, a run in which a delivery goes by both and the recipient files one copy.
@@ -1147,6 +1340,7 @@ reached when this page was written, the entry says so and asserts nothing.
   pair` shows the relay beside the code,
   `contact join --relay`, `device direct`, and `status` names each relay, what is held there,
   which relay said what of which far relay and since when, of a delivery which path was signed
-  for, the setting and each failure.
+  for, the setting and each failure. Following the first release: `device direct off|10m|on
+  <contact>` and `device proxy`, each saying what it shows before it is set and at `status`.
 - `kotton-dist`: the test of the release, with each person at their own relay.
 - `kotton-gateway`, `kotton-portal`: nothing.

@@ -102,7 +102,9 @@ QUIC, and on a relay's circuit an open tells the one who opens it that a reserva
 
 **A transport carries bytes.** QUIC, a relay's circuit, whether one relay carries it or two
 (RFC 0007), a WebSocket to a vault that cannot
-accept QUIC, and a link such as Bluetooth each carry the same frames. On the QUIC path the
+accept QUIC, or from a device set to dial a vault where datagrams do not pass (RFC 0007), a
+path between two people's devices that a person set (RFC 0007), a door on a local network (RFC
+0009), and a link such as Bluetooth each carry the same frames. On the QUIC path the
 frames are one stream, and TLS still runs beneath, as QUIC requires, with a certificate made for
 the connection and checked by nobody, no protocol name and no ticket: it carries no identity and
 proves nothing. Pairing's socket presents such a certificate too, and the key each side of a
@@ -448,7 +450,8 @@ made there by a device that holds the withdrawal.
   what a drive keeps of what a device wrote while an event that admitted it stood and was then
   replaced; how a contest window bears on a recovery rotation's reset of the devices; a device
   whose admission lies more than 64 events past a drive's log and has no other device to go
-  first; how a drive's own key is replaced; rekeying a channel that stays up; padding and
+  first; how a drive's own key is replaced; rekeying a channel that stays up; how a
+  datagram on a direct path is sealed under what the handshake yields (RFC 0007); padding and
   timing, which the threat model names as not covered; whether a responder should remember first
   messages so a recording tells nothing; a witness or a standing that expires, should the wait
   above prove too long; who besides the first device may sign for the identity, each by a key a
