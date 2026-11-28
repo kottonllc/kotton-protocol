@@ -28,7 +28,7 @@ that RFC lands.
 By design (RFC 0007) learns: handles, bytes and timing; which handles are awake; the address
 each device and vault that stands at it connects from, and which of its admission keys made each
 tag; for each circuit one of those devices asks it to carry to another relay, that relay's key
-and address, when and how much, a sealed open and the kind of its answer, and nothing that names
+and addresses, when and how much, a sealed open and its answer's kind, and nothing that names
 a door there; and of a circuit that arrives from another relay, that relay's address and no
 device's. Can tell that a node which holds many doors at the end of many busy circuits is likely
 a vault, and, where it holds a vault's line, which door is that vault's and so the vault's key.
