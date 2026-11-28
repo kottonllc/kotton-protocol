@@ -7,8 +7,9 @@ and not by design," it says so.
 
 Learns: that a tenant exists and under which operator key; the tenant's identity, as its key
 log, which the vault holds from enrolment, and the keys of the tenant's devices it was told of;
-the name the device that paired it gave itself, and the copy sealed under the tenant's recovery
-phrase where there is one, which no key of the vault opens (RFC 0008);
+the copy sealed under the tenant's recovery phrase where there is one, which no key of the vault
+opens, and the identity's signature and the pairing device's signature over the values of the
+one ceremony that paired it (RFC 0008);
 how many trees it keeps for them, the size of each, and when one appears or leaves; when those
 bytes change; and
 which packs are read and written and when; and which of the tenant's devices is moving or making
@@ -23,7 +24,9 @@ oblivious access are the known answers and are not built. By design (RFC 0007) a
 reached at the relay it stands at and learns no address a device connects from, but for a device
 whose person set it to dial that vault directly. Today a device dials a vault's address before
 it tries a relay's circuit, so the vault learns that address, until the reference's issue under
-that RFC lands.
+that RFC lands. By design (RFC 0008) the device that pairs a vault sends it no name, no relay
+and no listening address. Today it sends all three, until the reference's issue under that RFC
+lands.
 
 ## A relay's operator
 
@@ -87,6 +90,22 @@ rent the vault elsewhere and move, which needs the first landlord to serve while
 and nothing else; a device of yours that keeps the drive whole cannot feed the move instead
 today, and should.
 
+## One who runs a gateway
+
+Is shown at pairing (RFC 0008): the identity's key, which every landlord of that person's vaults
+holds too, so the two can join what they hold by it; the text the pairing device chose to name
+whom the gateway serves, which may be a name; that device's name, its key and the relay it
+stands at. Holds the identity's signature and that device's signature over the values of the one
+ceremony that paired it. Is handed no log, no share and no key that opens anything. What it sees
+of what it carries afterwards is not yet in this model.
+
+## One who keeps a co-signer
+
+Is shown at pairing (RFC 0008): the identity's key and its log; its share of the identity's key,
+and no data key; the pairing device's name, its key, the relay it stands at and the address it
+listens at. Holds the identity's signature and that device's signature over the values of the
+one ceremony that paired it. What it sees when it is asked to sign is not yet in this model.
+
 ## An app
 
 Reaches what it was granted and nothing else, and has no network. Can draw inside its own window
@@ -144,8 +163,8 @@ another, and neither recovery unpairs the other's devices at a node. The rotatio
 signed, for any node or contact it reaches; nothing yet shows it to you, refuses a device it
 rotated away from, or lets you contest it, and the contest window the event carries is not
 enforced. So guard the phrase as the identity itself, not as a password: keep it in a drawer.
-Pairing never carries the seed or an unwrapped key on the wire, so a recording of a ceremony
-does not yield it.
+Pairing carries no seed, and no key but under a seal made for the one ceremony (RFC 0008), so a
+recording of a ceremony does not yield it.
 
 ## The inference engine
 
