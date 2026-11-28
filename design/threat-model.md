@@ -7,6 +7,8 @@ and not by design," it says so.
 
 Learns: that a tenant exists and under which operator key; the tenant's identity, as its key
 log, which the vault holds from enrolment, and the keys of the tenant's devices it was told of;
+the name the device that paired it gave itself, and the copy sealed under the tenant's recovery
+phrase where there is one, which no key of the vault opens (RFC 0008);
 how many trees it keeps for them, the size of each, and when one appears or leaves; when those
 bytes change; and
 which packs are read and written and when; and which of the tenant's devices is moving or making

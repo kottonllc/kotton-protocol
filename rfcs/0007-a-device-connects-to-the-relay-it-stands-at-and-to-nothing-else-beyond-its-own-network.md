@@ -478,7 +478,7 @@ rule.
 - *The first frame's wait.* It is the door's holder's, counted from when it accepts the circuit,
   and the delay of a relay that carries falls inside it.
 
-The ceremony of pairing keeps its own frames and its own version, as RFC 0005 left them, and
+The ceremony of pairing keeps its own frames and its own version, which RFC 0008 states, and
 they cross two relays as they cross one.
 
 **What crosses in the clear.** Between a device or a vault and its relay, standing, coming,

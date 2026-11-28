@@ -435,10 +435,9 @@ made there by a device that holds the withdrawal.
   messages so a recording tells nothing; a witness or a standing that expires, should the wait
   above prove too long; who besides the first device may sign for the identity, each by a key a
   holder can check from what an event's digest covers; how the pairing of a gateway or a
-  co-signer, and its end, reach the person's other devices; a version for the pairing payload,
-  which #12 asked of this page and which is pairing's to state; and a log for each holder, with
-  what a device gives a contact of the log, whether a key is ever shown to a holder under a
-  root, and whether a root should hide the count from one who is shown a path.
+  co-signer, and its end, reach the person's other devices; and a log for each holder, with what
+  a device gives a contact of the log, whether a key is ever shown to a holder under a root, and
+  whether a root should hide the count from one who is shown a path.
 
 ## Reaches
 
