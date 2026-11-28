@@ -96,15 +96,23 @@ Is shown at pairing (RFC 0008): the identity's key, which every landlord of that
 holds too, so the two can join what they hold by it; the text the pairing device chose to name
 whom the gateway serves, which may be a name; that device's name, its key and the relay it
 stands at. Holds the identity's signature and that device's signature over the values of the one
-ceremony that paired it. Is handed no log, no share and no key that opens anything. What it sees
-of what it carries afterwards is not yet in this model.
+ceremony that paired it. Is handed no log, no share and no key that opens anything. A gateway
+reached over a relay's circuit sees no address of the device. A direct transport, which RFC 0007
+allows on the device's own network or where its person set it to dial directly, shows it the
+address the device connects from. By design (RFC 0008) the device that pairs a gateway sends it
+no listening address. Today it sends one, until the reference's issue under that RFC lands. What
+it sees of what it carries afterwards is not yet in this model.
 
 ## One who keeps a co-signer
 
-Is shown at pairing (RFC 0008): the identity's key and its log; its share of the identity's key,
-and no data key; the pairing device's name, its key, the relay it stands at and the address it
-listens at. Holds the identity's signature and that device's signature over the values of the
-one ceremony that paired it. What it sees when it is asked to sign is not yet in this model.
+Is shown at pairing (RFC 0008): the identity's key, which every landlord of that person's vaults
+holds too, so the two can join what they hold by it, and its log; its share of the identity's
+key, and no data key; the pairing device's name, its key, the relay it stands at and the address
+it listens at. Holds the identity's signature and that device's signature over the values of the
+one ceremony that paired it. A co-signer reached over a relay's circuit sees no address of the
+device. A direct transport, which RFC 0007 allows on the device's own network or where its
+person set it to dial directly, shows it the address the device connects from. What it sees when
+it is asked to sign is not yet in this model.
 
 ## An app
 
@@ -130,10 +138,11 @@ member removed from a channel cannot open the next epoch.
 
 ## A remote caller
 
-Reaches a gateway that holds no user key and no persistent state, and from there only the
-verbs its trust tier allows; no remote caller reaches a local-tier verb. A browser is trusted
-as far as its vendor and its extensions are, and the Kotton client running in it is not: the
-browser is the concession for a person who has not installed Kotton.
+Reaches a gateway that holds no key that opens anything, and keeps of a person only what the row
+for one who runs a gateway lists, and from there only the verbs its trust tier allows; no remote
+caller reaches a local-tier verb. A browser is trusted as far as its vendor and its extensions
+are, and the Kotton client running in it is not: the browser is the concession for a person who
+has not installed Kotton.
 
 ## Someone with your device
 

@@ -54,7 +54,8 @@ object. A member this page gives is present, but where this page says it may be 
 this page gives an object's members and no more, a reader ignores a member it does not know,
 which is how a later patch adds a field (`VERSIONING.md`). Where it gives a value's cases, a
 value that is none of them, one that names a member twice, and one that lacks a member this page
-gives are each no frame of this ceremony, and the side that read it keeps nothing and ends.
+gives are each no frame of this ceremony, and the side that read it keeps nothing and ends; how
+a joiner ends on such a handing is said where its checks are, below.
 
 **The frames before the six digits.** Frames 2 to 5 run only where the ceremony has a code.
 
@@ -190,7 +191,7 @@ this ceremony does.
 | Kind | Handed to | Members |
 |---|---|---|
 | `FrostShare` | a device, or a co-signer | `share`, text: the joiner's share of the identity's key. `warm_key_delegation`, an object: `warm_did`, text; `warm_pubkey`, 32 bytes; `expires_at`, a number of seconds; `root_did`, text; `quorum_signature`, text. `quorum_certificate`, text. `data_keys`, null for a co-signer, and for a device an object: `cek`, 32 bytes; `cek_epoch`, a number; `master_secret`, 32 bytes. `pubkey_package`, text: the public half of the identity's key. `kel`: the identity's log. `drives`, a list, empty for a co-signer: of each drive `vault_key`, 32 bytes; `tenancy`, text; and `node`, the device the drive is reached through, with `id`, `device_did`, `public_key`, `paired_at`, `addresses` and, where known, `relay_url` and `posture` |
-| `Gateway` | a gateway | `user_id`, text of at most 256 bytes that the admitting device chose to name whom the gateway serves; the gateway repeats it and reads nothing from it. `relay_url`, text: the relay the admitting device stands at. `node_label`, text: the admitting device's name |
+| `Gateway` | a gateway | `user_id`, text of at most 256 bytes that the admitting device chose to name whom the gateway serves; the gateway repeats it and reads nothing from it. A `user_id` over 256 bytes is no handing. `relay_url`, text: the relay the admitting device stands at. `node_label`, text: the admitting device's name |
 | `BlindRelay` | a vault | `kel`: the identity's log. `recovery_bundle`, text, present where the person has a recovery phrase: the copy sealed under that phrase, which the vault keeps and no key of the vault opens |
 
 `kel` is a list of the log's events, oldest first, each as the golden encodings of RFC 0005's
@@ -273,9 +274,12 @@ which is for a device whose person set it to dial that vault directly (RFC 0007)
 address the device connects from. A gateway that joins is shown the identity's key, `user_id`,
 the admitting device's name, its key and the relay it stands at, and holds the same two
 signatures. A co-signer that joins is shown the identity's key and log, its share, the admitting
-device's name, key, relay and listening address, and holds the two signatures. In
-`design/threat-model.md` the row for a vault's landlord gains what a vault is shown, and one who
-runs a gateway and one who keeps a co-signer each gain a row.
+device's name, key, relay and listening address, and holds the two signatures. A gateway or a
+co-signer reached over a relay's circuit sees no address of the device. A direct transport,
+which RFC 0007 allows on the device's own network or where its person set it to dial directly,
+shows it the address the device connects from. In `design/threat-model.md` the row for a vault's
+landlord gains what a vault is shown, and one who runs a gateway and one who keeps a co-signer
+each gain a row.
 
 **The golden encodings cover every frame here.** They are kept in this repository, with the
 ceremony's frames as types beside them, and land with the check `VERSIONING.md` names; the
@@ -316,10 +320,10 @@ both nonces, the offer's 16 bytes, and the keys that sign. The set holds:
   device's key to an identity by signature, which RFC 0005's log does not do for one who is
   shown no path. A record covers `relay_url` too, so it shows the relay its key stood at. The
   transcript holds only values made for the ceremony, so the signatures say nothing of when.
-  They are what a pin's check rests on, and what the reference runs. An exchange can show a key
-  to a side that did not hold it before, as RFC 0005's does, and that is the seam back. It is
-  real for the two records. For the attestation it holds only while one device holds the
-  identity's key whole. `design/concessions.md` carries the row.
+  They are what a pin's check rests on. An exchange can show a key to a side that did not hold
+  it before, as RFC 0005's does, and that is the seam back. It is real for the two records. For
+  the attestation it holds only while one device holds the identity's key whole.
+  `design/concessions.md` carries the row.
 - A device is handed the person's data keys, sealed under the channel's key and nothing else.
   That key is made from two fresh values, so a recording of a ceremony and a key stolen later
   open nothing. `design/threat-model.md`'s sentence on what pairing carries says so: no seed,
