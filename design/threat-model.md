@@ -52,13 +52,14 @@ nothing of which relays it reaches, until the reference's issue under that RFC l
 
 ## The network a device is on
 
-By design (RFC 0007) sees one remote address beyond itself for each relay the device stands at,
-the same each day, with when and how much, and how many connections the device holds there, one
-for each door it stands at, a number that follows its contacts; and on that connection a version
-byte, fresh values, lengths and sealed bytes. Cannot learn which relays the person reaches, or
-whom. A device whose person set it to dial directly shows this network each relay, or the vault,
-it connects to. Today a device connects to each contact's relay and to its vault itself, and
-this network sees each of them, until the reference's issue under that RFC lands.
+By design (RFC 0007) sees one remote address at a time beyond itself for each relay the device
+stands at, one of those the relay's line names, with when and how much, and how many connections
+the device holds there, one for each door it stands at, a number that follows its contacts; and
+on that connection a version byte, fresh values, lengths and sealed bytes. Cannot learn which
+relays the person reaches, or whom. A device whose person set it to dial directly shows this
+network each relay, or the vault, it connects to. Today a device connects to each contact's
+relay and to its vault itself, and this network sees each of them, until the reference's issue
+under that RFC lands.
 
 ## A listener between two relays
 

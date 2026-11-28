@@ -241,6 +241,23 @@ first message opened under, and admits there the key the pair derives for the in
 other. Neither end shows the other a device's key, and a vault that keeps the door for its
 person answers there under the hour's key that person's device gave it, as a device would.
 
+**A request of a kind a device does not know is answered, and the channel stays.** The channel
+this handshake makes at a contact's door is the pair's channel. Inside it a request begins with
+its kind and then its length, each written in a form that does not depend on the kind, and has
+one answer. A device that reads there a request of a kind it does not know answers it with one
+answer, not known, and keeps the channel; so does a vault that keeps the door for its person.
+The answer is the same whatever the kind and whatever followed it, and it carries nothing but
+that it is this answer. The device passes over the request by its length, acts on nothing in
+it, keeps nothing of it, and reads the request after it as it reads any. The one who asked
+takes not known as that device's answer for that kind on that channel, and for nothing else: it
+is not a refusal of the person, and it changes nothing the asker holds of them. So a kind of
+request added after the first tag meets a device that does not know it without a second form of
+the pair's channel, and is added as VERSIONING.md has a request added. The versions each side
+states, above, say which meanings and encodings the two share; a kind one side does not know is
+not a version, and this answer is what it gets. A page that adds a kind says what its asker
+does on not known. What the answer tells is told to one the door admitted, by the pair's key for
+the hour, and to no one else: that this device does not know that kind.
+
 **Recovery keeps its door, and the door opens less.** A device that holds only a recovery
 authority, the phrase or a guardian's, is not among the identity's devices, and cannot write the
 rotation that makes it one without the event its rotation is to extend and the sealed copy a
@@ -427,10 +444,11 @@ made there by a device that holds the withdrawal.
   opens for them; what keeps a device the log admits from replacing the sealed copy; the bytes
   of the payload, of a claim and its answer, of the frames that follow and of the log's events,
   which the golden encodings fix, with how a side names the events it holds and cannot make
-  whole; what a drive keeps of what a device wrote while an event that admitted it stood and was
-  then replaced; how a contest window bears on a recovery rotation's reset of the devices; a
-  device whose admission lies more than 64 events past a drive's log and has no other device to
-  go first; how a drive's own key is replaced; rekeying a channel that stays up; padding and
+  whole; the kinds of request inside the pair's channel, and the bytes of a kind and a length;
+  what a drive keeps of what a device wrote while an event that admitted it stood and was then
+  replaced; how a contest window bears on a recovery rotation's reset of the devices; a device
+  whose admission lies more than 64 events past a drive's log and has no other device to go
+  first; how a drive's own key is replaced; rekeying a channel that stays up; padding and
   timing, which the threat model names as not covered; whether a responder should remember first
   messages so a recording tells nothing; a witness or a standing that expires, should the wait
   above prove too long; who besides the first device may sign for the identity, each by a key a
@@ -443,7 +461,9 @@ made there by a device that holds the withdrawal.
 ## Reaches
 
 - `kotton-protocol`: the type crates gain the handshake's messages, the recovery claim and its
-  answer, and the log's device event; the tenant-device types of #20 are not moved in, since the
+  answer, the answer not known, and the log's device event; the golden encodings carry, inside
+  one pair's channel, a request of a kind not known, its answer, and a request of a known kind
+  answered after it; the tenant-device types of #20 are not moved in, since the
   message they carry ends. In this pull request: RFC 0002's paragraph on the handshake and RFC
   0003's line for `device rm` are corrected as above; the threat model's row for a vault's
   landlord is corrected for what is already true, that it holds the identity's log, the keys of
