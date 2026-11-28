@@ -896,16 +896,15 @@ answer this page gives is a relay a few people share, run by one of them.
   the device's own to the far relay through the relay that carries; relays that prove themselves
   to each other, which this page sets aside for the reason given; how a person's own devices
   reach each other, and doors on a local network; reaching someone new without a spoken code;
-  what a vault that holds doors learns, and removing a contact (#66); padding and timing across
-  relays, which the threat model names as not covered; a label for a vault's door that only the
-  vault can stand under; a vault standing at more than one relay; a reservation that carries
-  many labels on one connection; whether the tag at an open guards anything the door's label
-  does not; how a holder shows it still stands on a channel that is idle; a person's relay for
-  each person on a machine two people share; the resolver a carrying relay asks for a far
-  relay's name, a party that has no row yet; the bytes of the asks and answers, which the golden
-  encodings fix; whether a relay says, inside a channel's answer, the address it announces,
-  which the signed answer carried; a token of admission that cannot be linked, in place of a key
-  shared by those admitted.
+  padding and timing across relays, which the threat model names as not covered; a label for a
+  vault's door that only the vault can stand under; a vault standing at more than one relay; a
+  reservation that carries many labels on one connection; whether the tag at an open guards
+  anything the door's label does not; how a holder shows it still stands on a channel that is
+  idle; a person's relay for each person on a machine two people share; the resolver a carrying
+  relay asks for a far relay's name, a party that has no row yet; the bytes of the asks and
+  answers, which the golden encodings fix; whether a relay says, inside a channel's answer, the
+  address it announces, which the signed answer carried; a token of admission that cannot be
+  linked, in place of a key shared by those admitted.
 
 ## Prior art
 
