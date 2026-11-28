@@ -131,17 +131,19 @@ two channels share one. The channel admits nobody and names nobody: it shows a c
 relay holds its key, and it gives an ask a value to be made over.
 
 **A relay answers a version it does not speak, and an ask it does not know.** A caller opens
-with the latest version it speaks. A relay that reads a version byte it does not speak writes
-one byte, the highest version it speaks, and closes. It writes on the version byte alone, having
-read nothing after it, and it writes that byte and nothing else: no frame, no key and no fresh
-value. No version is 0. A caller that reads one byte and then the end of the connection has been
-answered so. Where the version named is above the one the caller sent, the caller does not begin
-again, and says by name that this relay speaks a newer version than this device speaks.
-Otherwise it begins again, on a new connection, from the version byte, under the highest
-version it speaks that is not above the one named; where there is none at or above the lowest
-version its build accepts, it does not begin again, and says by name that this relay speaks an
-older version than this device accepts. A byte that is 0, or is the version the caller sent, or
-a second such answer on the connection begun again, is a relay that did not answer.
+with the latest version it speaks. A build, a relay's or a caller's, speaks every version from
+the lowest it accepts to the highest it speaks, so the one byte, which names a highest version,
+finds a common version wherever there is one. A relay that reads a version byte it does not
+speak writes one byte, the highest version it speaks, and closes. It writes on the version byte
+alone, having read nothing after it, and it writes that byte and nothing else: no frame, no key
+and no fresh value. No version is 0. A caller that reads one byte and then the end of the
+connection has been answered so. Where the version named is above the one the caller sent, the
+caller does not begin again, and says by name that this relay speaks a newer version than this
+device speaks. Otherwise it begins again, on a new connection, from the version byte, under the
+highest version it speaks that is not above the one named; where there is none at or above the
+lowest version its build accepts, it does not begin again, and says by name that this relay
+speaks an older version than this device accepts. A byte that is 0, or is the version the caller
+sent, or a second such answer on the connection begun again, is a relay that did not answer.
 
 That byte crosses outside any channel, so anyone on the path could have written it, and it is
 believed for one thing, which version to try. What the relay itself says of its versions is
@@ -155,12 +157,13 @@ cut short because no version is 0 and the second message of version 1 is 97 byte
 length begins with a zero byte. A later version's page keeps its second message under 256
 bytes, or says how the two are told apart.
 
-A relay that carries is a caller with no choice of version. It makes the far relay's channel
-under the version of the channel the ask was made in, and under no other, since the device
-makes and seals its open for a channel of that version. A far relay that answers a version is a
-far machine that did not complete the channel, and the answer is not reached, in the one form
-and at the one time. A relay that carries acts on nothing the far relay's second message says
-of versions.
+A relay that carries is a caller with no choice of version. That is version 1's rule: what a
+carry does under a later version, at a far relay that speaks only an earlier one, is that
+version's page's to say. It makes the far relay's channel under the version of the channel the
+ask was made in, and under no other, since the device makes and seals its open for a channel of
+that version. A far relay that answers a version is a far machine that did not complete the
+channel, and the answer is not reached, in the one form and at the one time. A relay that
+carries acts on nothing the far relay's second message says of versions.
 
 An ask begins with one byte, its kind, written by whoever makes the ask. An open's kind stands
 before its seal: the ask is that byte and then the seal's message, below, so the byte is inside
@@ -191,7 +194,9 @@ no way to arrive, and no rule is set for one.
   speaks another version: it is told not reached, as for any far machine that did not complete
   the channel, and all that a device carries through a relay is carried under the version it
   shares with that relay. A person whose relay is older than their device is told not admitted
-  for an ask that relay does not know, and not that the relay is older.
+  for an ask that relay does not know, and not that the relay is older. A kind of ask added
+  later that is meant to be carried is not admitted by a carrying relay that does not know it,
+  as at any relay that does not know it.
 - *Not built.* Either answer, and the payload, with the channel they are made in.
 
 **A relay's key has one use, and a channel is not continued.** A relay is named, in its line and
@@ -406,23 +411,26 @@ where the stream beneath is plain and 1 where it is TLS; one byte for the form o
 for an IPv4 address, 2 for an IPv6 address and 3 for a name; the port, two bytes, most
 significant first, and never 0; and the host. An IPv4 address is 4 bytes. An IPv6 address is 16
 bytes, carries no zone, and is never an IPv4-mapped address, which would be a second spelling of
-an IPv4 address. A name is ASCII, in lower case, in its A-label form, with no trailing dot, 1 to
-253 bytes, and is never the text of a literal address. Kind 2 is a vault's own address, reached
-by QUIC, for a device set to dial that vault: the form of the host, the port and the host, as
-kind 1 has them, and no byte before them. An address of kind 1 or kind 2 written any other way,
-with a length that does not fit its fields among the ways, is no address, and the list that
-holds it is no list.
+an IPv4 address. A name is 1 to 253 bytes: labels of 1 to 63 bytes, each of the letters a to z,
+the digits and the hyphen, neither beginning nor ending with a hyphen, joined by single dots,
+with no dot first or last; a name in another script is written in its A-label form; and the last
+label is not all digits, so no name is the text of an IPv4 address. Kind 2 is a vault's own
+address, reached by QUIC, for a device set to dial that vault: the form of the host, the port
+and the host, as kind 1 has them, and no byte before them. An address of kind 1 or kind 2
+written any other way, with a length that does not fit its fields among the ways, is no address,
+and the list that holds it is no list.
 
 Addresses are written as a list: one byte, the number of addresses, 1 to 8, and then each
 address. An address's bytes, after its kind and its length, are at most 512. Whoever writes a
 list writes its addresses in ascending order of their bytes, kind and length included, and none
 twice. A list written otherwise is no list; nor is a list of no address or of more than 8, one
 that holds an address of kind 0 or of more than 512 bytes, or one whose lengths run past its
-end. Every reader checks. The entry or the line that carries what is no list is refused whole,
-and an ask that carries one is answered not admitted, in the one form, since a tag cannot be
-read over a list that has no end. A length of zero is allowed to a kind the reader does not
-know, and never to kind 1 or kind 2. The order of a list says nothing: it has no order of
-preference, as a person's set of relays has none.
+end. Every reader checks. The entry or the line that carries what is no list is refused whole; a
+note that holds such an entry still verifies, is handed on as written, and keeps its other
+entries; and an ask that carries one is answered not admitted, in the one form, since a tag
+cannot be read over a list that has no end. A length of zero is allowed to a kind the reader
+does not know, and never to kind 1 or kind 2. The order of a list says nothing: it has no order
+of preference, as a person's set of relays has none.
 
 A relay's key carries one list, and a vault's key one for the vault's own addresses, where its
 line gives any. A reach note's signature, and the tag of an ask to be carried, cover the list as
@@ -461,9 +469,10 @@ address in a text form, which is the CLI's to fix; what is kept, signed and tagg
   that differed on a bound would differ on whether a person can be reached. A vault's own
   address is in the one numbering because a vault's line is read by another person's build, so
   its form is fixed with the first version whether a page says so or not.
-- *What it costs.* Three bytes on each address and one on each list; an ask to be carried at
-  one length, below, whatever it names. A list of version 1 is never longer than 8, under any
-  later page that keeps version 1's readers. A person does not see it.
+- *What it costs.* Three bytes on each address and one on each list; an ask to be carried at one
+  length, below, whatever it names. A list of version 1 is never longer than 8, under any later
+  page that keeps version 1's readers, and under such a page the bytes of kinds 1 and 2 are
+  never widened: what is new is a new kind. A person does not see it.
 - *Not built.* The reference's note carries one address for each relay, a string that says no
   kind, and a vault's line the same.
 
@@ -474,7 +483,8 @@ carries a tag under a key that lets the device stand: HMAC-SHA256 over the ASCII
 relay's key, or 32 zero bytes where the device holds none, and the list as written. An ask to be
 carried is padded to one length before it is sealed in the channel, as an open is, whatever the
 number and the size of the addresses it names; with at most 8 addresses of at most 512 bytes
-that length is fixed, and the golden encodings hold it.
+that length is fixed, and the golden encodings hold it, with what the padding bytes are and
+whether a relay checks them, as they do for an open.
 
 ```text
 device                     a relay it stands at              the far relay
@@ -1180,16 +1190,17 @@ reached when this page was written, the entry says so and asserts nothing.
   entry that holds an address of a kind not known, one of them of no length, read, kept and
   written back as the same bytes, under a signature that verifies; each list that is no list:
   out of order, with a repeat, of none, of nine, with an address of 513 bytes, with kind 0, with
-  lengths past its end, and with a kind-1 address that has a port of 0, a name in upper case or
-  an IPv4-mapped address; an ask to be carried, at its one length, naming one address and naming
-  eight; the one byte a relay answers a version with; a second message with its payload; an open
-  as an ask, its kind byte before its seal; and an ask of a kind not known with its answer, not
-  admitted. That a relay carries no datagram adds no byte, and no encoding holds it. The golden
-  encodings carry the seal with fixed values: a channel, an open sealed over it, and the same
-  sealed open refused under another channel's hash, another fresh value of the relay, another
-  relay's key and one bit changed. In this pull request: the threat model's rows for a vault's
-  landlord, a relay's operator, one landlord running both, a contact and what the model does not
-  cover, with rows for the network a device is on and a listener between two relays;
+  lengths past its end, and with a kind-1 address that has a port of 0, a name in upper case, a
+  name with an underscore, a name whose last label is all digits or an IPv4-mapped address; an
+  ask to be carried, at its one length, naming one address and naming eight; the one byte a
+  relay answers a version with; a second message with its payload; an open as an ask, its kind
+  byte before its seal; and an ask of a kind not known with its answer, not admitted. That a
+  relay carries no datagram adds no byte, and no encoding holds it. The golden encodings carry
+  the seal with fixed values: a channel, an open sealed over it, and the same sealed open
+  refused under another channel's hash, another fresh value of the relay, another relay's key
+  and one bit changed. In this pull request: the threat model's rows for a vault's landlord, a
+  relay's operator, one landlord running both, a contact and what the model does not cover, with
+  rows for the network a device is on and a listener between two relays;
   `design/concessions.md`, with its rows; RFC 0003, RFC 0005, RFC 0002 and RFC 0001 as
   Consequences says. RFC 0006 is not changed: a relay's key, a label and the signature of an
   open are a key and a signature by its rule. The processes page's row for the relay changes

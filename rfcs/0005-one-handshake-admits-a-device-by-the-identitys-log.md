@@ -242,31 +242,35 @@ other. Neither end shows the other a device's key, and a vault that keeps the do
 person answers there under the hour's key that person's device gave it, as a device would.
 
 **A request of a kind a side does not know is answered, and the channel stays.** Inside a
-channel this handshake makes, once the responder has admitted the initiator, a request begins
-with its kind, two bytes, and then its length, four bytes, the number of bytes that follow;
-each is written most significant first, and neither depends on the kind. That is so at a
-contact's door, which is the pair's channel, at a drive, and between a person's own devices
-alike. A request is at most 1,048,576 bytes after its length, and a side closes on one that
-says more, whatever its kind. A side that reads a request of a kind it does not know answers it
-with one answer, not known, and keeps the channel; a vault that keeps a door for its person
-does the same. The answer is the same whatever the kind and whatever followed it, and it
-carries nothing but that it is this answer. The side passes over the request by its length,
-acts on nothing in it, keeps nothing of it, and reads the request after it as it reads any.
-Answers are given in the order of the requests they answer, so the one who asked knows which
-request was not known. What a kind that is known is answered with is that kind's own to say;
-this rule fixes the answer to one that is not. The one who asked takes not known as that
-side's answer for that kind on that channel, and for nothing else: it is not a refusal of the
-person, and it changes nothing the asker holds of them. So a kind of request added after the
-first tag meets a side that does not know it without a second form of any channel, and is
-added as VERSIONING.md has a request added. The versions each side states, above, say which
-meanings and encodings the two share; a kind one side does not know is not a version, and this
-answer is what it gets. A page that adds a kind says what its asker does on not known. Before
-the responder has admitted the initiator nothing here applies: a responder closes on a frame
-that has no kind byte, or any other, as above, and a recovery claim is answered and closed on
-as it is. What the answer tells is told to one the responder admitted, and to no one else:
-that this side does not know that kind. Where a person's devices, or their vault, differ in
-what they know, one who is answered differently at one door at two times can tell that more
-than one build answers there.
+channel this handshake makes, once the responder has admitted the initiator, the responder's
+first frame and the events the two then exchange, above, are not requests and are written as
+they are; requests begin after them. Only the initiator makes requests, and the responder
+answers: a side that has something to ask of the one that opened a channel opens a channel of
+its own. That is so at a contact's door, which is the pair's channel, at a drive, and between a
+person's own devices alike. A request begins with its kind, two bytes, and then its length,
+four bytes, the number of bytes that follow; each is written most significant first, and
+neither depends on the kind. A request is at most 1,048,576 bytes after its length, for every
+kind there will be, so what is larger is sent as more than one request, and a responder closes
+on a request that says more, whatever its kind. Every answer begins with one byte, in the same
+place in every channel and for every kind, and one value of it is not known, which the golden
+encodings fix; the rest of an answer is its kind's own. A responder that reads a request of a
+kind it does not know answers it not known, that one byte and nothing more, and keeps the
+channel; a vault that keeps a door for its person does the same. The answer is the same
+whatever the kind and whatever followed it. The responder passes over the request by its
+length, acts on nothing in it, keeps nothing of it, and reads the request after it as it reads
+any. Answers are given in the order of the requests they answer, so the one who asked knows
+which request was not known. The one who asked takes not known as that side's answer for that
+kind on that channel, and for nothing else: it is not a refusal of the person, and it changes
+nothing the asker holds of them. So a kind of request added after the first tag meets a side
+that does not know it without a second form of any channel, and is added as VERSIONING.md has
+a request added. The versions each side states, above, say which meanings and encodings the
+two share; a kind one side does not know is not a version, and this answer is what it gets. A
+page that adds a kind says what its asker does on not known. Before the responder has admitted
+the initiator nothing here applies: a responder closes on a frame that has no kind byte, or any
+other, as above, and a recovery claim is answered and closed on as it is. What the answer tells
+is told to one the responder admitted, and to no one else: that this side does not know that
+kind. Where a person's devices, or their vault, differ in what they know, one who is answered
+differently at one door at two times can tell that more than one build answers there.
 
 **Recovery keeps its door, and the door opens less.** A device that holds only a recovery
 authority, the phrase or a guardian's, is not among the identity's devices, and cannot write the
@@ -454,7 +458,7 @@ made there by a device that holds the withdrawal.
   opens for them; what keeps a device the log admits from replacing the sealed copy; the bytes
   of the payload, of a claim and its answer, of the frames that follow and of the log's events,
   which the golden encodings fix, with how a side names the events it holds and cannot make
-  whole; the kinds of request inside a channel, and the bytes of the answer not known;
+  whole; the kinds of request inside a channel, and the value that says not known;
   what a drive keeps of what a device wrote while an event that admitted it stood and was then
   replaced; how a contest window bears on a recovery rotation's reset of the devices; a device
   whose admission lies more than 64 events past a drive's log and has no other device to go
