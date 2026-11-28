@@ -165,8 +165,8 @@ with a verb a person reaches for; passkeys wait for a browser or an OS to presen
 operator completes the key `mint` made, from a relay's line, a vault's, or a host's one line for
 both; no digits, since it is their own) · `host list` · `host health` · `host relay
 add|remove|status` (the relays this person added, any number and one being enough; a device
-stands at each, RFC 0007; `status` lists them, each with its address, which is what a person
-says beside a contact's code, and what is held there) · `host relay rule|invite|forget` and
+stands at each, RFC 0007; `status` lists them, each with its addresses, of which a person
+says one beside a contact's code, and what is held there) · `host relay rule|invite|forget` and
 `host vault people|invite|digits|space|drop|stand|move|forget` (operating a relay or a vault of
 your own, for the people you admit; `host relay invite` hands a person the key that lets their
 devices stand at the relay, and with it the key their own contacts open doors there with, RFC

@@ -28,7 +28,7 @@ that RFC lands.
 By design (RFC 0007) learns: handles, bytes and timing; which handles are awake; the address
 each device and vault that stands at it connects from, and which of its admission keys made each
 tag; for each circuit one of those devices asks it to carry to another relay, that relay's key
-and address, when and how much, a sealed open and the kind of its answer, and nothing that names
+and addresses, when and how much, a sealed open and its answer's kind, and nothing that names
 a door there; and of a circuit that arrives from another relay, that relay's address and no
 device's. Can tell that a node which holds many doors at the end of many busy circuits is likely
 a vault, and, where it holds a vault's line, which door is that vault's and so the vault's key.
@@ -52,13 +52,14 @@ nothing of which relays it reaches, until the reference's issue under that RFC l
 
 ## The network a device is on
 
-By design (RFC 0007) sees one remote address beyond itself for each relay the device stands at,
-the same each day, with when and how much, and how many connections the device holds there, one
-for each door it stands at, a number that follows its contacts; and on that connection a version
-byte, fresh values, lengths and sealed bytes. Cannot learn which relays the person reaches, or
-whom. A device whose person set it to dial directly shows this network each relay, or the vault,
-it connects to. Today a device connects to each contact's relay and to its vault itself, and
-this network sees each of them, until the reference's issue under that RFC lands.
+By design (RFC 0007) sees one remote address at a time beyond itself for each relay the device
+stands at, one of those the relay's line names, with when and how much, and how many connections
+the device holds there, one for each door it stands at, a number that follows its contacts; and
+on that connection a version byte, fresh values, lengths and sealed bytes. Cannot learn which
+relays the person reaches, or whom. A device whose person set it to dial directly shows this
+network each relay, or the vault, it connects to. Today a device connects to each contact's
+relay and to its vault itself, and this network sees each of them, until the reference's issue
+under that RFC lands.
 
 ## A listener between two relays
 
