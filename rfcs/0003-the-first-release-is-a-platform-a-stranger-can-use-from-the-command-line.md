@@ -130,50 +130,58 @@ in thirty days, `trash empty` is asking for it now, and nothing but those two as
 is the earliest, since the purge waits for one of the person's devices to be awake, and
 compaction waits for it.
 
-Two writes of one file made apart become two files. Two writes are made apart when neither
-writer held the other's write, which is read from the drive's log and from no clock: an entry in
-the log names the version of the file it follows and each other version its writer held, and two
-writes neither of which names the other's were made apart. After a sync both versions are files
-in the folder, on every device of the person's, with nothing run to get there: one under the
-file's name, and the other beside it under a conflict name, `<name> (conflict <eight
-characters>).<ext>`. The eight characters are the first of the identifier the log knows that
-version's content by, as the log writes it, and the extension is what follows the last dot of
-the name, where one follows its first character. The name carries no person, no device and no
-date, since a file's name leaves the drive when the file is shared; which device wrote each, and
-when, is said by `sync` and `status`, on the person's own devices. The later write by its
+Two writes of one file made apart become two files. An entry in the drive's log names the
+version of the file it follows and each other version its writer held. Two writes are made apart
+when neither reaches the other through the versions entries name, which is read from the log and
+from no clock. After a sync both versions are files in the folder, on every device of the
+person's, with nothing run to get there: one under the file's name, and the other beside it
+under a conflict name, `<name> (conflict <eight characters>).<ext>`, or `<name> (conflict <eight
+characters>)` where the name has no extension. The eight characters are the first of the
+identifier the log knows that version's content by, as the log writes it, and the extension is
+what follows the last dot of the name, where one follows its first character. The name carries
+no person, no device and no date, since a file's name leaves the drive when the file is shared;
+which device wrote each, and when, is said by `sync` and `status`, on the person's own devices.
+Which version has the file's name is read from the log alone. A version that a write or a
+removal of the file under the name names as held is a copy, and stays one against every other
+version, until an entry follows it. Of the versions no such entry names, the later write by its
 writer's clock keeps the file's name, and the writer's identifier settles a tie; the clock
-decides which of the two has the name and nothing else. A conflict copy is not a write a device
+orders only those, and decides a name and nothing else. A conflict copy is not a write a device
 makes. It is what every device reads from the same log by the same rule, so every device has the
 same two files under the same two names, no two devices make a copy twice, and no host is asked
 which version stands or is told that there are two: a vault keeps the same sealed bytes either
-way and holds no key that opens them. Where a file already has the conflict name, that file
-keeps it, and the copy's name takes one more character of the same identifier at a time until no
-file has it. Two writes of the same bytes made apart are one version, and nothing is said of
-them. A write and a removal made apart leave the written version as the file, at its name,
-whatever the two clocks say, and a write whose writer held the removal is no conflict. Where
-three devices wrote, each further version made apart is a copy of its own, under its own
-conflict name. Where a file and a folder were made apart under one name, the folder keeps the
-name and the file takes a conflict name. A file moved on one device and written on another,
-apart, is two files at the first release, the moved one under its new name and the written one
-under the old; carrying the write to the new name follows the first release.
+way and holds no key that opens them. A conflict name takes the fewest characters of the
+identifier, eight or more, that give a name no file in the folder has and no other copy takes.
+Two writes of the same bytes made apart are one version, and nothing is said of them. A write
+and a removal made apart leave the written version as the file, at its name, whatever the two
+clocks say, and a write whose writer held the removal is no conflict. Where three devices wrote,
+each further version made apart is a copy of its own, under its own conflict name. Where a file
+and a folder were made apart under one name, the folder keeps the name and the file takes a
+conflict name. A file moved on one device and written on another, apart, is two files at the
+first release, the moved one under its new name and the written one under the old; carrying the
+write to the new name follows the first release.
 
 A conflict is settled by the person writing the copy, on any device of theirs that has it:
-`edit`, `mv` or `rm` of the copy, or any other write to its path. That write is an entry in the
-drive's log that follows both versions, as a merge has two parents. Every device that reads the
-entry follows it: from then the copy is a file like any other, as it was edited or where it was
-moved, or it is in the trash; the file under the name is as it was; and no later sync or
-compaction brings the pair back. Nothing else settles a conflict. `edit`, `mv` and `rm` of the
-file under the name, and any later write to it, leave the copy where it is, under its conflict
-name: each follows the file's version and names the copy as held, so it was not made apart from
-the copy, and the copy does not take the file's name. `cat` and `open` of either, and `cp` from
-either, settle nothing. Until a conflict is settled, `status` names it on every device of the
-person's that has synced: the file, each copy beside it, and of each which device wrote it and
-when; `sync` says the same when it brings one in. Once it is settled neither says anything of
-it. Two devices that settle one conflict apart have made two writes of the copy apart, and that
-is a conflict like any other. A conflict erases nothing, and nothing in settling one is erased
-outside the trash: what is not wanted goes by `rm`, as any file does. Merging two edits of a
-text file by the version both began from, and a file's history a person can read through, kept
-for a bounded time, follow the first release, with `diff`, `versions` and `restore`.
+`edit`, `mv` or `rm` of the copy, or any other write to its path. A write of the copy is an
+entry in the drive's log that follows the copy's version and names the file's as held: what it
+writes stands at the copy's path, the copy's version is from then no version of the file, and
+the file's version is untouched. Both are named in it, as a merge names two parents, and naming
+the file's version as held does not make that version a copy. Every device that reads the entry
+follows it: from then the copy is a file like any other, as it was edited or where it was moved,
+or it is in the trash; the file under the name is as it was; and no later sync or compaction
+brings the pair back. Nothing else settles a conflict. `edit`, `mv` and `rm` of the file under
+the name, and any later write to it, leave the copy where it is, under its conflict name. Each
+is the same entry read the other way: it follows the file's version and names the copy's as
+held, so it was not made apart from the copy, and by the rule above the copy stays a copy and
+does not take the file's name. `cat` and `open` of either, and `cp` from either, settle nothing.
+Until a conflict is settled, `status` names it on every device of the person's that has synced:
+the file, each copy beside it, and of each which device wrote it and when; `sync` says the same
+when it brings one in. Once it is settled neither says anything of it. Two devices that settle
+one conflict apart have made two writes of the copy apart, and that is a conflict like any
+other; two removals of the copy made apart are one removal, and nothing is said of them. A
+conflict erases nothing, and nothing in settling one is erased outside the trash: what is not
+wanted goes by `rm`, as any file does. Merging two edits of a text file by the version both
+began from, and a file's history a person can read through, kept for a bounded time, follow the
+first release, with `diff`, `versions` and `restore`.
 
 **Sharing.** `send <path> <device>` (follows the first release: hand a file or folder to one of
 my own devices directly, on one network, no relay; the other device's person is asked and says
@@ -268,24 +276,24 @@ copies reach them. So for as long as the two share a channel the removed contact
 handed this person's note as it then stands, the key that opens a door at each of this person's
 relays among it. Where no channel is shared they can find that the door no longer stands, and
 about when: it is what they would find if this person had left every relay the note names, and
-it is not what a person whose devices sleep looks like, since a vault keeps that person's doors.
-No host is told of a removal. Each relay this person's devices stand at, and the relay their
-vault stands at, sees one reservation fewer from each of them, among labels that name nobody and
-last an hour, and the network a device is on sees one connection fewer to each of its relays
-(RFC 0007). A relay this person stands at goes on being handed each open the removed contact
-makes at the pair's door, with its two labels for their hour and the address of the relay that
-carried it, and answers that nobody holds that door. The removed contact's relay is handed the
-kind of that answer and nothing that names the door, as of any open it carries. Their vault
-tries a door at the relay it stands at and at no other (RFC 0007), so where this person stands
-there too it goes on trying a door nobody holds. What this person's vault learns is on the
-landlord's row of the threat model. `contact rm` says which channels the two still share, which
-`message channel remove` and `message channel leave` end and removing does not; and that the
-removed contact still holds the key that opens a door at each relay this person stands at whose
-rule asks one, until that relay's operator changes it, which removing does not do; and that
-while the two share a channel a changed key reaches them again with the channel's next change of
-members. The removal is a change to the card, followed by this person's other devices as any
-change in their own store is, and a device that has not yet followed it acts on the card as it
-was. Pairing with a removed contact again is the ceremony again: it makes the ended card a
+it is not what a person who has a vault looks like while their devices sleep, since the vault
+keeps their doors. No host is told of a removal. Each relay this person's devices stand at, and
+the relay their vault stands at, sees one reservation fewer from each of them, among labels that
+name nobody and last an hour, and the network a device is on sees one connection fewer to each
+of its relays (RFC 0007). A relay this person stands at goes on being handed each open the
+removed contact makes at the pair's door, with its two labels for their hour and the address of
+the relay that carried it, and answers that nobody holds that door. The removed contact's relay
+is handed the kind of that answer and nothing that names the door, as of any open it carries.
+Their vault tries a door at the relay it stands at and at no other (RFC 0007), so where this
+person stands there too it goes on trying a door nobody holds. What this person's vault learns
+is on the landlord's row of the threat model. `contact rm` says which channels the two still
+share, which `message channel remove` and `message channel leave` end and removing does not; and
+that the removed contact still holds the key that opens a door at each relay this person stands
+at whose rule asks one, until that relay's operator changes it, which removing does not do; and
+that while the two share a channel a changed key reaches them again with the channel's next
+change of members. The removal is a change to the card, followed by this person's other devices
+as any change in their own store is, and a device that has not yet followed it acts on the card
+as it was. Pairing with a removed contact again is the ceremony again: it makes the ended card a
 contact's card once more, under the same identifier, with a fresh reach note and everything held
 before.
 
@@ -509,7 +517,7 @@ two files, and `sync` and `status` say so.
   the landlord's row of the threat model and on the concessions page. The ways back are doors
   held in a number that does not follow the contacts, and doors and carried messages handed so
   that a vault cannot tie one hour's to another's or a message to a door, its own or one another
-  vault holds; they are named here and not built here.
+  vault holds; the first is a known answer and is not built, and the second is not designed.
 - Two devices writing one file lose the person nothing at the first release and ask them
   nothing: after a sync both versions are files on every device, under the same two names,
   `sync` and `status` say so, and no host is asked which stands. The person settles it with the
