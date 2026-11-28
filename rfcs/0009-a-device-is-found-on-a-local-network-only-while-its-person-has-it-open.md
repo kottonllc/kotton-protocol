@@ -174,14 +174,15 @@ port or a field that would be the same at two openings.
 - **On a radio link,** when a transport for one exists, a door is `10m` only, since `always` is
   kept to one network by its router and a radio has none, and its announcement is held to the
   seven. Nothing else of a radio is decided here.
-- **Left open,** each a follow-up and not a reason to wait: between two contacts who each
-  stand at a relay, telling each other an address on their own network inside the pair's
-  channel, so that the room hears no announcement, which tells each the other's address on a
-  private network whether or not they share one and does nothing where no relay is reached; an
-  offer the recipient answers at the moment, where a device can draw a prompt, in place of a
-  door opened beforehand; a radio transport; a share to more than one person, or to a channel,
-  by a named path, and an attachment by one; the value two devices derive from the network they
-  are on, and the bytes of an announcement and a knock, which the golden encodings fix.
+- **Left open,** each a follow-up and not a reason to wait: between two contacts who each stand
+  at a relay, telling each other an address on their own network inside the pair's channel, so
+  that the room hears no announcement, which tells each the other's address on a private network
+  whether or not they share one and does nothing where no relay is reached; a request the
+  sender's device makes that the recipient's person answers at the moment, where a device can
+  draw a prompt, in place of a door opened beforehand; a radio transport; a share to more than
+  one person, or to a channel, by a named path, and an attachment by one; the value two devices
+  derive from the network they are on, and the bytes of an announcement and a knock, which the
+  golden encodings fix.
 
 ## Reaches
 

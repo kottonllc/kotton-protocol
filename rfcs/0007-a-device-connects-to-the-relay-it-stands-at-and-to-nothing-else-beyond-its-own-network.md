@@ -510,27 +510,28 @@ device                     a relay it stands at              the far relay
    then, if it joined, the circuit's bytes both ways, as they are
 ```
 
-The carrying relay connects to each address of the list that is of kind 1 and of the class it
-opens to, below, in any order or together, and makes the channel as its caller at each, under
-the version of the channel the ask was made in. It keeps the first at which the key delivered is
-the key the device named and closes the others; where the device named none it takes the key the
-first to complete delivers. It tells the device the key, that channel's hash and the fresh value
-the far relay sent in it. The device makes its open over that hash and seals it, as above, to
-that fresh value and to the key it holds for the far relay, or, where it holds none, to the key
-it was told. What the device then hands its relay is the ask the far relay is to read, whole:
-the kind byte of an open, which the device writes, and the sealed open. The carrying relay
-passes it on unchanged, that byte included, as the far channel's one ask, and writes no byte of
-it. It checks two things first and no more: that the byte is an open's, and that what follows is
-of a sealed open's one length. Anything else it answers not admitted, and passes nothing. It
-passes the answer back. It is handed no label, no signature and no tag of the open, and what it
-passes it opens only where a value sealed to was its own and not the far relay's, which is said
-under the seal, above. If the answer joins a circuit, the carrying relay carries the circuit's
-bytes between the two connections until either closes, and then closes the other. The device
-cannot check what its relay tells it of the far relay, and what that leaves is bounded: an open
-made over a hash is good only at the machine that completed that channel; what the circuit then
-carries is sealed to the door's key, which no relay holds; and a seal opens only under the two
-values the device sealed to, of which the fresh value, and at first contact the key, are that
-relay's word. That last is conceded, in Consequences.
+The carrying relay connects to each address of the list that is of kind 1, or of a kind its
+operator named, and of the class it opens to, below, in any order or together, and makes the
+channel as its caller at each, under the version of the channel the ask was made in. It keeps
+the first at which the key delivered is the key the device named and closes the others; where
+the device named none it takes the key the first to complete delivers. It tells the device the
+key, that channel's hash and the fresh value the far relay sent in it. The device makes its open
+over that hash and seals it, as above, to that fresh value and to the key it holds for the far
+relay, or, where it holds none, to the key it was told. What the device then hands its relay is
+the ask the far relay is to read, whole: the kind byte of an open, which the device writes, and
+the sealed open. The carrying relay passes it on unchanged, that byte included, as the far
+channel's one ask, and writes no byte of it. It checks two things first and no more: that the
+byte is an open's, and that what follows is of a sealed open's one length. Anything else it
+answers not admitted, and passes nothing. It passes the answer back. It is handed no label, no
+signature and no tag of the open, and what it passes it opens only where a value sealed to was
+its own and not the far relay's, which is said under the seal, above. If the answer joins a
+circuit, the carrying relay carries the circuit's bytes between the two connections until either
+closes, and then closes the other. The device cannot check what its relay tells it of the far
+relay, and what that leaves is bounded: an open made over a hash is good only at the machine
+that completed that channel; what the circuit then carries is sealed to the door's key, which no
+relay holds; and a seal opens only under the two values the device sealed to, of which the fresh
+value, and at first contact the key, are that relay's word. That last is conceded, in
+Consequences.
 
 **What a relay carries outward, and what it cannot.** Each bound is stated with what makes it
 necessary, and where a shape does the work no rule is added.
@@ -566,12 +567,15 @@ necessary, and where a shape does the work no rule is added.
   the proof of the far relay's key is asked there as for any. This page builds no onion route
   into a relay: a relay reaches such an address through a proxy its operator runs or named. A
   kind of address for an onion service is defined by the page that builds one, as a kind is
-  added, above; version 1 defines none. An overlay needs none: its addresses are a host and a
-  port, which an operator already names. A device is not told which kinds its relay carries to:
-  it asks, and not reached is the answer, as for any far relay. To any other address the relay
-  opens nothing, and where it opens to no address of a list it answers not reached. The
-  registries are those RFC 6890 set up; that RFC could not be reached when this page was written
-  and is cited by its name.
+  added, above: it takes the next number in the one numbering, its bytes are at most 512, and a
+  list that holds one is written as every list is. Version 1 defines none. An overlay needs
+  none: its addresses are a host and a port, which an operator already names. A device is not
+  told which kinds its relay carries to: it asks, and not reached is the answer, as for any far
+  relay. A kind an operator named changes where a relay opens a connection and nothing of what
+  it passes: the far channel is made under the same version, and what is passed on is one open,
+  checked by its kind and its length. To any other address the relay opens nothing, and where it
+  opens to no address of a list it answers not reached. The registries are those RFC 6890 set
+  up; that RFC could not be reached when this page was written and is cited by its name.
 - *How many.* One outward connection for each address of an ask, of which one is kept, each
   opened by that ask and closed with it, so none outlives the connection that asked, and no ask
   opens more than 8, since a name is tried at one of the addresses it resolves to. In all, as
@@ -921,36 +925,48 @@ person's own devices take the same setting, naming the device, off until set and
 the network each is on is shown the other's address.
 
 The circuit comes first and stays. The two devices meet as they do with nothing set, at the
-pair's door, through the relays they stand at. Inside that circuit, in the pair's channel, each
-tells the other the addresses it may be reached at for this attempt: each one that a relay it
-stands at sees it at, and no address it holds on the network it is on, which is not what the
-person was told is shown. Each tries the other's, and a path that connects is used once RFC
-0005's handshake has proved, on it, the keys the pair derives for the hour. Where none connects
-they stay on the circuit, which is not a fallback to be found: it is the path already made, at
-relays the two people added. What the standing answer would have moved then goes by the circuit,
-as with nothing set; a share that named this path is not sent by another (RFC 0003). A device
-tries where a share names this path (RFC 0003), and otherwise where what it has to hand that
-contact is more than one frame of the pair's channel holds; it does not try for a message.
+pair's door, through the relays they stand at. Inside that circuit, in the pair's channel, the
+device that opened the circuit, which is the channel's initiator and the one side that asks
+there (RFC 0005), makes one request that carries the addresses it may be reached at for this
+attempt. The answer, after the one byte every answer begins with, carries the other device's
+addresses, or says that the path is not open there. The addresses a device gives are each one
+that a relay it stands at sees it at, and no address it holds on the network it is on, which is
+not what the person was told is shown. Each tries the other's, and a path that connects is used
+once RFC 0005's handshake has proved, on it, the keys the pair derives for the hour. Where none
+connects they stay on the circuit, which is not a fallback to be found: it is the path already
+made, at relays the two people added. What the standing answer would have moved then goes by
+the circuit, as with nothing set; a share that named this path is not sent by another (RFC
+0003). A device tries where a share names this path (RFC 0003), and otherwise where what it has
+to hand that contact is more than one frame of the pair's channel holds; it does not try for a
+message.
 
 No server of anyone else's takes part. A device learns the address it is seen at from a relay
-it stands at, which is handed that address already: it asks, in a channel, under a tag that
-lets it stand, and the answer says the address that connection came from. A relay whose rule is
-anyone reads no tag and answers this ask for nobody. A path through a network that rewrites
-addresses is made of datagrams, so the answer also carries a value, drawn fresh, good for one
-datagram and for 10 seconds; to a datagram that bears it the relay answers, once, the address
-and port that datagram came from, and to any other datagram it answers nothing. A relay passes
-no datagram on, and carries none. No address of a device is published under any label, in any
-note or at any relay: the addresses cross sealed in the pair's channel, for one attempt, and
-neither side keeps the other's after it.
+it stands at, which is handed that address already: it makes an ask of a kind of its own, its
+kind byte first as any ask's is, in a channel, under a tag that lets it stand, and the answer
+says the address that connection came from. A relay whose rule is anyone reads no tag and
+answers this ask for nobody. A path through a network that rewrites addresses is made of
+datagrams, so the answer also carries a value, drawn fresh, good for one datagram and for 10
+seconds; to a datagram that bears it the relay answers, once, the address and port that
+datagram came from, and to any other datagram it answers nothing. A relay passes no datagram
+on, and carries none. No relay carries this ask to another: a relay that carries passes on an
+open and nothing else. No address of a device is published under any label, in any note or at
+any relay: the addresses cross sealed in the pair's channel, for one attempt, and neither side
+keeps the other's after it.
 
-On the wire this is one kind of request inside the pair's channel, which carries addresses
-written as a relay's are, a kind and its bytes, in kinds defined with the request, and one kind
-of ask of a relay. Each is added as VERSIONING.md has a request added. A device that does not
-know the request answers not known (RFC 0005), a contact's device that has not opened the path
-answers that it is not open, and a relay that does not know the ask answers not admitted; on
-any of the three the two devices stay on the circuit, and the person is told that the path is
-not open there. The value a relay hands, and the address a datagram is answered with, cross
-that datagram in the clear: a value used once, and an address the datagram itself bears.
+On the wire this is one kind of request inside a channel RFC 0005's handshake makes, the pair's
+or, between a person's own devices, theirs; one kind of ask of a relay; and one kind of
+address. Kind 4, in the one numbering of kinds, is a device's address for one attempt at a
+direct path, reached by datagrams: one byte for the form of the host, 1 for an IPv4 address and
+2 for an IPv6 address, as kind 1 has them, and never a name; the port; and the host. The
+request and its answer each carry a list of them, written as every list is: one byte of count,
+ascending, none twice, at most 8. Each of the three is added as VERSIONING.md has a request
+added, and a reader of version 1 passes over an address of kind 4 and keeps it. A device that
+does not know the request answers not known (RFC 0005), at a contact's door and between a
+person's own devices alike; a device that has not opened the path answers that it is not open;
+and a relay that does not know the ask answers not admitted. On any of the three the two
+devices stay on the circuit, and the person is told that the path is not open there. The value
+a relay hands, and the address a datagram is answered with, cross that datagram in the clear: a
+value used once, and an address the datagram itself bears.
 
 - *What it shows, and whose.* With nothing set no party holds who beside where but one
   landlord who runs both a person's relay and their vault. With this set, a contact holds
@@ -980,19 +996,26 @@ no datagram is carried to it but QUIC's own.
 **A device may be told of a proxy, and reaches a vault it dials by a stream.** `device proxy
 <address>` names a SOCKS or an HTTP proxy for this device's connections beyond its own network:
 the leg to each relay it stands at, and what `device direct` dials, a relay or a vault. `device
-proxy off` names none, and none is named until the person names one. It is the person's
-setting, for each device. Before it is set the person is told what it shows: the proxy is
-handed the address this device connects from beside the address of each machine the device
-reaches through it, with times and sizes, and nothing it can read of what is sealed; and each
-of those machines is handed the proxy's address and not the device's. `status` says it at
-every showing. A proxy that asks a name and a password is given them from the device's own
-settings, and nothing of either crosses to a relay. While a proxy is named the device opens no
-connection beyond its own network but through it: a setting that needs a path the proxy does
-not carry, a direct path between two people's devices among them, says so and does nothing,
-and does not go round the proxy. A device set to dial a vault reaches it by QUIC where
-datagrams pass and, where they do not, a proxy or an onion route among the cases, by the stream
-RFC 0005 names; the handshake inside is the same, and the vault is shown no more by the one
-than by the other.
+proxy off` names none, and none is named until the person names one. The proxy's address is this
+device's own setting and is written for no other machine, so it is not an address this protocol
+writes, and its form is the CLI's. It is the person's setting, for each device. Before it is set
+the person is told what it shows: the proxy is handed the address this device connects from
+beside the address of each machine the device reaches through it, with times and sizes, and
+nothing it can read of what is sealed; and each of those machines is handed the proxy's address
+and not the device's. `status` says it at every showing. A proxy that asks a name and a password
+is given them from the device's own settings, and nothing of either crosses to a relay. While a
+proxy is named the device opens no connection beyond its own network but through it: a setting
+that needs a path the proxy does not carry, a direct path between two people's devices among
+them, says so and does nothing, and does not go round the proxy. A device set to dial a vault
+reaches it by QUIC where datagrams pass and, where they do not, a proxy or an onion route among
+the cases, by the stream RFC 0005 names; the handshake inside is the same, and the vault is
+shown no more by the one than by the other. The stream has an address of its own in the vault's
+line. Kind 3, in the one numbering of kinds, is a vault's own address reached by a stream: its
+bytes are kind 1's, field for field, a name under the same rule. It is a kind of its own because
+kind 1 is a relay's address, and under a vault's key a reader of version 1 passes an address of
+kind 1 over; so it passes over kind 3 and keeps it, and a vault's list holds kind 2, kind 3 or
+both, in the one writing. A vault whose line gives no address of kind 3 is dialled by QUIC
+alone, and a device that cannot reach it so says which.
 
 - *What it shows, and whose.* A proxy is a party the person named, and holds a record only as
   that party keeps one. With `device direct on` through a proxy, no relay a person rents is
@@ -1254,21 +1277,22 @@ answer this page gives is a relay a few people share, run by one of them.
   between two legs, so that a call has the default's property with no delay from a stream, which
   gives a relay a port for datagrams and lets it tell a call from everything else it carries,
   and so is a row and a page of its own; a second hop that a person names from the relays they
-  added, so that no one relay holds both where they are and where they reach; an offer that
-  crosses the pair's channel and is answered at the moment, in place of a path opened
-  beforehand; whether one note sets an address reached from anywhere beside one that is not,
-  under one key, which tells whoever holds the note that the two are one relay and is the
-  person's to decide when they add the relay by its line; reaching someone new without a spoken
-  code; what a vault that holds doors learns, and removing a contact (#66); padding and timing
-  across relays, which the threat model names as not covered; a label for a vault's door that
-  only the vault can stand under; a vault standing at more than one relay; a reservation that
-  carries many labels on one connection; whether the tag at an open guards anything the door's
-  label does not; how a holder shows it still stands on a channel that is idle; a person's relay
-  for each person on a machine two people share; the resolver a carrying relay asks for a far
-  relay's name, or a proxy for any, a party that has no row yet; the bytes of the asks and
-  answers, which the golden encodings fix; whether a relay says, inside a channel's answer, the
-  address it announces, which the signed answer carried; a token of admission that cannot be
-  linked, in place of a key shared by those admitted.
+  added, so that no one relay holds both where they are and where they reach; a request the
+  sender's device makes in the pair's channel that the recipient's person answers at the moment,
+  in place of a path opened beforehand; whether one note sets an address reached from anywhere
+  beside one that is not, under one key, which tells whoever holds the note that the two are one
+  relay and is the person's to decide when they add the relay by its line; the resolver a proxy
+  asks for a name, a party that has no row yet; reaching someone new without a spoken code;
+  what a vault that holds doors learns, and removing a contact (#66); padding and timing across
+  relays, which the threat model names as not covered; a label for a vault's door that only the
+  vault can stand under; a vault standing at more than one relay; a reservation that carries
+  many labels on one connection; whether the tag at an open guards anything the door's label
+  does not; how a holder shows it still stands on a channel that is idle; a person's relay for
+  each person on a machine two people share; the resolver a carrying relay asks for a far
+  relay's name, a party that has no row yet; the bytes of the asks and answers, which the golden
+  encodings fix; whether a relay says, inside a channel's answer, the address it announces,
+  which the signed answer carried; a token of admission that cannot be linked, in place of a key
+  shared by those admitted.
 
 ## Prior art
 
@@ -1391,6 +1415,9 @@ reached when this page was written, the entry says so and asserts nothing.
   Consequences says. RFC 0006 is not changed: a relay's key, a label and the signature of an
   open are a key and a signature by its rule. The processes page's row for the relay changes
   when the system does. It ships in the minor version that names this RFC.
+- `kotton-protocol`, following the first release: kinds 3 and 4 of address, the request that
+  carries a device's addresses with its answer, and the ask to be told the address a caller is
+  seen at with its answer, as types and golden encodings.
 - `kotton-relay`, following the first release: a kind of address its operator named and what
   reaches it, in its configuration and set by no ask; the ask to be told the address a caller
   is seen at, with its one datagram.
