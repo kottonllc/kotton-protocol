@@ -57,15 +57,61 @@ stands at, one of those the relay's line names, with when and how much, and how 
 the device holds there, one for each door it stands at, a number that follows its contacts; and
 on that connection a version byte, fresh values, lengths and sealed bytes. Cannot learn which
 relays the person reaches, or whom. A device whose person set it to dial directly shows this
-network each relay, or the vault, it connects to. Today a device connects to each contact's
-relay and to its vault itself, and this network sees each of them, until the reference's issue
-under that RFC lands.
+network each relay, or the vault, it connects to; one set to reach a contact directly shows it
+the addresses of that contact's devices; and one told of a proxy shows it the proxy and nothing
+beyond, where the proxy is on the device itself or is reached sealed; otherwise this network
+reads what the device asks the proxy for, and the name and password where the proxy takes them
+in the clear. Today a device connects to each contact's relay and to its vault itself, and this
+network sees each of them, until the reference's issue under that RFC lands.
 
 ## A listener between two relays
 
 Sees the two relays' addresses, when and how much, and a version byte, fresh values, lengths and
 sealed bytes: no handle, no key and no signature (RFC 0007). Where each relay carries one
 person, it sees that those two people's relays speak.
+
+## A contact you set a device to reach directly
+
+By design (RFC 0007) is shown the address that device connects from, each time it connects to a
+device of theirs with no relay between, for ten minutes or for as long as you leave the setting
+on, and only once they have opened the path to you on a device of their own. They know whose
+device it is, so what they keep is where your device has been. It is theirs as anything you sent
+them is, and turning the setting off shows them nothing more and takes nothing back. They are
+shown nothing until then: your device asks whether the path is open before it gives an address.
+The relay your device stands at learns that a direct path was tried and when; by that time
+beside the carries it made, toward which far relay; no door and no identity. No address of a
+device is in a reach note or at a relay. Today the reference has no such setting, until the
+reference's issue under that RFC lands.
+
+## A proxy you named
+
+By design (RFC 0007) is handed the address your device connects from beside the name or address
+of each machine the device reaches through it, each relay it stands at and, where you set the
+device to dial directly, each far relay and vault, with when and how much, and how many
+connections the device holds; and of what crosses, a version byte, fresh values, lengths and
+sealed bytes. Cannot learn a handle, a key or whom you reach at a relay, but that where a far
+relay carries one person, it stands for them. Each machine reached through it learns the proxy's
+address and not your device's. What it keeps is a record at a party you named, and you name
+another or none asking no one. Today the reference's device has no setting that names a proxy,
+until the reference's issue under that RFC lands.
+
+## Everyone on a network where a door is open
+
+By design (RFC 0009) learns that a device at an address runs Kotton and is open, from when until
+when; a name and a port made for that opening and used for no other; and which two addresses
+then exchange datagrams, when and how much. Cannot learn who: nothing announced names a person
+or a device or is a hash of anything that lasts, and the door answers only a knock that the
+parties it is open to derive. What lasts is the network's own: the address it leased and, where
+the platform does not rotate one, the hardware address beneath. On a network you return to,
+whoever keeps that holds when a device there opened and with which other address. A contact you
+shared with nearby learns that your device is on the network theirs is on, now, and so does a
+device of theirs that is open there and has not named you. A device sends a knock only for what
+you named, to the one party you named it for. A device announces nothing until you open its
+door, and looks for no other door while its own is closed. Today the door has its three answers
+and announces nothing at start; one answer opens it to your own devices and to every contact,
+your own devices and your contacts are announced to separately, and while it is open what you
+send a contact goes by the local network as well as by your relays, until the reference's issue
+under that RFC lands.
 
 ## One who holds a vault's line and stands at its relay
 
@@ -106,7 +152,8 @@ One who operates the relay they stand at sees which relays you reach them from, 
 stand at, together (RFC 0007), which the reach note on their card already names, and never where
 your device is, unless you set that device to dial directly. Can prove delivery only under a
 device key your own reach note lists, so neither a vault nor a relay can forge a receipt. A
-member removed from a channel cannot open the next epoch.
+member removed from a channel cannot open the next epoch. A contact you set a device to reach
+directly, or shared with nearby, is shown an address of that device: each has its section here.
 
 ## A remote caller
 
