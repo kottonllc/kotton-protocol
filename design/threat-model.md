@@ -29,19 +29,31 @@ and when that number rises or falls, and which of a week's doors came or went to
 a contact was made or removed, or a member came to or left a channel the tenant is in, and when,
 and not who. It learns each sealed delivery that arrives at a door, its size and its hour, and
 whether it was taken; and the sealed messages it carries for the tenant, their sizes, and when
-each is handed to it and withdrawn; and whether an answer came back for each, and when. It is
-told no contact. To carry a message for the tenant it is handed the sealed message and, for the
-hours in which it may try it, the doors of the pair the message is between, and is handed them
-again for later hours while the message waits; and it keeps the sealed answer that comes back
-for a carried message until a device of the tenant's takes it. It can tell which of the doors,
-deliveries and carried messages it holds are one pair's, within a week and from one week to the
-next, and never whose. A landlord that saw the number of doors fall and then a tree change can
-read the two together. By design (RFC 0003) the order in which a device hands its doors carries
-nothing. Today a device hands them a pair at a time, until the reference's issue under that RFC
-lands. Both the number and what is one pair's are conceded for the first release. The way back
-is doors held in a number that does not follow the contacts, and doors and carried messages
-handed so that a vault cannot tie one hour's to another's or a message to a door, which are
-named here and not built.
+each is handed to it and withdrawn; and whether an answer came back for each, and when, and at
+each try whether the door it knocked at was held. It is told no contact. To carry a message for
+the tenant it is handed the sealed message and, for each hour in which it may try it, the key to
+knock with and the label of the door to knock at, and no door it holds (RFC 0003), and is handed
+them again for later hours while the message waits; it tries that door at the relay it stands at
+and at no other (RFC 0007); and it keeps the sealed answer that comes back for a carried message
+until a device of the tenant's takes it. It can tell which of the doors, deliveries and carried
+messages it holds are one pair's, within a week and from one week to the next, and never whose.
+A landlord that saw the number of doors fall and then a tree change can read the two together.
+"Not who" and "never whose" are said of a landlord that keeps a vault for one of the two people.
+One that keeps a vault for each of the two, where they are a pair or share a channel, knows each
+tenant by their key log. By design (RFC 0003) the key a door admits is made for knocking and is
+no door, so nothing either vault is handed to hold a door is, or yields, anything the other is
+handed. Such a landlord can tell that two of its tenants are a pair in two ways and no other:
+where one's vault carries a message to the other, since the label that vault is to knock at is
+the label of a door the other's vault holds, for the hours the message is handed for, which is
+for as long as a message between the two waits unsigned for; and by reading together two
+tenants' numbers of doors that moved in one hour. By design (RFC 0003) the order in which a
+device hands its doors carries nothing. Today a device hands them a pair at a time, and a person
+stands at and knocks with one key for the pair and the hour, until the reference's issues under
+that RFC land. The number, what is one pair's, and what a landlord of both people's vaults can
+tell are conceded for the first release, and are on the concessions page. The way back is doors
+held in a number that does not follow the contacts, and doors and carried messages handed so
+that a vault cannot tie one hour's to another's or a message to a door, its own or one another
+vault holds, which are named here and not built.
 
 ## A relay's operator
 
@@ -128,20 +140,25 @@ device key your own reach note lists, so neither a vault nor a relay can forge a
 member removed from a channel cannot open the next epoch.
 
 By design (RFC 0003), a contact you removed keeps what they were sent, your key, and the last
-reach note you signed them: the relays you stood at, with the invited key to one you operate,
-and your devices' keys. Where you share no channel, past its expiry they no longer believe the
-note and still know what it said. As a contact they are sent nothing more, by you or by any
-host, and nothing they send you as a contact is filed or signed for: what your vault held from
-them is taken off it by an acknowledgement that is your device's to the vault and is no receipt.
-Where you share no channel, the door the two of you derived no longer stands, which they can
-see: it looks as it does when a person has left a relay, and not as it does while a person's
-devices sleep, since a vault keeps a sleeping person's doors. Where you share a channel, they
-are to you what any member you never paired with is, and that channel's copies pass between you
-as before. Such a member is told, when the channel's members change, where each other member
-stands and their devices' keys, so that the channel's copies reach them; so for as long as you
-share a channel a contact you removed goes on learning that of you. Erasing what you hold from
-them erases your copies and none of theirs. Today no contact can be removed and nothing held
-from one erased, until the reference's issues under that RFC land.
+reach note you signed them: the relays you stood at, with the key that opens a door at each, and
+your devices' keys. Where you share no channel, past its expiry they no longer believe the note
+and still know what it said. As a contact they are sent nothing more, by you or by any host, and
+nothing they send you as a contact is filed or signed for, an admission to a channel among it:
+what your vault held from them is taken off it by an acknowledgement that is your device's to
+the vault and is no receipt. Where you share no channel, the door the two of you derived no
+longer stands, which they can see: it looks as it does when a person has left every relay their
+note names, and not as it does while a person's devices sleep, since a vault keeps a sleeping
+person's doors. Where you share a channel, they are to you what any member you never paired with
+is, and that channel's copies pass between you as before. Such a member is told, when the
+channel's members change, each other member's reach note, so that the channel's copies reach
+them: the relays that member stands at, with the key that opens a door at each, and their
+devices' keys. So for as long as you share a channel a contact you removed goes on being handed
+your note as it then stands, and a key changed at a relay you stand at reaches them again. You
+share a channel with them only where both of you were members of it when you removed them, or
+where a member who is neither of you has since admitted one of you to a channel the other is in;
+nothing they send you makes it so. Erasing what you hold from them erases your copies and none
+of theirs. Today no contact can be removed and nothing held from one erased, until the
+reference's issues under that RFC land.
 
 ## A remote caller
 
