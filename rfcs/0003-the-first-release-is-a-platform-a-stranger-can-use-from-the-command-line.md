@@ -99,26 +99,31 @@ a path that shows something, is off until the person sets it, says what it shows
 before it is set, and follows the first release. `device direct off|10m|on <contact>` (whether
 this device connects with that contact's devices with no relay between; they then see the
 address it connects from, and the network it is on sees theirs; `10m` ends by itself and is
-never written down; it does nothing until a device of the contact's has it open for this
-person, by their own act; the same with one of the person's own devices named, RFC 0007) ·
-`device proxy <address>|off` (a SOCKS or HTTP proxy for this device's connections beyond its
-own network; the proxy is handed this device's address beside each machine reached through it,
-and each of those the proxy's, RFC 0007) · `device receive off|10m|always [<contact>...]` (the
-door of the line above, opened to the contacts named as well as to the person's own devices;
-`always` answers a contact only where `device direct on` is set for them; everyone on that
-network can see that a device at that address is open, and when, and nothing it announces names
-anyone or is used again, RFC 0009) · `share create <path> <contact> --by nearby|direct` (the
-same sealed copy and the same receipt, by the one path named: `nearby`, between two devices on
-one network, RFC 0009, or `direct`, between the two devices across the internet, RFC 0007; where
-that path is not open for that contact it says what opening it shows and, on a yes, opens it
-for ten minutes and no longer; the recipient's side is opened by the recipient, beforehand, at
-a device of theirs; a share that cannot go by the path named is not sent by another, the relays
+never written down; it does nothing until a device of the contact's has it open for this person,
+by their own act; the same with one of the person's own devices named, RFC 0007) · `device proxy
+<address>|off` (a SOCKS or HTTP proxy for this device's connections beyond its own network; the
+proxy is handed this device's address beside each machine reached through it, and each of those
+the proxy's, RFC 0007) · `device receive off|10m|always [<contact>...]` (the door of the line
+above, opened to the contacts named as well as to the person's own devices; `always` answers a
+contact only where `device direct on` is set for them; everyone on that network can see that a
+device at that address is open, and when, and nothing it announces names anyone, and nothing but
+the address the network gave is used again; `always` names, before it is set, each contact it
+will answer, and `device direct on <contact>`, where a standing door is set, says that the door
+will answer them there, RFC 0009) · `share create <path> <contact> --by nearby|direct` (the same
+sealed copy and the same receipt, by the one path named: `nearby`, between two devices on one
+network, RFC 0009, or `direct`, between the two devices across the internet, RFC 0007; where
+that path is not open for that contact it says what opening it shows and, on a yes, opens it for
+ten minutes and no longer; the recipient's side is opened by the recipient, beforehand, at a
+device of theirs; a share that cannot go by the path named is not sent by another, the relays
 included, and says that no device of theirs has the path open; nothing of it waits at a vault,
-and which path a share took is kept nowhere, not in `share list` and not in a receipt; with no
-`--by` a share goes through the relays, and says so). `status` says each of these that is open,
-what it shows, to whom, and for how many minutes more, and of a share in progress by which path
-it is going. A command that would ask its question with nobody there to answer is refused,
-unless what it would open is already open.
+and which path a share took is kept nowhere, not in `share list` and not in a receipt: it is
+shown only while the share is in progress, and `status`'s path that was signed for is a relay's;
+with no `--by` a share goes through the relays, and says so). `status` says each of these that
+is open, what it shows, to whom, the contacts a standing door answers among them, and for how
+many minutes more, and of a share in progress by which path it is going. A command that would
+ask its question with nobody there to answer is refused, unless what it would open is already
+open. Where the name given to `device direct` is that of more than one of a vault, a contact and
+a device of the person's own, the command is refused and asks which; `10m` takes no vault.
 
 **Drives.** `drive create <name> [--on <vault>]` · `list` (where each lives, its size, which
 devices pin it whole) · `show` · `move <drive> --to <vault>` (under the same key; every device
@@ -268,7 +273,7 @@ what the platform is from the command line.
 
 What follows the first release is decided here and is not required for its tag: `identity
 session list|end`; `send` and `device receive`; `search`; `versions` and `restore`; an `.ics`
-calendar through `record import`; `doctor` with `doctor logs`; and every line under Paths. Each
+calendar through `record import`; `doctor` with `doctor logs`; and everything under Paths. Each
 keeps the name and the meaning this RFC gives it, and each line of the Decision that names one
 says so where it stands.
 
