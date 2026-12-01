@@ -15,7 +15,7 @@ crate answers the question "on whose authority does this act?"
 | `kquicd` | accepts incoming QUIC connections and hands them to the daemon after checking their trust floor; no key | remote devices; `kuserd` | QUIC in; the user socket out |
 | `khttpd` | the HTTP and WebSocket gateway for a browser; holds a remote-origin token and can reach no local-tier verb | a browser; `kuserd` | HTTPS in; the user socket or a relayed circuit out |
 | `kvaultd` | the vault: keeps sealed packs it cannot open; no apps, no display, no plaintext verb | devices, the relay, the landlord | QUIC with seven verbs; a local control socket; HTTP to a shelf |
-| `kotton-relay` | circuits; no inbox | nodes, vaults, gateways | HTTP and two WebSocket routes |
+| `kotton-relay` | circuits; no inbox | nodes, vaults, gateways | HTTP and one WebSocket route |
 | `kotton`, `kctl` | the CLI and REPL for a user; the device-owner CLI | `kuserd`; `kdeviced` | the sockets, with a session token |
 
 What runs depends on what starts it. The start script an install carries, `kotton-start`, and
