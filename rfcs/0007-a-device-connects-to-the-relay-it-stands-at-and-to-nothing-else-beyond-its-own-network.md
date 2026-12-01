@@ -372,11 +372,14 @@ devices hold the first, and it lets them stand and open. A person the operator i
 relay is handed the second, which lets their devices stand and open, and with it the third, to
 pass on. The third is the key a reach note hands a contact and a vault hands a tenant: it lets
 its holder open and nothing else. Which of the keys a relay reads is its rule. *Only its
-operator's devices* reads the first alone, to stand and to open, so under it no person the
-operator invited stands and no contact or tenant opens. *The people its operator invites* reads
-the first and the second to stand, and any of the three to open. Each key says one of those who
-hold it and never which. A relay whose rule is anyone reads no tag, so it cannot tell one who
-stands from a stranger.
+operator's devices* reads the first alone, to stand and to open, so under it the second lets no
+one stand and neither the second nor the third opens. *The people its operator invites* reads
+the first and the second to stand, and any of the three to open. The three are three keys: a
+relay refuses a rule whose third key is its first or its second, the one before each included,
+and a device refuses a key to open that is a key it stands with wherever it reads the two
+together, in a vault's word, in an operator's invite and in what it keeps. Each key says one of
+those who hold it and never which. A relay whose rule is anyone reads no tag, so it cannot tell
+one who stands from a stranger.
 
 - *Why.* What a key lets its holder do is one thing. To stand is to be carried outward, and
   what a relay carries outward is seen as coming from the relay's address; to open is to reach a
@@ -548,16 +551,21 @@ necessary, and where a shape does the work no rule is added.
   special-purpose address registries for IPv4 and IPv6 do not list as other than globally
   reachable, so not loopback, not link-local, not a private or shared range and not unspecified;
   and, as rules of this page's own, not a multicast address and not an address of the relay
-  itself. An IPv6 address that embeds an IPv4 address is read as that IPv4 address would be, by
-  the IPv4 registry and by this page's own rules, as well as by its own row, and is reached from
-  anywhere only where both readings say so. One row that is globally reachable holds such
-  addresses, the translation prefix `64:ff9b::/96`, whose last four bytes are the IPv4 address.
-  The other forms that embed one are not reached from anywhere by their own rows, whatever they
-  embed: the local-use translation prefix `64:ff9b:1::/48`, 6to4, Teredo and the IPv4-mapped
-  form. Two deprecated forms are not reached from anywhere, as rules of this page's own,
-  whatever a registry lists: the IPv4-compatible form, `::/96`, and site-local, `fec0::/10`.
-  Where an address is a name, the relay tries it at one of the addresses the name
-  resolves to, and the bound is read on that one. The bound is read on each address of a list,
+  itself. An IPv6 address that embeds an IPv4 address in a form this page names is read as that
+  IPv4 address would be, by the IPv4 registry and by this page's own rules, as well as by its
+  own row, and is reached from anywhere only where both readings say so. The forms are these and
+  no other. One is in a row that is globally reachable, the translation prefix `64:ff9b::/96`,
+  whose last four bytes are the IPv4 address. Four are not reached from anywhere by their own
+  rows, whatever they embed: the local-use translation prefix `64:ff9b:1::/48`, 6to4,
+  `2002::/16`, Teredo, `2001::/32`, and the IPv4-mapped form, `::ffff:0:0/96`. Three ranges are
+  not reached from anywhere, as rules of this page's own, whatever a registry lists and whatever
+  they embed: the IPv4-compatible form, `::/96`, the IPv4-translated form, `::ffff:0:0:0/96`,
+  and site-local, `fec0::/10`. An address that carries an IPv4 address in any other place, under
+  a translation prefix a network chose or in an interface identifier, is read by its own row
+  alone: nothing in the address says so, and a relay cannot know it. What such a network does
+  with the address is its operator's to bound, and not this page's. Where an address is a name,
+  the relay tries it at one of the addresses the name resolves to, and the bound is read on that
+  one. The bound is read on each address of a list,
   and an address of a kind the relay does not know is one it opens nothing to. The bound is
   necessary because a relay stands on a network of its own as well as on the internet, and a
   carry is for the second: a relay carries between relays that anyone can reach, and a relay on
@@ -593,16 +601,17 @@ The values of the waits are written beside the golden encodings.
 
 The class is written there too, as a list with a date. It has one row for each entry of the two
 registries as they stood on that date and one for each rule of this page's own, an address of
-the relay itself excepted, which no list can hold; a row is a range, an address inside it and
-the answer, and an address that embeds another has a row for each answer. A relay reads the
-class from the list and not from the registries as they stand when it runs, and an
-implementation holds every row in a test, so two builds of one version give one answer for one
-address. A registry that changes changes no relay's answer until the list does. The list is
-changed by a pull request here, under a new date; that changes no byte of an ask or an answer,
-so it changes no version of the channel.
+the relay itself excepted, which no list can hold. A row is a range, an address inside it and
+the answer; where one range lies inside another, the narrower answers; and a range read both
+ways has a row for each answer. The list holds nothing that the registries of its date and this
+page do not say. A relay reads the class from the list and not from the registries as they stand
+when it runs, and an implementation holds every row in a test, so two builds that hold the list
+of one date give one answer for one address. A registry that changes changes no relay's answer
+until the list does. The list is changed by a pull request where it is written, under a new
+date; that changes no byte of an ask or an answer, so it changes no version of the channel.
 
-- *Not built.* An embedded address read both ways, the two deprecated forms, and the list with
-  the case that holds it row by row.
+- *Not built.* An embedded address read both ways, the three ranges of this page's own, and the
+  list with the case that holds it row by row.
 
 **The far relay admits the open as it admits any.** It opens the seal and reads the signature
 and, where its rule is narrowed, the tag, on its own channel, and tells the door's holder to
@@ -1211,26 +1220,25 @@ reached when this page was written, the entry says so and asserts nothing.
   and its seal, the ask to be carried, a reservation and the ask to come, their answers, the
   waits, and the list of the class a relay opens to, with its date; a note's list of relays is
   as it is, and each entry's addresses are a list. The golden encodings carry an address of kind
-  1 in each form of host, and one of kind 2; a note's entry
-  for a relay with two addresses, and the tag of an ask to be carried over the same list; an
-  entry that holds an address of a kind not known, one of them of no length, read, kept and
-  written back as the same bytes, under a signature that verifies; each list that is no list:
-  out of order, with a repeat, of none, of nine, with an address of 513 bytes, with kind 0, with
-  lengths past its end, and with a kind-1 address that has a port of 0, a name in upper case, a
-  name with an underscore, a name whose last label is all digits or an IPv4-mapped address; an
-  ask to be carried, at its one length, naming one address and naming eight; the one byte a
-  relay answers a version with; a second message with its payload; an open as an ask, its kind
-  byte before its seal; and an ask of a kind not known with its answer, not admitted. That a
-  relay carries no datagram adds no byte, and no encoding holds it. The golden encodings carry
-  the seal with fixed values: a channel, an open sealed over it, and the same sealed open
-  refused under another channel's hash, another fresh value of the relay, another relay's key
-  and one bit changed. In this pull request: the threat model's rows for a vault's landlord, a
-  relay's operator, one landlord running both, a contact and what the model does not cover, with
-  rows for the network a device is on and a listener between two relays;
-  `design/concessions.md`, with its rows; RFC 0003, RFC 0005, RFC 0002 and RFC 0001 as
-  Consequences says. RFC 0006 is not changed: a relay's key, a label and the signature of an
-  open are a key and a signature by its rule. The processes page's row for the relay changes
-  when the system does. It ships in the minor version that names this RFC.
+  1 in each form of host, and one of kind 2; a note's entry for a relay with two addresses, and
+  the tag of an ask to be carried over the same list; an entry that holds an address of a kind
+  not known, one of them of no length, read, kept and written back as the same bytes, under a
+  signature that verifies; each list that is no list: out of order, with a repeat, of none, of
+  nine, with an address of 513 bytes, with kind 0, with lengths past its end, and with a kind-1
+  address that has a port of 0, a name in upper case, a name with an underscore, a name whose
+  last label is all digits or an IPv4-mapped address; an ask to be carried, at its one length,
+  naming one address and naming eight; the one byte a relay answers a version with; a second
+  message with its payload; an open as an ask, its kind byte before its seal; and an ask of a
+  kind not known with its answer, not admitted. That a relay carries no datagram adds no byte,
+  and no encoding holds it. The golden encodings carry the seal with fixed values: a channel, an
+  open sealed over it, and the same sealed open refused under another channel's hash, another
+  fresh value of the relay, another relay's key and one bit changed. In this pull request: the
+  threat model's rows for a vault's landlord, a relay's operator, one landlord running both, a
+  contact and what the model does not cover, with rows for the network a device is on and a
+  listener between two relays; `design/concessions.md`, with its rows; RFC 0003, RFC 0005, RFC
+  0002 and RFC 0001 as Consequences says. RFC 0006 is not changed: a relay's key, a label and
+  the signature of an open are a key and a signature by its rule. The processes page's row for
+  the relay changes when the system does. It ships in the minor version that names this RFC.
 - `kotton-relay`: the relay's channel on one route for every ask, a reservation and a holder's
   coming among them, and a key that signs nothing; the byte it answers a version with, the
   highest version it speaks in its second message, and not admitted to an ask of a kind it does
