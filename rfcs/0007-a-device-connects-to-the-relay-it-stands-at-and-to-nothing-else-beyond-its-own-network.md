@@ -18,9 +18,9 @@ The reference answers it in three ways.
 - **To a stranger, both devices connect to one relay.** Pairing by a spoken code meets at a
   relay both devices stand at, so two people who stand at different relays have nowhere to meet
   until one is invited onto the other's.
-- **To its own drive, the device connects to the vault.** It tries a direct connection, a hole
-  punch and a TURN relay before a relay's circuit, and it publishes its address under a label
-  the vault derives, so a vault is shown the address a device connects from.
+- **To its own drive, the device connects to the vault.** It tries a direct connection, to the
+  address it holds for the vault, before a relay's circuit, so a vault is shown the address a
+  device connects from.
 
 In each, a machine the person did not choose is shown where their device is, at every
 connection, and the person's contacts decide which machines those are. No relay opens a
@@ -371,8 +371,12 @@ who stands there holds. A narrowed rule reads a tag under one of three keys. The
 devices hold the first, and it lets them stand and open. A person the operator invites to the
 relay is handed the second, which lets their devices stand and open, and with it the third, to
 pass on. The third is the key a reach note hands a contact and a vault hands a tenant: it lets
-its holder open and nothing else. Each key says one of those who hold it and never which. A
-relay whose rule is anyone reads no tag, so it cannot tell one who stands from a stranger.
+its holder open and nothing else. Which of the keys a relay reads is its rule. *Only its
+operator's devices* reads the first alone, to stand and to open, so under it no person the
+operator invited stands and no contact or tenant opens. *The people its operator invites* reads
+the first and the second to stand, and any of the three to open. Each key says one of those who
+hold it and never which. A relay whose rule is anyone reads no tag, so it cannot tell one who
+stands from a stranger.
 
 - *Why.* What a key lets its holder do is one thing. To stand is to be carried outward, and
   what a relay carries outward is seen as coming from the relay's address; to open is to reach a
@@ -396,9 +400,7 @@ relay whose rule is anyone reads no tag, so it cannot tell one who stands from a
   `torproject/torspec` repository. *The Privacy Pass Architecture* (RFC 9576), Introduction, in
   the working group's own copy, `draft-ietf-privacypass-architecture` in
   `ietf-wg-privacypass/base-drafts`. The RFCs as published could not be reached.
-- *Not built.* The third key, and a rule that reads which of the three made a tag. The
-  reference's relay reads two, and a reach note hands the one that is handed to the invited.
-  Unlinkable tokens are not designed.
+- *Not built.* Unlinkable tokens, which are not designed.
 
 **An address says its kind, and a key may have more than one.** Every address this protocol
 writes for a machine to read is written one way: a relay's, in a relay's line, in a reach note's
@@ -546,7 +548,15 @@ necessary, and where a shape does the work no rule is added.
   special-purpose address registries for IPv4 and IPv6 do not list as other than globally
   reachable, so not loopback, not link-local, not a private or shared range and not unspecified;
   and, as rules of this page's own, not a multicast address and not an address of the relay
-  itself. Where an address is a name, the relay tries it at one of the addresses the name
+  itself. An IPv6 address that embeds an IPv4 address is read as that IPv4 address would be, by
+  the IPv4 registry and by this page's own rules, as well as by its own row, and is reached from
+  anywhere only where both readings say so. One row that is globally reachable holds such
+  addresses, the translation prefix `64:ff9b::/96`, whose last four bytes are the IPv4 address.
+  The other forms that embed one are not reached from anywhere by their own rows, whatever they
+  embed: the local-use translation prefix `64:ff9b:1::/48`, 6to4, Teredo and the IPv4-mapped
+  form. Two deprecated forms are not reached from anywhere, as rules of this page's own,
+  whatever a registry lists: the IPv4-compatible form, `::/96`, and site-local, `fec0::/10`.
+  Where an address is a name, the relay tries it at one of the addresses the name
   resolves to, and the bound is read on that one. The bound is read on each address of a list,
   and an address of a kind the relay does not know is one it opens nothing to. The bound is
   necessary because a relay stands on a network of its own as well as on the internet, and a
@@ -580,6 +590,19 @@ necessary, and where a shape does the work no rule is added.
   nothing.
 
 The values of the waits are written beside the golden encodings.
+
+The class is written there too, as a list with a date. It has one row for each entry of the two
+registries as they stood on that date and one for each rule of this page's own, an address of
+the relay itself excepted, which no list can hold; a row is a range, an address inside it and
+the answer, and an address that embeds another has a row for each answer. A relay reads the
+class from the list and not from the registries as they stand when it runs, and an
+implementation holds every row in a test, so two builds of one version give one answer for one
+address. A registry that changes changes no relay's answer until the list does. The list is
+changed by a pull request here, under a new date; that changes no byte of an ask or an answer,
+so it changes no version of the channel.
+
+- *Not built.* An embedded address read both ways, the two deprecated forms, and the list with
+  the case that holds it row by row.
 
 **The far relay admits the open as it admits any.** It opens the seal and reads the signature
 and, where its rule is narrowed, the tag, on its own channel, and tells the door's holder to
@@ -1185,9 +1208,10 @@ reached when this page was written, the entry says so and asserts nothing.
 ## Reaches
 
 - `kotton-protocol`: the request, as types and golden encodings: the relay's channel, an open
-  and its seal, the ask to be carried, a reservation and the ask to come, their answers, and the
-  waits; a note's list of relays is as it is, and each entry's addresses are a list. The golden
-  encodings carry an address of kind 1 in each form of host, and one of kind 2; a note's entry
+  and its seal, the ask to be carried, a reservation and the ask to come, their answers, the
+  waits, and the list of the class a relay opens to, with its date; a note's list of relays is
+  as it is, and each entry's addresses are a list. The golden encodings carry an address of kind
+  1 in each form of host, and one of kind 2; a note's entry
   for a relay with two addresses, and the tag of an ask to be carried over the same list; an
   entry that holds an address of a kind not known, one of them of no length, read, kept and
   written back as the same bytes, under a signature that verifies; each list that is no list:
