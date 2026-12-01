@@ -128,7 +128,9 @@ stays, below; after reached, the channel stays for one open and its answer; afte
 answer the relay closes. The channel's hash, the 32 bytes Noise calls `h` once the second
 message is read, covers both fresh values and the relay's key as that message sealed it, so no
 two channels share one. The channel admits nobody and names nobody: it shows a caller that the
-relay holds its key, and it gives an ask a value to be made over.
+relay holds its key, and it gives an ask a value to be made over. A relay keeps no address for a
+label and answers none: no ask leaves an address at a relay under a label, and none is answered
+with an address left there.
 
 **A relay answers a version it does not speak, and an ask it does not know.** A caller opens
 with the latest version it speaks. A build, a relay's or a caller's, speaks every version from
