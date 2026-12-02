@@ -424,9 +424,11 @@ with an invite from the relay's operator.
   `torproject/torspec` repository. *The Privacy Pass Architecture* (RFC 9576), Introduction, in
   the working group's own copy, `draft-ietf-privacypass-architecture` in
   `ietf-wg-privacypass/base-drafts`. The RFCs as published could not be reached.
-- *Not built.* Unlinkable tokens, which are not designed. The stand made again under a handed
-  key: the reference's device, refused, stands again under the key it held, and a key another
-  of its person's devices handed takes the place of one of the same standing unasked.
+- *Not built.* Unlinkable tokens, which are not designed. An admission taken by each of several
+  people: where two people on one machine hold one key the relay refuses and each was handed
+  the key it admits, the reference makes the one stand and the pair takes the refused key's
+  place for the person whose stand it was; the other keeps what they held until a stand of
+  their own.
 
 **What an operator says to a relay is an ask, and the relay's answer is the channel's.** A
 relay's operator says two things to it: to read its rule, and to set it. Each is an ask, made in
