@@ -400,6 +400,17 @@ one who stands from a stranger.
   before it is read until the next rotation. The seam is a token that proves its holder is one
   of those admitted and cannot be linked to another, as Privacy Pass issues, "unlinkable proofs"
   in place of a credential that follows a person.
+
+  A person's own devices that hold their keys hand each other the key they stand with and the
+  key to pass on. What a device was handed so never takes the place of a key the relay admits.
+  Where the relay answers a stand not admitted, in a channel completed under the key the device
+  holds for it, the device makes the stand again under each key its person's own devices handed
+  it for that relay, and keeps the first the relay admits in place of the one it refused, with
+  the key to pass on that came with it. So what tells a later key from an earlier is the
+  relay's own answer, and nothing is carried beside a key to say it: no count and no time.
+  Between two keys the relay both reads nothing tells them apart, and a device keeps the one it
+  holds until the relay refuses it. A device handed no key the relay admits stands again by its
+  operator's invite.
 - *Read in.* *Proxying UDP in HTTP* (RFC 9298), Security Considerations, in the working group's
   own copy, `draft-ietf-masque-connect-udp` in `ietf-wg-masque/draft-ietf-masque-connect-udp`.
   *Tor Rendezvous Specification, Version 3*, sections 3.1.1 and 3.2, `rend-spec-v3.txt` in the
@@ -407,6 +418,7 @@ one who stands from a stranger.
   the working group's own copy, `draft-ietf-privacypass-architecture` in
   `ietf-wg-privacypass/base-drafts`. The RFCs as published could not be reached.
 - *Not built.* Unlinkable tokens, which are not designed.
+  A device's second stand under a key its person's own device handed it.
 
 **What an operator says to a relay is an ask, and the relay's answer is the channel's.** A
 relay's operator says two things to it: to read its rule, and to set it. Each is an ask, made in
