@@ -380,9 +380,30 @@ one stand and neither the second nor the third opens. *The people its operator i
 the first and the second to stand, and any of the three to open. The three are three keys: a
 relay refuses a rule whose third key is its first or its second, the one before each included,
 and a device refuses a key to open that is a key it stands with wherever it reads the two
-together, in a vault's word, in an operator's invite and in what it keeps. Each key says one of
-those who hold it and never which. A relay whose rule is anyone reads no tag, so it cannot tell
-one who stands from a stranger.
+together, in a vault's word, in an operator's invite, in what one of its person's own devices
+hands it and in what it keeps. Each key says one of those who hold it and never which. A relay
+whose rule is anyone reads no tag, so it cannot tell one who stands from a stranger.
+
+What a device does when its stand is not admitted. Those of a person's own devices that hold
+that person's keys hand each other, for the relay each stands at, the key it stands with there
+and the key to pass on, as a pair, inside a channel RFC 0005's handshake makes between the two,
+so a relay that carries that channel reads neither key. A device refuses a pair whose key to
+pass on is the key to stand with, as above. A device that holds no key to stand with at a relay
+holds the first pair it is handed for it. A device that holds one keeps it: a pair it is handed
+takes that key's place only after the relay has refused the key held and admitted the key
+handed. Where a relay answers a stand not admitted, in a channel completed under that relay's
+own key, the device makes the stand once more under each other key its person's own devices
+handed it for that relay, each in a channel of its own completed under the same key, and at no
+other relay. The first key the relay admits the device keeps, with the key to pass on that was
+handed with it, in place of the key the relay refused. Where the relay admits none, the device
+keeps what it held and says that the relay did not admit it. It makes one stand for each such
+key at each refusal of the key it holds, and none while that key is admitted. The key an
+operator's device keeps for the relay it operates is never replaced so. So what tells a later
+key from an earlier is the relay's own answer, and nothing is carried beside a key to say it:
+no count and no time. Between the two keys a relay reads for a place, the current and the one
+before, nothing tells them apart, and a device keeps the one it holds until the relay refuses
+it. A person none of whose devices holds a key the relay admits stands a device there again
+with an invite from the relay's operator.
 
 - *Why.* What a key lets its holder do is one thing. To stand is to be carried outward, and
   what a relay carries outward is seen as coming from the relay's address; to open is to reach a
@@ -400,25 +421,15 @@ one who stands from a stranger.
   before it is read until the next rotation. The seam is a token that proves its holder is one
   of those admitted and cannot be linked to another, as Privacy Pass issues, "unlinkable proofs"
   in place of a credential that follows a person.
-
-  A person's own devices that hold their keys hand each other the key they stand with and the
-  key to pass on. What a device was handed so never takes the place of a key the relay admits.
-  Where the relay answers a stand not admitted, in a channel completed under the key the device
-  holds for it, the device makes the stand again under each key its person's own devices handed
-  it for that relay, and keeps the first the relay admits in place of the one it refused, with
-  the key to pass on that came with it. So what tells a later key from an earlier is the
-  relay's own answer, and nothing is carried beside a key to say it: no count and no time.
-  Between two keys the relay both reads nothing tells them apart, and a device keeps the one it
-  holds until the relay refuses it. A device handed no key the relay admits stands again by its
-  operator's invite.
 - *Read in.* *Proxying UDP in HTTP* (RFC 9298), Security Considerations, in the working group's
   own copy, `draft-ietf-masque-connect-udp` in `ietf-wg-masque/draft-ietf-masque-connect-udp`.
   *Tor Rendezvous Specification, Version 3*, sections 3.1.1 and 3.2, `rend-spec-v3.txt` in the
   `torproject/torspec` repository. *The Privacy Pass Architecture* (RFC 9576), Introduction, in
   the working group's own copy, `draft-ietf-privacypass-architecture` in
   `ietf-wg-privacypass/base-drafts`. The RFCs as published could not be reached.
-- *Not built.* Unlinkable tokens, which are not designed.
-  A device's second stand under a key its person's own device handed it.
+- *Not built.* Unlinkable tokens, which are not designed. The stand made again under a handed
+  key: the reference's device, refused, stands again under the key it held, and a key another
+  of its person's devices handed takes the place of one of the same standing unasked.
 
 **What an operator says to a relay is an ask, and the relay's answer is the channel's.** A
 relay's operator says two things to it: to read its rule, and to set it. Each is an ask, made in
@@ -1275,7 +1286,10 @@ answer this page gives is a relay a few people share, run by one of them.
   for a vault's door that only the vault can stand under; a vault standing at more than one
   relay; a reservation that carries many labels on one connection; whether the tag at an open
   guards anything the door's label does not; how a holder shows it still stands on a channel
-  that is idle; a person's relay for each person on a machine two people share; the resolver a
+  that is idle; a person's relay for each person on a machine two people share; how a device
+  that passes on a key to open is told that key was replaced alone, since no stand is refused
+  by it; whether a device moves to the later of two keys a relay both reads before the earlier
+  is refused, which wants something carried beside a key and is not taken here; the resolver a
   carrying relay asks for a far relay's name, a party that has no row yet; the bytes of the asks
   and answers, which the golden encodings fix; whether a relay says, inside a channel's answer,
   the address it announces, which the signed answer carried; a token of admission that cannot be
@@ -1432,7 +1446,9 @@ reached when this page was written, the entry says so and asserts nothing.
   it stands at; every open sealed to the relay that admits it; each failure said by name, a far
   relay's as the word of the relay that carried; a vault's door for the hour, and no address
   published for a vault; the setting to dial directly; the reach note handing the key that
-  opens; what an operator says to a relay said in a channel completed under the key held for
+  opens; a refused stand made once more under each key the person's own devices handed for that
+  relay, and the first the relay admits kept in place of the one it refused; what an operator
+  says to a relay said in a channel completed under the key held for
   that relay and on no other route, and each answer said by name. Done when it includes the same
   run, in which the device holds one remote address for each relay it stands at, and the test of
   the release as amended; and, following it, when a device stands at two relays, a run in which
