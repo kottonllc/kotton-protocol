@@ -24,7 +24,7 @@ The reference answers it in three ways.
 
 In each, a machine the person did not choose is shown where their device is, at every
 connection, and the person's contacts decide which machines those are. A relay opens a
-connection only to carry one open for one who stands at it, and no device yet asks for that:
+connection only to carry one open for one its rule lets stand, and no device yet asks for that:
 each of the three is a connection the device opens itself. An open at a relay is made in a
 channel the relay keys and is sealed to that relay. It presents the caller's label for the hour,
 a signature under it over the channel's hash and the door's label, and, where the relay's rule
@@ -619,6 +619,9 @@ address in a text form, which is the CLI's to fix; what is kept, signed and tagg
   length, below, whatever it names. A list of version 1 is never longer than 8, under any later
   page that keeps version 1's readers, and under such a page the bytes of kinds 1 and 2 are
   never widened: what is new is a new kind. A person does not see it.
+- *Not built.* Another address tried after the stand. The reference's device tries each address
+  of kind 1, in the list's order, when its person adds the relay, and keeps the first that
+  proves the key; where that one stops answering afterwards, it tries no other.
 
 **A device asks a relay it stands at to carry one open.** The ask names the far relay by its key
 and its addresses, the list a reach note or a vault's line gives under that key, as written, and
@@ -895,8 +898,8 @@ is tried again. A person none of whose relays answers sends nothing beyond their
 one returns or they add another, which is `host relay add` and a reach note their devices sign
 again, asking no one. Nothing falls back to a direct dial by itself.
 
-- *Not built.* A delivery by the carry. The reference's relay carries one open for one who
-  stands at it, and its device can make that open; no delivery, first contact or path to a vault
+- *Not built.* A delivery by the carry. The reference's relay carries one open for one its rule
+  lets stand, and its device can make that open; no delivery, first contact or path to a vault
   yet asks for one. The reference makes a delivery on every path at once, each relay in the note
   and the device's own, by opening each itself; it keeps one copy by the envelope's key and
   takes the first acknowledgement that holds, as this page keeps; and nothing a person reads
