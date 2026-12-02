@@ -23,18 +23,20 @@ The reference answers it in three ways.
   device connects from.
 
 In each, a machine the person did not choose is shown where their device is, at every
-connection, and the person's contacts decide which machines those are. No relay opens a
-connection of its own. An open at a relay presents the caller's label for the hour, a signature
-under it over the time, and, where the relay's rule is narrowed, a tag over the label and the
-time under a key the relay's operator hands the people they invite.
+connection, and the person's contacts decide which machines those are. A relay opens a
+connection only to carry one open for one its rule lets stand, and no device yet asks for that:
+each of the three is a connection the device opens itself. An open at a relay is made in a
+channel the relay keys and is sealed to that relay. It presents the caller's label for the hour,
+a signature under it over the channel's hash and the door's label, and, where the relay's rule
+is narrowed, a tag over that hash and both labels under a key the rule reads to open.
 
-A relay tells a caller who it is by signing a value the caller chose, and that is the one thing
-its key signs. The connection beneath is HTTP, plain or under TLS as the relay's address says,
-and what a device believes of a relay is the key and not a certificate. A narrowed relay reads a
-tag under one of two keys: its operator's devices hold one, and the people the operator invites
-are handed the other. An operator reads the relay's rule and sets it by a request on a
-connection of its own, whose header carries the operator's key, a time in whole seconds and a
-signature over the two and the body.
+A relay tells a caller who it is by completing that channel under its key, which signs nothing.
+The connection beneath is HTTP, plain or under TLS as the relay's address says, and what a
+device believes of a relay is the key and not a certificate. A narrowed relay reads a tag under
+one of three keys: its operator's devices hold one, the people the operator invites are handed
+the second, and with it the third, which a reach note hands a contact and which opens and does
+not let its holder stand. An operator reads the relay's rule and sets it by an ask in the
+channel, under the operator's key, and the relay reads no header and no clock for it.
 
 A reach note names a list of relays, and a vault stands at a set of them. A device stands at
 one, which its person sets and may replace. A delivery is made on every path to the person at
@@ -202,7 +204,8 @@ no way to arrive, and no rule is set for one.
   for an ask that relay does not know, and not that the relay is older. A kind of ask added
   later that is meant to be carried is not admitted by a carrying relay that does not know it,
   as at any relay that does not know it.
-- *Not built.* Either answer, and the payload, with the channel they are made in.
+- *Not built.* The beginning again inside the channel, under a later version both sides speak:
+  the reference speaks one version, and that is built with the second.
 
 **A relay's key has one use, and a channel is not continued.** A relay is named, in its line and
 in a reach note, by an Ed25519 key, a key by RFC 0006. Under this page that key does one thing:
@@ -238,11 +241,6 @@ is the key the channel proves, whatever the connection beneath presents.
 - *What it costs.* One exchange for each ask on each hop, a round trip that a continued
   connection would save. A person does not see it: a circuit, once joined, carries what it
   carries with no further exchange.
-- *Not built.* The channel. The reference's relay tells a caller who it is by a signature, which
-  ends when the reference holds this page; until then a relay's key is in both uses, under the
-  analysis RFC 0005 names. A reservation and an open are each a request whose header carries
-  the label, a signature over the label and the time, and the tag, on the connection as the
-  relay's address gives it.
 
 **A reservation is made in the channel, and a holder comes in one.** To stand at a door a holder
 asks, in a channel, to stand: the ask names the door's label and whether the door is for
@@ -365,7 +363,6 @@ that rests on is said below.
   reached. In work, a fresh value and two exchanges for the one who opens, and two exchanges for
   the relay that admits, which also keeps one private half for at most 10 seconds on each
   channel. A person does not see it.
-- *Not built.* The seal, with the channel it is made over.
 
 **A relay's rule tells one who stands from one who opens.** A relay's rule is one of three, as
 it was: only its operator's devices, the people its operator invites, or anyone. To stand at a
@@ -546,12 +543,6 @@ of that.
 - *What it costs.* One channel for each thing said, so a rule read and then set is two
   exchanges. An operator whose relay is of a build before this ask is told not admitted, with
   both things it may mean, and not that the relay is older.
-- *Not built.* The ask and its answers. The reference's operator proves the relay by a channel
-  and then says its request on a connection of its own, as Context has it; its relay reads the
-  time against its own clock, within 30 seconds, keeps the time of the last set and refuses a
-  set no later, and writes, of each such request, a value made from the operator's key under a
-  value drawn for each run of the process. Each ends when the reference holds this page, and no
-  build says the request both ways.
 
 **An address says its kind, and a key may have more than one.** Every address this protocol
 writes for a machine to read is written one way: a relay's, in a relay's line, in a reach note's
@@ -628,8 +619,9 @@ address in a text form, which is the CLI's to fix; what is kept, signed and tagg
   length, below, whatever it names. A list of version 1 is never longer than 8, under any later
   page that keeps version 1's readers, and under such a page the bytes of kinds 1 and 2 are
   never widened: what is new is a new kind. A person does not see it.
-- *Not built.* The reference's note carries one address for each relay, a string that says no
-  kind, and a vault's line the same.
+- *Not built.* Another address tried after the stand. The reference's device tries each address
+  of kind 1, in the list's order, when its person adds the relay, and keeps the first that
+  proves the key; where that one stops answering afterwards, it tries no other.
 
 **A device asks a relay it stands at to carry one open.** The ask names the far relay by its key
 and its addresses, the list a reach note or a vault's line gives under that key, as written, and
@@ -760,7 +752,8 @@ until the list does. The list is changed by a pull request where it is written, 
 date; that changes no byte of an ask or an answer, so it changes no version of the channel.
 
 - *Not built.* An embedded address read both ways, the three ranges of this page's own, and the
-  list with the case that holds it row by row.
+  list with the case that holds it row by row. A carry to an address whose stream is TLS: the
+  reference's relay opens nothing to one.
 
 **The far relay admits the open as it admits any.** It opens the seal and reads the signature
 and, where its rule is narrowed, the tag, on its own channel, and tells the door's holder to
@@ -790,14 +783,15 @@ a door stands.
   left to hold, and recovery would ask more of them than a phrase and a line. The relay's rule
   is not set aside by a stranger: the door is made by a holder the rule let stand.
 - *Read in.* *Tor Rendezvous Specification, Version 3*, sections 3.1.1 and 3.2, as above.
-- *Not built.* The door for strangers, of either kind. A label for a vault's door that only the
-  vault can stand under is not designed. Practice has an answer, a key blinded for each period:
-  "Any client that knows the hidden service's public identity key can derive these blinded
-  signing keys for a given period", and only the service can sign under them. It is read in the
-  same specification's Appendix A and in *Key Blinding for Signature Schemes*,
-  `draft-irtf-cfrg-signature-key-blinding` in the `cfrg` organisation's repository of that name,
-  which is a draft and no RFC. It would be a second way to make an Ed25519 key, and RFC 0006 is
-  read against it before it is taken.
+- *Not built.* A vault's door for the hour. The reference's relay admits a door for strangers of
+  either kind, and a ceremony's is stood at; no holder stands at a door for the hour. A label
+  for a vault's door that only the vault can stand under is not designed. Practice has an
+  answer, a key blinded for each period: "Any client that knows the hidden service's public
+  identity key can derive these blinded signing keys for a given period", and only the service
+  can sign under them. It is read in the same specification's Appendix A and in *Key Blinding
+  for Signature Schemes*, `draft-irtf-cfrg-signature-key-blinding` in the `cfrg` organisation's
+  repository of that name, which is a draft and no RFC. It would be a second way to make an
+  Ed25519 key, and RFC 0006 is read against it before it is taken.
 
 **What the ends prove is not changed by a relay that carries.** Read against RFC 0005, rule by
 rule.
@@ -879,14 +873,6 @@ no trust in an operator: the reference's relay is the project's software and is 
 principles as its apps are; and an operator who means to keep nothing is given a relay that
 keeps nothing.
 
-- *Not built.* The run. The reference has a test of what its relay holds after reservations, an
-  open and a change of rule, `the_relays_state_holds_no_durable_key_after_a_run`: it holds that
-  what the relay keeps in memory is keyed by the labels that stood there and by no other, and
-  that its state directory holds four files, its key, its lock, its operators and its rule, the
-  rule with four fields. It reads no log and nothing a relay wrote elsewhere, and no relay yet
-  carries outward. The run this page asks is that test's kind, over a relay that carried, and
-  reads everything the relay wrote. The second run is not built either.
-
 **A delivery is made on every path at once, and one copy is kept.** A path is a relay the
 recipient's note names, reached through a relay the device stands at: where the note's relay is
 one the device stands at, the device opens the pair's door there; where it is another, the
@@ -912,9 +898,11 @@ is tried again. A person none of whose relays answers sends nothing beyond their
 one returns or they add another, which is `host relay add` and a reach note their devices sign
 again, asking no one. Nothing falls back to a direct dial by itself.
 
-- *Not built.* The carry. The reference makes a delivery on every path at once, each relay in
-  the note and the device's own, by opening each itself; it keeps one copy by the envelope's key
-  and takes the first acknowledgement that holds, as this page keeps; and nothing a person reads
+- *Not built.* A delivery by the carry. The reference's relay carries one open for one its rule
+  lets stand, and its device can make that open; no delivery, first contact or path to a vault
+  yet asks for one. The reference makes a delivery on every path at once, each relay in the note
+  and the device's own, by opening each itself; it keeps one copy by the envelope's key and
+  takes the first acknowledgement that holds, as this page keeps; and nothing a person reads
   there names the path that worked, which this page changes.
 - *What it costs.* A person who stands at S relays, sending to a person whose note names R,
   makes S times R paths, with the same sealed bytes on each; the reference, whose device stands
@@ -960,7 +948,11 @@ keeps for that relay is the one the issuer's record names, and never the one its
 - *Read in.* *HTTP Semantics* (RFC 9110), sections 15.6.3 and 15.6.5, and *The Proxy-Status
   HTTP Response Header Field* (RFC 9209), sections 2 and 4, each as published, in the HTTP
   working group's own copy of its specifications, the `httpwg/httpwg.github.io` repository.
-- *Not built.* Any of it: no relay carries outward, so no relay has a word to give.
+- *Not built.* What a device does with that word. The reference's relay gives it: reached, or
+  not reached in the one form and at the one time, and the far relay's answer marked as the far
+  relay's. No delivery, first contact or path to a vault is yet carried, so nothing a person
+  reads names a relay as the one that said it, and no ceremony compares the key a relay says was
+  reached with the issuer's record.
 
 **First contact is one case of this.** `contact pair` makes a code and waits at each relay its
 device stands at, at a door for strangers under a label the code derives, and shows the code and
@@ -1251,10 +1243,10 @@ answer this page gives is a relay a few people share, run by one of them.
   first and no relay of a tagged version lacks it; a kind added after that tag is added as
   VERSIONING.md has a request added. A relay is asked everything on one route, the channel's,
   and reads no key, no time and no signature from a header on any. It reads no clock to admit
-  anything and keeps no time. The request the reference's operator says today, on a connection
-  of its own, was never a request of this repository, so no version shipped it and
-  VERSIONING.md keeps nothing of it: it leaves the reference in the change that builds this
-  page, and no relay answers it beside the ask. An operator runs both ends and brings both to
+  anything and keeps no time. The request the reference's operator said before this ask, on a
+  connection of its own, was never a request of this repository, so no version shipped it and
+  VERSIONING.md keeps nothing of it: it left the reference in the change that built this ask,
+  and no relay answers it beside the ask. An operator runs both ends and brings both to
   that build. Between the two, a device of the later build is told not admitted by a relay of
   the earlier and says what that may mean, and a device of the earlier finds no route at a relay
   of the later.

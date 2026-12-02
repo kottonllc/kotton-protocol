@@ -100,9 +100,9 @@ negative and by no other value, so that rule of RFC 0005 reads as it did.
 | A key: the identity point's encoding | `0100000000000000000000000000000000000000000000000000000000000000` | No key: it decodes to the identity |
 | A signature: `R` the identity point's encoding, `S` zero | `01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000` | Refused because `R` decodes to the identity. Under a key that passes the equation refuses it as well, so it does not alone show that clause held; the owed signature with this `R` does |
 
-**The vectors owed.** kottonllc/kotton#564 owes them: the reference generates each and adds it
-to this page by pull request, and none is invented. No tag of this repository is cut, and that
-issue does not close, before they are in the page. Each is stated by what makes it tell one
+**The vectors owed.** The reference owes them: it generates each and adds it to this page by
+pull request, and none is invented. No tag of this repository is cut, and the reference's issue
+for them does not close, before they are in the page. Each is stated by what makes it tell one
 rule from another: but for those marked, it is accepted by the rule with one clause taken out
 and by no other such rule. A marked entry is refused by two clauses, both named, and no vector
 can part them.
@@ -172,19 +172,19 @@ can part them.
   holds the keys of the devices it was told of and is the side such a signature is shown to, and
   a relay's operator's, which carries such a handshake with its certificates encrypted and
   learns no durable identity from it; both read as they did. That model has no row for one who
-  connects to a listener, and kottonllc/kotton-protocol#73 owes it. RFC 0005's handshake, which
-  signs nothing and shows no key to one who does not hold the responder's, is what ends this,
-  and nothing here delays it.
+  connects to a listener, and this repository owes it. RFC 0005's handshake, which signs nothing
+  and shows no key to one who does not hold the responder's, is what ends this, and nothing here
+  delays it.
 - RFC 0005's exchange is untouched: a side still closes on an exchange that yields all zeros.
 - Left open: whether a later suite replaces Ed25519, which this page neither helps nor hinders.
 
 ## Reaches
 
-- `kotton`: the verifying key becomes a type in a crate beneath `kotton-pair` whose construction
-  is the key's clause and whose one check is the signature's, and no other crate links the
-  signature library (kottonllc/kotton#565); the handshake's signature on the QUIC path, the
-  threshold provider's assembled signature and the key log's validation come under it, and the
-  vectors owed above are generated there and held in its tests (kottonllc/kotton#564).
+- `kotton`: the verifying key becomes a type in a crate beneath `kotton-pair` whose
+  construction is the key's clause and whose one check is the signature's, and no other crate
+  links the signature library; the handshake's signature on the QUIC path, the threshold
+  provider's assembled signature and the key log's validation come under it, and the vectors
+  owed above are generated there and held in its tests.
 - `kotton-protocol`: this page, and RFC 0005 corrected in the same pull request, in four
   sentences: the rule for the keys an inception or a recovery rotation names, and the rule for a
   device event that admits a key, each gain the case of a value that is no key; a whole copy is
