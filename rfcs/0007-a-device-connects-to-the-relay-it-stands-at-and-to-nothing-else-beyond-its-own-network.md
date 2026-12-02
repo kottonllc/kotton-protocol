@@ -427,8 +427,10 @@ with an invite from the relay's operator.
 - *Not built.* Unlinkable tokens, which are not designed. An admission taken by each of several
   people: where two people on one machine hold one key the relay refuses and each was handed
   the key it admits, the reference makes the one stand and the pair takes the refused key's
-  place for the person whose stand it was; the other keeps what they held until a stand of
-  their own.
+  place for one of them; the other keeps what they held until the relay refuses it to a stand
+  again. Each other key: of the pairs one device handed, the reference keeps the last and
+  stands under no earlier one. A stand that fails short of the relay's answer: the reference
+  makes no more stands for that refusal.
 
 **What an operator says to a relay is an ask, and the relay's answer is the channel's.** A
 relay's operator says two things to it: to read its rule, and to set it. Each is an ask, made in
