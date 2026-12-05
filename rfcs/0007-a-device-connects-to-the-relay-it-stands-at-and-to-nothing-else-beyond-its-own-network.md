@@ -635,10 +635,11 @@ address in a text form, which is the CLI's to fix; what is kept, signed and tagg
   the first that proves the key. Where that one stops answering afterwards, it tries the others
   in that order and stands at the first that proves the key, and an open it makes through that
   relay, to another of its person's devices, to a vault or as a delivery to a contact, goes
-  where its stands are. Three things do not: where one of those devices or a vault names the
-  relay it stands at, the key is proved at the address it named; first contact's door is stood
-  at and opened at the address the device kept; and a vault tries a sleeping sender's outbox at
-  the address it kept.
+  where its stands are. These do not: where one of those devices or a vault names the relay it
+  stands at, the key is proved at the address it named; first contact's door is stood at and
+  opened at the address the device kept; an invite's door is stood at the address its holder
+  kept and opened at the address its code names; and a vault tries a sleeping sender's outbox
+  at the address it kept.
 
 **A device asks a relay it stands at to carry one open.** The ask names the far relay by its key
 and its addresses, the list a reach note or a vault's line gives under that key, as written, and
