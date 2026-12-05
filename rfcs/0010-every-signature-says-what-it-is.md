@@ -64,8 +64,12 @@ added by a pull request to this page; after it, by an RFC that says so.
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
 
-*Not built.* A log event's row and the device daemon's. No vector of a log event is committed
-yet. The device daemon's login signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge,
+*Not built.* The device daemon's row, and a log event's row for a log in the form held today.
+The log that names devices (RFC 0005) is signed under its row: the reference builds that form,
+refuses a signature over its bare 216 bytes, and commits its vectors, each the 216 bytes, the
+digest and a signature. No daemon writes or reads that form yet. Every log held today is in the
+earlier form, which is signed without the tag until the change that makes the log name devices
+reaches the daemons. The device daemon's login signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge,
 and reads its person beside the signature, until its own change.
 
 **A log event's digest is over what is signed.** An event's signed message is the 19 bytes of
