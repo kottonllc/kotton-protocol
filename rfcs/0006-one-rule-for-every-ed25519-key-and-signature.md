@@ -93,8 +93,8 @@ admission is read, so it is not admitted, withdraws nothing, and is not one of t
 share a Montgomery form. Among keys that pass, a Montgomery form is shared by a key and its
 negative and by no other value, so that rule of RFC 0005 reads as it did.
 
-**The vectors.** Each key and each signature is refused, and the event stands. An implementation
-holds every one in a test.
+**The vectors.** A row that begins *A key* or *A signature* is refused. Each event stands, and
+the last row is every device the second admits. An implementation holds every one in a test.
 
 | What | Bytes, hex | What it shows |
 |---|---|---|
