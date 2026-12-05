@@ -398,23 +398,24 @@ takes that key's place only after the relay has refused the key held and admitte
 handed. Where a relay answers a stand not admitted, in a channel completed under that relay's
 own key, the device makes the stand once more under each other key that one of its person's own
 devices last handed it for that relay, each in a channel of its own completed under the same
-key, and at no other relay. Of the pairs one device handed, the last is the one kept and stood
-under: a later pair is that device's own word that the earlier is no longer what it stands with,
-so a device keeps no more than one pair for each device that hands it one, and no history of a
-person's keys at a relay. The first key the relay admits the device keeps, with the key to pass
-on that was handed with it, in place of the key the relay refused. Only the relay's own answer,
-in a channel completed under its key, moves the device from one key to the next: a stand that
-fails short of that answer says nothing of the key, so the device makes no more stands for that
-refusal. Where the relay admits none, the device keeps what it held and says that the relay did
-not admit it. It makes at most one stand for each such key at each refusal of the key it holds,
-makes them again at the next refusal, and makes none while that key is admitted. The key an
-operator's device keeps for the relay it operates is never replaced so. So what tells a later
-key from an earlier is the relay's own answer, and between two pairs one device handed it is the
-order that device handed them in; nothing is carried beside a key to say either: no count and no
-time. Between the two keys a relay reads for a place, the current and the one before, nothing
-tells them apart, and a device keeps the one it holds until the relay refuses it. A person none
-of whose devices holds a key the relay admits stands a device there again with an invite from
-the relay's operator.
+key, and at no other relay. Beside the pair it holds, which stays until the relay refuses it, a
+device keeps of the pairs one device handed only the last, and stands under no earlier one: a
+later pair is that device's own word that the earlier is no longer what it stands with. So
+beside the pair it holds a device keeps no more than one pair for each device that hands it one,
+and no history of a person's keys at a relay. The first key the relay admits the device keeps,
+with the key to pass on that was handed with it, in place of the key the relay refused. Only the
+relay's own answer, in a channel completed under its key, moves the device from one key to the
+next: a stand that fails short of that answer says nothing of the key, so the device makes no
+more stands for that refusal. Where the relay admits none, the device keeps what it held and
+says that the relay did not admit it. It makes at most one stand for each such key at each
+refusal of the key it holds, makes them again at the next refusal, and makes none while that key
+is admitted. The key an operator's device keeps for the relay it operates is never replaced so.
+So what tells a later key from an earlier is the relay's own answer, and between two pairs one
+device handed it is the order they reached it in, each inside a channel made with that device;
+nothing is carried beside a key to say either: no count and no time. Between the two keys a
+relay reads for a place, the current and the one before, nothing tells them apart, and a device
+keeps the one it holds until the relay refuses it. A person none of whose devices holds a key
+the relay admits stands a device there again with an invite from the relay's operator.
 
 - *Why.* What a key lets its holder do is one thing. To stand is to be carried outward, and
   what a relay carries outward is seen as coming from the relay's address; to open is to reach a
@@ -439,10 +440,13 @@ the relay's operator.
   the working group's own copy, `draft-ietf-privacypass-architecture` in
   `ietf-wg-privacypass/base-drafts`. The RFCs as published could not be reached.
 - *Not built.* Unlinkable tokens, which are not designed. The last pair each device handed, in
-  two cases. Where a device hands a pair whose key to stand with is the key held, the reference
-  keeps the pair that device handed before it, and stands under its key at a refusal. Where two
-  devices handed one key, the reference keeps it as the later one's, so once that device hands
-  another key the first is stood under no more, though it is the last the other device handed.
+  three cases. Where a device hands a pair whose key to stand with is the key held, the
+  reference keeps the pair that device handed before it, and stands under its key at a refusal.
+  Where two devices handed one key, the reference keeps it as the later one's, so once that
+  device hands another key the first is stood under no more, though it is the last the other
+  device handed. Where a device holds the first pair it was handed and an invite is stood in its
+  place, the reference keeps that pair no longer, and stands under it at a refusal only once the
+  device that handed it hands it again.
 
 **What an operator says to a relay is an ask, and the relay's answer is the channel's.** A
 relay's operator says two things to it: to read its rule, and to set it. Each is an ask, made in
