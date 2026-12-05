@@ -406,19 +406,21 @@ and no history of a person's keys at a relay. The first key the relay admits the
 with the key to pass on that was handed with it, in place of the key the relay refused. Where
 two of a person's own devices last handed it one key to stand with and different keys to pass
 on, the device makes one stand under that key, and the key to pass on it keeps with it is the
-one in the pair that reached it later. Only the relay's own answer, in a channel completed under
-its key, moves the device from one key to the next: a stand that fails short of that answer says
-nothing of the key, so the device makes no more stands for that refusal. Where the relay admits
-none, the device keeps what it held and says that the relay did not admit it. It makes at most
-one stand for each such key at each refusal of the key it holds, makes them again at the next
-refusal, and makes none while that key is admitted. The key an operator's device keeps for the
-relay it operates is never replaced so. So what tells a later key from an earlier is the relay's
-own answer, and between two pairs handed it, by one device or by two, it is the order they
-reached it in, each inside a channel made with the device that handed it; nothing is carried
-beside a key to say either: no count and no time. Between the two keys a relay reads for a
-place, the current and the one before, nothing tells them apart, and a device keeps the one it
-holds until the relay refuses it. A person none of whose devices holds a key the relay admits
-stands a device there again with an invite from the relay's operator.
+one in the pair that reached it later. Where that key is the key it holds, nothing it holds
+changes, the key to pass on included, and the pair is still the last that device handed. Only
+the relay's own answer, in a channel completed under its key, moves the device from one key to
+the next: a stand that fails short of that answer says nothing of the key, so the device makes
+no more stands for that refusal. Where the relay admits none, the device keeps what it held and
+says that the relay did not admit it. It makes at most one stand for each such key at each
+refusal of the key it holds, makes them again at the next refusal, and makes none while that key
+is admitted. The key an operator's device keeps for the relay it operates is never replaced so.
+So what tells a later key from an earlier is the relay's own answer, and between two pairs
+handed it, by one device or by two, it is the order they reached it in, each inside a channel
+made with the device that handed it; nothing is carried beside a key to say either: no count and
+no time. Between the two keys a relay reads for a place, the current and the one before, nothing
+tells them apart, and a device keeps the one it holds until the relay refuses it. A person none
+of whose devices holds a key the relay admits stands a device there again with an invite from
+the relay's operator.
 
 - *Why.* What a key lets its holder do is one thing. To stand is to be carried outward, and
   what a relay carries outward is seen as coming from the relay's address; to open is to reach a
