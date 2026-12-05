@@ -137,6 +137,13 @@ relay holds its key, and it gives an ask a value to be made over. A relay keeps 
 label and answers none: no ask leaves an address at a relay under a label, and none is answered
 with an address left there.
 
+- *Not built.* Every channel held to the key its caller holds. The reference's device holds the
+  key its relay's line gave in each stand there and in each open it makes through that relay, to
+  another of its person's devices, to a vault or as a delivery to a contact. A vault tries a
+  sleeping sender's outbox in a channel held to no key. A device that opens at a relay it does
+  not stand at, as the reference's still does, holds its channel there to no key either, where
+  a note or one of those devices gave it that relay's key.
+
 **A relay answers a version it does not speak, and an ask it does not know.** A caller opens
 with the latest version it speaks. A build, a relay's or a caller's, speaks every version from
 the lowest it accepts to the highest it speaks, so the one byte, which names a highest version,
@@ -623,11 +630,16 @@ address in a text form, which is the CLI's to fix; what is kept, signed and tagg
   length, below, whatever it names. A list of version 1 is never longer than 8, under any later
   page that keeps version 1's readers, and under such a page the bytes of kinds 1 and 2 are
   never widened: what is new is a new kind. A person does not see it.
-- *Not built.* An open made where the stands went. The reference's device tries each address
-  of kind 1, in the list's order, when its person adds the relay, and keeps the first that
-  proves the key. Where that one stops answering afterwards, it tries the others in that order
-  and stands at the first that proves the key; an open it makes through the relay goes to the
-  address it kept.
+- *Not built.* Every connection to a relay made where the stands went. The reference's device
+  tries each address of kind 1, in the list's order, when its person adds the relay, and keeps
+  the first that proves the key. Where that one stops answering afterwards, it tries the others
+  in that order and stands at the first that proves the key, and an open it makes through that
+  relay, to another of its person's devices, to a vault or as a delivery to a contact, goes
+  where its stands are. These do not: where one of those devices or a vault names the relay it
+  stands at, the key is proved at the address it named; first contact's door is stood at and
+  opened at the address the device kept; an invite's door is stood at the address its holder
+  kept and opened at the address its code names; and a vault tries a sleeping sender's outbox
+  at the address it kept.
 
 **A device asks a relay it stands at to carry one open.** The ask names the far relay by its key
 and its addresses, the list a reach note or a vault's line gives under that key, as written, and
