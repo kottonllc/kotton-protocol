@@ -623,9 +623,11 @@ address in a text form, which is the CLI's to fix; what is kept, signed and tagg
   length, below, whatever it names. A list of version 1 is never longer than 8, under any later
   page that keeps version 1's readers, and under such a page the bytes of kinds 1 and 2 are
   never widened: what is new is a new kind. A person does not see it.
-- *Not built.* Another address tried after the stand. The reference's device tries each address
+- *Not built.* An open made where the stands went. The reference's device tries each address
   of kind 1, in the list's order, when its person adds the relay, and keeps the first that
-  proves the key; where that one stops answering afterwards, it tries no other.
+  proves the key. Where that one stops answering afterwards, it tries the others in that order
+  and stands at the first that proves the key; an open it makes through the relay goes to the
+  address it kept.
 
 **A device asks a relay it stands at to carry one open.** The ask names the far relay by its key
 and its addresses, the list a reach note or a vault's line gives under that key, as written, and
