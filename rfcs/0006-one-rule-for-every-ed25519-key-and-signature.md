@@ -93,12 +93,16 @@ admission is read, so it is not admitted, withdraws nothing, and is not one of t
 share a Montgomery form. Among keys that pass, a Montgomery form is shared by a key and its
 negative and by no other value, so that rule of RFC 0005 reads as it did.
 
-**The vectors.** Each is refused. An implementation holds every one in a test.
+**The vectors.** Each key and each signature is refused, and the event stands. An implementation
+holds every one in a test.
 
 | What | Bytes, hex | What it shows |
 |---|---|---|
 | A key: the identity point's encoding | `0100000000000000000000000000000000000000000000000000000000000000` | No key: it decodes to the identity |
 | A signature: `R` the identity point's encoding, `S` zero | `01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000` | Refused because `R` decodes to the identity. Under a key that passes the equation refuses it as well, so it does not alone show that clause held; the owed signature with this `R` does |
+| An event's predecessor: an inception, whole, in the form of the log that names devices (RFC 0005), signed as RFC 0010 has it | `000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c00010001d9e2743b32afb5669f11754366a53816e70d3302f6bc3f622e2c8bc7ce2f7fa20000000000000000000196007875b3e84217de67ed6abd9020492df1869fc0af1e0d0c371220a1bb7b60000000000000000000000000000000000000000000000000000000000000000000f9602105eeb474f2a4ae36d31e04070912093b84f758951c858d44023df8c7e6069ecedce9a6be700162ed8e3e4341b81815c9f6bbbdd8b470d7176d50292f0c000120828bf5c5bdcacb684863336c202fb5599da48be5596615742170705beca9f7015a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a010143046bfe4092b3e94994eada15dcc20d8aaa07b658fd3954eb8e0efb8bdca5de` | It commits the authority the event below is signed under |
+| An event: a phrase recovery rotation over that inception, whole, with the salt `5a` thirty-two times and its root. Its last 128 bytes are the four values it names, ascending: a value of small order, a key that passes, a canonically encoded value outside the subgroup, a key that passes | `cc83889421990b394e1efbdded7992e20ae549d99c9f3150cd886c47bc51b6a40000000000000001cc83889421990b394e1efbdded7992e20ae549d99c9f3150cd886c47bc51b6a4048139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b39400010001c9daee81c5b3c0498b8be7b81921607f47b769a57ba660d3ad8961e76b80d21f01000000000001518001e246e9538b2d7d1f1ccf9b9b480bd820021d054ea713dbfee149cb2bc78da3250120828bf5c5bdcacb684863336c202fb5599da48be5596615742170705beca9f7d2f1391881e06ef90c761bd7a9ab6c7df777ed8d4606bd2ac1fc983d9176a2f722f3daf43964e6d8561d793ee799c12c63f540925978ca6010ab1396cebb49060001d54207da194977dcf46adbfec2bc2e75b52d5a8a42184fedfdc00024f0e3e8da015a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a010426e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc054ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a85e2a648325bc9a8f481c735248eda873674ff86f0a74835f61c4b8e2eb0a4879884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b` | The copy is whole, the event stands, and the first and third values are no device |
+| The devices that event admits | `4ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a8884b8857f4eaa1613c61504db34d4beaf346517a0e31de3cddd4d9b4201d9d0b` | The two keys, ascending, and nothing else |
 
 **The vectors owed.** The reference owes them: it generates each and adds it to this page by
 pull request, and none is invented. No tag of this repository is cut, and the reference's issue
@@ -133,9 +137,6 @@ can part them.
   its canonical encoding, accepts the three other encodings of the identity as keys and the one
   above as `R`, and the rule refuses all four.
 - One key, one message and one signature that pass.
-- An event: a recovery rotation, whole, with its salt and its root, that names two keys that
-  pass, one value of small order and one canonically encoded value outside the subgroup. The
-  copy is whole, the event stands, and the devices it admits are the two keys and nothing else.
 
 ## Consequences
 
