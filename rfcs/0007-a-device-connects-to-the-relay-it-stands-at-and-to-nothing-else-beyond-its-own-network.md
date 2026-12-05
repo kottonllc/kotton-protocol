@@ -396,18 +396,25 @@ pass on is the key to stand with, as above. A device that holds no key to stand 
 holds the first pair it is handed for it. A device that holds one keeps it: a pair it is handed
 takes that key's place only after the relay has refused the key held and admitted the key
 handed. Where a relay answers a stand not admitted, in a channel completed under that relay's
-own key, the device makes the stand once more under each other key its person's own devices
-handed it for that relay, each in a channel of its own completed under the same key, and at no
-other relay. The first key the relay admits the device keeps, with the key to pass on that was
-handed with it, in place of the key the relay refused. Where the relay admits none, the device
-keeps what it held and says that the relay did not admit it. It makes one stand for each such
-key at each refusal of the key it holds, and none while that key is admitted. The key an
+own key, the device makes the stand once more under each other key that one of its person's own
+devices last handed it for that relay, each in a channel of its own completed under the same
+key, and at no other relay. Of the pairs one device handed, the last is the one kept and stood
+under: a later pair is that device's own word that the earlier is no longer what it stands with,
+so a device keeps no more than one pair for each device that hands it one, and no history of a
+person's keys at a relay. The first key the relay admits the device keeps, with the key to pass
+on that was handed with it, in place of the key the relay refused. Only the relay's own answer,
+in a channel completed under its key, moves the device from one key to the next: a stand that
+fails short of that answer says nothing of the key, so the device makes no more stands for that
+refusal. Where the relay admits none, the device keeps what it held and says that the relay did
+not admit it. It makes at most one stand for each such key at each refusal of the key it holds,
+makes them again at the next refusal, and makes none while that key is admitted. The key an
 operator's device keeps for the relay it operates is never replaced so. So what tells a later
-key from an earlier is the relay's own answer, and nothing is carried beside a key to say it:
-no count and no time. Between the two keys a relay reads for a place, the current and the one
-before, nothing tells them apart, and a device keeps the one it holds until the relay refuses
-it. A person none of whose devices holds a key the relay admits stands a device there again
-with an invite from the relay's operator.
+key from an earlier is the relay's own answer, and between two pairs one device handed it is the
+order that device handed them in; nothing is carried beside a key to say either: no count and no
+time. Between the two keys a relay reads for a place, the current and the one before, nothing
+tells them apart, and a device keeps the one it holds until the relay refuses it. A person none
+of whose devices holds a key the relay admits stands a device there again with an invite from
+the relay's operator.
 
 - *Why.* What a key lets its holder do is one thing. To stand is to be carried outward, and
   what a relay carries outward is seen as coming from the relay's address; to open is to reach a
@@ -431,13 +438,11 @@ with an invite from the relay's operator.
   `torproject/torspec` repository. *The Privacy Pass Architecture* (RFC 9576), Introduction, in
   the working group's own copy, `draft-ietf-privacypass-architecture` in
   `ietf-wg-privacypass/base-drafts`. The RFCs as published could not be reached.
-- *Not built.* Unlinkable tokens, which are not designed. An admission taken by each of several
-  people: where two people on one machine hold one key the relay refuses and each was handed
-  the key it admits, the reference makes the one stand and the pair takes the refused key's
-  place for one of them; the other keeps what they held until the relay refuses it to a stand
-  again. Each other key: of the pairs one device handed, the reference keeps the last and
-  stands under no earlier one. A stand that fails short of the relay's answer: the reference
-  makes no more stands for that refusal.
+- *Not built.* Unlinkable tokens, which are not designed. The last pair each device handed, in
+  two cases. Where a device hands a pair whose key to stand with is the key held, the reference
+  keeps the pair that device handed before it, and stands under its key at a refusal. Where two
+  devices handed one key, the reference keeps it as the later one's, so once that device hands
+  another key the first is stood under no more, though it is the last the other device handed.
 
 **What an operator says to a relay is an ask, and the relay's answer is the channel's.** A
 relay's operator says two things to it: to read its rule, and to set it. Each is an ask, made in
@@ -1456,8 +1461,9 @@ reached when this page was written, the entry says so and asserts nothing.
   it stands at; every open sealed to the relay that admits it; each failure said by name, a far
   relay's as the word of the relay that carried; a vault's door for the hour, and no address
   published for a vault; the setting to dial directly; the reach note handing the key that
-  opens; a refused stand made once more under each key the person's own devices handed for that
-  relay, and the first the relay admits kept in place of the one it refused; what an operator
+  opens; a refused stand made once more under the key each of the person's own devices last
+  handed for that relay, no more of them made after one that fails short of the relay's answer,
+  and the first the relay admits kept in place of the one it refused; what an operator
   says to a relay said in a channel completed under the key held for
   that relay and on no other route, and each answer said by name. Done when it includes the same
   run, in which the device holds one remote address for each relay it stands at, and the test of
