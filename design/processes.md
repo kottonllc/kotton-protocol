@@ -12,7 +12,7 @@ crate answers the question "on whose authority does this act?"
 | `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts | `kuserd` only | a socket pair handed to it at spawn, so there is no path to impersonate it on |
 | `kinferd` | the inference runtime: no key, no store, no network | `kuserd` only | a pair of pipes at spawn; kernel sandboxing on Linux |
 | `ksyncd` | watches the local tree and triggers sync; no key | `kuserd` | the user socket with a bootstrap token |
-| `kquicd` | accepts incoming QUIC connections and hands them to the daemon after checking their trust floor; no key | remote devices; `kuserd` | QUIC in; the user socket out |
+| `kquicd` | the QUIC gateway: carries the peer listener's frames to the user daemon over the user socket and answers nothing; holds no key of Kotton's | remote devices; `kuserd` | QUIC in; the user socket out |
 | `khttpd` | the HTTP and WebSocket gateway for a browser; holds a remote-origin token and can reach no local-tier verb | a browser; `kuserd` | HTTPS in; the user socket or a relayed circuit out |
 | `kvaultd` | the vault: keeps sealed packs it cannot open; no apps, no display, no plaintext verb | devices, the relay, the landlord | QUIC with seven verbs; a local control socket; HTTP to a shelf |
 | `kotton-relay` | circuits; no inbox | nodes, vaults, gateways; a relay it carries to | HTTP and one WebSocket route |
