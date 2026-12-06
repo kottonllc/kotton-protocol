@@ -41,13 +41,15 @@ one process reading the keychain for every user on the machine, are on the [not-
 list](not-yet.md).
 
 Every request on every socket has a trust tier, assigned in one exhaustive match: a new
-request is a compile error until someone assigns it one. A remote caller is answered by the
-user daemon and by no process in front of it. A device is answered by the one handshake,
-under a key the daemon holds, at the door it reached: the peer listener's, whether its frames
-came over QUIC, a relay's circuit or `kquicd`, or a door the daemon opened on the local
-network. A browser is answered by its sealed channel's ceremony, through `khttpd`. A gateway
-carries frames it cannot open and holds no key of Kotton's. From there each is answered only
-the verbs its tier allows, a device as the peer the handshake named.
+request is a compile error until someone assigns it one. A remote caller of the user daemon is
+answered by that daemon and by no process in front of it. A device is answered by the one
+handshake, under a key the daemon holds, at the door it reached: the peer listener's, whether
+its frames came over QUIC, a relay's circuit or `kquicd`, or a door the daemon opened on the
+local network. A browser is answered by the ceremony of the browser's door, through `khttpd`.
+A gateway carries frames it cannot open and holds none of a person's keys. From there each is
+answered only the verbs its tier allows, a device as the peer the handshake named. Pairing's
+socket is not such a door: a device that reaches it is answered by pairing's ceremony, under
+TLS that carries no identity, and not by the handshake.
 
 The REPL path builds and runs with no compositor, no guest app and no GTK (`just
 headless::build`). The window adds `kuid`, the GPU renderer and the three bundled apps; the
