@@ -8,7 +8,7 @@ crate answers the question "on whose authority does this act?"
 | Process | What it is | Talks to | Over |
 | --- | --- | --- | --- |
 | `kdeviced` | the device daemon; runs as the same OS user as each `kuserd` it starts and each client that reaches it; when it runs, starts one `kuserd` per registered user, and reads one entry of the platform keychain, the device operational key, for a supervised child that asks; it can reach no user's data | spawns `kuserd`; the operator CLI `kctl` | a device socket with challenge-response |
-| `kuserd` | the user daemon; opens the platform keychain and reads from it the device operational key and the roots of every user it serves; holds the keys, store, apps, windows and sync engine of those users, and the one peer listener: each user on the machine when `kotton-start` runs it, one user when `kdeviced` starts it | the CLI and REPL, the shell, the sidecars, peers | the user socket; QUIC with mutual TLS to peers |
+| `kuserd` | the user daemon; opens the platform keychain and reads from it the device operational key and the roots of every user it serves; holds the keys, store, apps, windows and sync engine of those users, and the one peer listener: each user on the machine when `kotton-start` runs it, one user when `kdeviced` starts it | the CLI and REPL, the shell, the sidecars, peers | the user socket; QUIC to peers, carrying the one handshake under TLS that carries no identity |
 | `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts | `kuserd` only | a socket pair handed to it at spawn, so there is no path to impersonate it on |
 | `kinferd` | the inference runtime: no key, no store, no network | `kuserd` only | a pair of pipes at spawn; kernel sandboxing on Linux |
 | `ksyncd` | watches the local tree and triggers sync; no key | `kuserd` | the user socket with a bootstrap token |
@@ -41,8 +41,15 @@ one process reading the keychain for every user on the machine, are on the [not-
 list](not-yet.md).
 
 Every request on every socket has a trust tier, assigned in one exhaustive match: a new
-request is a compile error until someone assigns it one. A remote caller reaches a gateway
-that holds no key and no state, and from there only the verbs its tier allows.
+request is a compile error until someone assigns it one. A remote caller of the user daemon is
+answered by that daemon and by no process in front of it. A device is answered by the one
+handshake, under a key the daemon holds, at the door it reached: the peer listener's, whether
+its frames came over QUIC, a relay's circuit or `kquicd`, or a door the daemon opened on the
+local network. A browser is answered by the ceremony of the browser's door, through `khttpd`.
+A gateway carries frames it cannot open and holds none of a person's keys. From there each is
+answered only the verbs its tier allows, a device as the peer the handshake named. Pairing's
+socket is not such a door: a device that reaches it is answered by pairing's ceremony, under
+TLS that carries no identity, and not by the handshake.
 
 The REPL path builds and runs with no compositor, no guest app and no GTK (`just
 headless::build`). The window adds `kuid`, the GPU renderer and the three bundled apps; the
