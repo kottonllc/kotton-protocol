@@ -45,7 +45,12 @@ request is a compile error until someone assigns it one. A remote caller of the 
 answered by that daemon and by no process in front of it. A device is answered by the one
 handshake, under a key the daemon holds, at the door it reached: the peer listener's, whether
 its frames came over QUIC, a relay's circuit or `kquicd`, or a door the daemon opened on the
-local network. A browser is answered by the ceremony of the browser's door, through `khttpd`.
+local network. One of a user's own devices is answered under that user's device key, for as
+long as that user stands: from the moment their key can be read until their unlock ends, and a
+connection admitted before then is answered nothing after it. A contact's device is answered
+under the pair's key for the hour. A user daemon has no standing of its own: with no user
+standing, the peer listener is bound and answers under no key. A browser is answered by the
+ceremony of the browser's door, through `khttpd`.
 A gateway carries frames it cannot open and holds none of a person's keys. From there each is
 answered only the verbs its tier allows, a device as the peer the handshake named. Pairing's
 socket is not such a door: a device that reaches it is answered by pairing's ceremony, under
@@ -63,6 +68,8 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   platform abstraction), `pair` (the pairing handshake, with no I/O of its own), `proc`,
   `time`, `infer` (the inference mechanism).
 - **Carriers.** `context` holds per-user and per-device data and handles, never behaviour.
+  `devicekey` holds the type of a user's device key and nothing else; `identity`, `peer` and
+  `device` name it and no other crate does.
 - **Primitives.** `wire` (every wire format and persisted shape; the request and response
   enums live here and their surfaces are pinned to committed files, and a field that carries a
   token, a code, a credential or a key prints as `<redacted>` and crosses the wire unchanged),
@@ -73,9 +80,18 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   `secret`.
 - **Two authorities in one crate.** `device`: its `runtime` acts on the machine's (the
   device's operational key and the one peer listener), its `users` module on that of each
-  user the process serves (it resolves their roots and opens their stores). `kuserd` builds
-  it for its users and `kvaultd` for its pools, through the same module. Separating the two
-  is on the [not-built list](not-yet.md).
+  user the process serves (it resolves their roots, among them the device key the listener
+  answers under while that user stands, and opens their stores). A vault presents the
+  device's operational key as its own. A user daemon presents it to no drive and no other
+  device: it stands, dials and pairs for each user under that user's device key, which is made
+  for one identity on one device and is never the machine's. A user's device key is a root
+  sealed under that user's credential and read only while their unlock is open, so the doors
+  their own devices reach, their reservations and the dials that prove it stand only then and
+  are withdrawn when it closes. On a device that joined an identity there is no sealed copy to
+  hold it: the key is kept in the platform keychain and that user stands from the daemon's
+  start, and a sealed copy there is not built. `kuserd` builds `device` for its users and
+  `kvaultd` for its pools, through the same module. Separating the two is on the
+  [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
