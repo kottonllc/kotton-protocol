@@ -216,7 +216,9 @@ again. If the key is now admitted it says so, as above; if not, it closes. It cl
 and to an initiator it has not admitted it sends no event and does not say whether it holds the
 identity or where its log stands, except to a recovery claim, below. A device whose admission
 lies further past a drive's log than 64 events is admitted there once a device the drive admits
-has connected. A drive keeps no row for a device, and is never told of one by another.
+has connected. A drive keeps no row for a device, and is never told of one by another. What it
+keeps from a device is the key to ask that device hands it for itself (RFC 0007), which is in no
+log and admits to one request, below.
 
 A responder is checked by what the initiator already holds for it. A drive is the key the device
 enrolled it under, or the key on the line printed beside a recovery phrase. Another of the
@@ -229,7 +231,11 @@ operators' keys and never by a log. A device that holds only a recovery authorit
 either, since it cannot name the identity it acts for. A vault tells the two apart by the key
 and by nothing in the payload: an initiator that names none and whose key is not an operator's
 is asked for its events as any initiator a log does not admit is asked, which is where a claim
-is made, and is sent nothing an operator is sent. The payload is padded to one length whoever
+is made, and is sent nothing an operator is sent. A key to ask (RFC 0007) is in no log either. A
+device hands it to its person's vault inside a channel this handshake made under that person's
+device key, which the log admits; its payload names no identity; and the vault admits it by the
+key, at the door it holds for that key, to the one request RFC 0007 names, answers any other
+not known, and sends it no event. The payload is padded to one length whoever
 sends it, a device, an operator or a device with a claim to make, so the handshake does not tell
 the path one from another. A gateway and a co-signer are paired by a person and hold none of
 that person's data keys. The log names only devices that hold them, so a gateway and a co-signer
@@ -239,7 +245,9 @@ runs this handshake under the keys the pair derives for the hour, the initiator'
 responder's both, with no identity in its payload. A responder knows the door by the key the
 first message opened under, and admits there the key the pair derives for the initiator and no
 other. Neither end shows the other a device's key, and a vault that keeps the door for its
-person answers there under the hour's key that person's device gave it, as a device would.
+person answers there under the hour's key that person's device gave it, as a device would: at
+the label made to be handed to a vault, where the key admitted is the one the pair made for that
+door (RFC 0007).
 
 **A request of a kind a side does not know is answered, and the channel stays.** Inside a
 channel this handshake makes, once the responder has admitted the initiator, the responder's

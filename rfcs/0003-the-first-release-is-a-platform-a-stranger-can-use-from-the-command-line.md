@@ -174,8 +174,10 @@ devices stand at the relay, and with it the key their own contacts open doors th
 
 **Seeing it.** `status` (daemon, drives, devices, host, each relay this person has, what is
 held there, of what is waiting which relay said what of which far relay and since when, and of
-a delivery which path was signed for, whether this device dials directly, what is waiting to be
-sent and which relay it waits on, what is syncing, and what arrived: a message, a share and,
+a delivery which path was signed for, whether this device dials directly, whether one operator
+runs this person's vault and the relay this device stands at, as far as the vault's line shows,
+what is waiting to be sent, that it waits on this person's own devices and which relay it waits
+on, what is syncing, and what arrived: a message, a share and,
 after the first release, a transfer offer, delivered to the daemon without polling and shown
 here and by `message inbox`; while every device of the person's is asleep a message or a share
 waits sealed at their vault until a device of theirs takes it) · `log` (what this device's
