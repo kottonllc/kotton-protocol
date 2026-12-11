@@ -176,6 +176,7 @@ devices stand at the relay, and with it the key their own contacts open doors th
 held there, of what is waiting which relay said what of which far relay and since when, and of
 a delivery which path was signed for, whether this device dials directly, whether one operator
 runs this person's vault and the relay this device stands at, as far as the vault's line shows,
+whether this device is told as things arrive at a vault or asks on the clock,
 what is waiting to be sent, that it waits on this person's own devices and which relay it waits
 on, what is syncing, and what arrived: a message, a share and,
 after the first release, a transfer offer, delivered to the daemon without polling and shown
