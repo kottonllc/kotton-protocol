@@ -91,7 +91,10 @@ announcement) · `direct off|on [<vault>]` (whether this device connects itself 
 does not stand at, or to the one vault named; off until told, since a device reaches other
 people's relays and its own vault through the relay it stands at, RFC 0007; the person is told
 before it is set that each machine it then reaches sees this device's address, and it is said
-back at every `status`) · `reset` (start this device fresh).
+back at every `status`) · `ask off|on [<vault>]` (whether this device asks its person's vaults,
+or the one named, every five minutes whether something waits, in place of the connection it
+keeps toward each; off until told, since a device that is on is told as things arrive, RFC
+0007; said back at every `status`) · `reset` (start this device fresh).
 
 **Drives.** `drive create <name> [--on <vault>]` · `list` (where each lives, its size, which
 devices pin it whole) · `show` · `move <drive> --to <vault>` (under the same key; every device

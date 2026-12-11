@@ -98,8 +98,12 @@ reached from, and when. No other value a vault holds is among what a relay is sh
 connection is the same whoever is unlocked. A landlord who runs a vault and the relay that vault
 stands at, where the person's devices stand elsewhere, learns the address of the person's relay
 and no device's. This is the cost of renting both from one provider, and it is conceded, in the
-concessions page's row for one operator. Today such a landlord learns more: which handles belong
-to the same person, and when that person's unlock is open. That is not conceded, and the
+concessions page's row for one operator. It also holds, at the relay's side, what the
+concessions page's rows for that relay hand it, now set beside who: a count of doors that
+follows the person's contacts, and when the person's own doors open and close, which is their
+unlock. Those two are conceded in their own rows, and end when a device's doors keep one shape,
+a design that is not built. Today such a landlord learns more at the vault's side: which handles
+belong to the same person, and when that person's unlock is open. That is not conceded, and the
 reference owes it, until its issue under that RFC lands. By design the person is told what this
 landlord is handed, before it is so and at every `status`, and never that the landlord keeps it;
 that readout is not built. The ways out that ask no one are to stand at a relay someone else

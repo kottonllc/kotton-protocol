@@ -234,17 +234,18 @@ is asked for its events as any initiator a log does not admit is asked, which is
 is made, and is sent nothing an operator is sent. A key to ask (RFC 0007) is in no log either. A
 device hands it to its person's vault inside a channel this handshake made under that person's
 device key, which the log admits; its payload names no identity; and the vault admits it by the
-key, at the door it holds for that key, to the one request RFC 0007 names, answers any other
-not known, and sends it no event. The payload is padded to one length whoever
-sends it, a device, an operator or a device with a claim to make, so the handshake does not tell
-the path one from another. A gateway and a co-signer are paired by a person and hold none of
-that person's data keys. The log names only devices that hold them, so a gateway and a co-signer
-are admitted by the pairing of the person who paired them, at that person's devices and nowhere
-else, by the key and with no identity in their payload, and reach no drive. A contact's door
-runs this handshake under the keys the pair derives for the hour, the initiator's and the
-responder's both, with no identity in its payload. A responder knows the door by the key the
-first message opened under, and admits there the key the pair derives for the initiator and no
-other. Neither end shows the other a device's key, and a vault that keeps the door for its
+key, at the door it holds for that key, and to nothing a log admits to. The vault's first frame
+to it says that the key is admitted and names no event: the place of the latest event holds
+none, no events are exchanged, and nothing of a log is sent. The payload is padded to one length
+whoever sends it, a device, an operator or a device with a claim to make, so the handshake does
+not tell the path one from another. A gateway and a co-signer are paired by a person and hold
+none of that person's data keys. The log names only devices that hold them, so a gateway and a
+co-signer are admitted by the pairing of the person who paired them, at that person's devices
+and nowhere else, by the key and with no identity in their payload, and reach no drive. A
+contact's door runs this handshake under the keys the pair derives for the hour, the initiator's
+and the responder's both, with no identity in its payload. A responder knows the door by the key
+the first message opened under, and admits there the key the pair derives for the initiator and
+no other. Neither end shows the other a device's key, and a vault that keeps the door for its
 person answers there under the hour's key that person's device gave it, as a device would: at
 the label made to be handed to a vault, where the key admitted is the one the pair made for that
 door (RFC 0007).
@@ -254,24 +255,29 @@ channel this handshake makes, once the responder has admitted the initiator, the
 first frame and the events the two then exchange, above, are not requests and are written as
 they are; requests begin after them. Only the initiator makes requests, and the responder
 answers: a side that has something to ask of the one that opened a channel opens a channel of
-its own. That is so at a contact's door, which is the pair's channel, at a drive, and between a
-person's own devices alike. A request begins with its kind, two bytes, and then its length,
-four bytes, the number of bytes that follow; each is written most significant first, and
-neither depends on the kind. A request is at most 1,048,576 bytes after its length, for every
-kind there will be, so what is larger is sent as more than one request, and a responder closes
-on a request that says more, whatever its kind. Every answer begins with one byte, in the same
-place in every channel and for every kind, and one value of it is not known, which the golden
-encodings fix; the rest of an answer is its kind's own. A responder that reads a request of a
-kind it does not know answers it not known, that one byte and nothing more, and keeps the
-channel; a vault that keeps a door for its person does the same. The answer is the same
-whatever the kind and whatever followed it. The responder passes over the request by its
-length, acts on nothing in it, keeps nothing of it, and reads the request after it as it reads
-any. Answers are given in the order of the requests they answer, so the one who asked knows
-which request was not known. The one who asked takes not known as that side's answer for that
-kind on that channel, and for nothing else: it is not a refusal of the person, and it changes
-nothing the asker holds of them. So a kind of request added after the first tag meets a side
-that does not know it without a second form of any channel, and is added as VERSIONING.md has
-a request added. The versions each side states, above, say which meanings and encodings the
+its own. One channel is the exception, and it opens nothing else: in a channel a vault admitted
+under a key to ask, the initiator makes no request, and after its first frame the responder
+sends frames that answer none, each the one frame RFC 0007 names, of one length, which says
+whether something waits. A request made in that channel is answered not known. In no other
+channel does a side send a frame that was not asked for, and this one carries no event, nothing
+kept and nothing of a drive. Apart from that, the rule is so at a contact's door, which is the
+pair's channel, at a drive, and between a person's own devices alike. A request begins with its
+kind, two bytes, and then its length, four bytes, the number of bytes that follow; each is
+written most significant first, and neither depends on the kind. A request is at most 1,048,576
+bytes after its length, for every kind there will be, so what is larger is sent as more than one
+request, and a responder closes on a request that says more, whatever its kind. Every answer
+begins with one byte, in the same place in every channel and for every kind, and one value of it
+is not known, which the golden encodings fix; the rest of an answer is its kind's own. A
+responder that reads a request of a kind it does not know answers it not known, that one byte
+and nothing more, and keeps the channel; a vault that keeps a door for its person does the same.
+The answer is the same whatever the kind and whatever followed it. The responder passes over the
+request by its length, acts on nothing in it, keeps nothing of it, and reads the request after
+it as it reads any. Answers are given in the order of the requests they answer, so the one who
+asked knows which request was not known. The one who asked takes not known as that side's answer
+for that kind on that channel, and for nothing else: it is not a refusal of the person, and it
+changes nothing the asker holds of them. So a kind of request added after the first tag meets a
+side that does not know it without a second form of any channel, and is added as VERSIONING.md
+has a request added. The versions each side states, above, say which meanings and encodings the
 two share; a kind one side does not know is not a version, and this answer is what it gets. A
 page that adds a kind says what its asker does on not known. Before the responder has admitted
 the initiator nothing here applies: a responder closes on a frame that has no kind byte, or any

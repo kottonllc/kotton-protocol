@@ -1157,9 +1157,12 @@ handed it hours.
 - *Why each part.* A set in one order with nothing kept between hours gives a host no mark that
   follows one contact across hours and days. The ladder keeps from it how many people a person
   knows. A set that is never changed keeps from it when a person came to know someone, and which
-  door is theirs in every hour already handed. None of the three is a matter of when: a host of
-  a vault and a relay does not hold any of this otherwise. A week ahead is not for hiding: it is
-  what holds a person's doors while every device of theirs is off for days.
+  door is theirs in every hour already handed. None of the three is a matter of when. They keep
+  these from a vault's host always. From a host that also runs the relay a device stands at they
+  keep the mark and the door always, and the number only once a device's own doors keep one
+  shape: until then that relay is shown a count of doors that follows a person's contacts, as
+  its row on the concessions page says. A week ahead is not for hiding: it is what holds a
+  person's doors while every device of theirs is off for days.
 - *What it costs.* A vault holds at least 8 doors for each tenant for each hour, and so at least
   16 reservations for each at its relay, where its tenant may know fewer people than that. At
   pairing a contact is handed a label and a key for each hour already handed, about a week of
@@ -1174,30 +1177,41 @@ once that something waits.** At its daemon's start, when the machine wakes and w
 returns, a device opens, for each person of the device at each vault of that person's, the door
 that vault holds for that person's key to ask, below, through a relay it stands at, and runs RFC
 0005's handshake under that key. It then keeps the circuit. The device opens it and the vault
-dials nothing. On it the vault sends one sealed frame of one length when the circuit is made,
-which says that something waits for that tenant or that nothing does, and one more, at once,
-each time something comes to wait where nothing waited. It sends none for a further arrival
-while something still waits, so what a device is told before an unlock is that something waits
-and never how much. The device sends nothing after the handshake. Something is what arrived at a
-door the vault holds for the tenant, or a change another of their devices made to a drive kept
-there. The connection ends when the device stops, sleeps or loses its network, or when a relay
-or the vault ends the circuit, and the device opens it again when it can. Nothing ends it on a
-clock, what keeps an idle path open is the transport's, and no frame is sent to cover another.
+dials nothing. The vault's first frame says that the key is admitted and names no event, as RFC
+0005 has it of a key to ask. After it the vault sends frames that answer no request: one sealed
+frame of one length when the circuit is made, which says that something waits for that tenant or
+that nothing does, and one more, at once, each time something comes to wait where nothing
+waited. It sends none for a further arrival while something still waits, so what a device is
+told before an unlock is that something waits and never how much. The device sends nothing after
+the handshake. Something is what arrived at a door the vault holds for the tenant, a change
+another of their devices made to a drive kept there, or, when that is built, a request another
+person left there for the tenant: one bit for all of it. That something no longer waits is never
+sent: a device goes on showing that something waits, after another of the person's devices took
+it, until its own carry or its next opening. The connection ends when the device stops, sleeps
+or loses its network, or when a relay or the vault ends the circuit, and the device opens it
+again when it can. Nothing ends it on a clock, and no frame is sent to cover another. At once
+means within the transport's delay, for as long as the path stands. Noticing that it no longer
+stands is the device's: each leg is a stream whose transport shows, with no frame of this
+protocol's, that it still stands, and a device whose leg to its relay has not been shown to
+stand within the wait for an idle leg closes it and opens again. A relay that loses one leg of a
+joined circuit closes the other, as for any circuit. The wait for an idle leg is a named value
+beside the golden encodings with the other waits; it is not fixed yet, and the reference's issue
+under this page fixes it, with how soon a device opens again, before the connection is built.
 
 The connection is the same whoever is unlocked and whether or not anyone is: one circuit, one
 key, the same frames. Where the person's unlock is closed, the device shows that something waits
-and nothing more, and nothing more crosses. This is the one wake signal Kotton has. The wake
-that *locked receive* names and the telling that *keeper release* names are this connection, and
-there is no second. It rests on no platform's push service and on no party this page does not
-already have. A device that sleeps holds no connection: it is told at its next wake, by the
-first frame, and what is sent meanwhile waits sealed at the vault.
+and nothing more, and nothing more crosses. This is the one wake signal Kotton has. A device
+whose person is not unlocked is woken by it, a person who keeps something for another is told by
+it that they are asked, and there is no second. It rests on no platform's push service and on no
+party this page does not already have. A device that sleeps holds no connection: it is told at
+its next wake, by the first frame, and what is sent meanwhile waits sealed at the vault.
 
 Where a connection cannot be kept, a device asks on the clock. A device whose platform ends a
 connection it does not use, or whose relay answers full, and a device whose person set it so,
 makes the same open under the same key every 300 seconds, reads the first frame and closes. It
-is the same request and no second one. The setting is the person's, for each device, and is off
-until they set it. `status` says which a device does: told as things arrive, or asking every
-five minutes.
+is the same request and no second one. The setting is the person's, for each device: `device ask
+on`, or `device ask on <vault>` for one vault, and `device ask off`. It is off until they set
+it. `status` says which a device does: told as things arrive, or asking every five minutes.
 
 - *Why this shape.* It is the standard one: a client that is on keeps a connection to where its
   things are kept, and is told down it. Kotton does not reinvent what has a standard model, and
@@ -1205,14 +1219,14 @@ five minutes.
   the person's own vault, at a host they chose and can leave, and no service of a platform's or
   of this project's. The device opens and nothing dials it. The key on the connection is one
   that does a single thing, so a locked device and an unlocked one look alike. And what crosses
-  before an unlock is one bit. The mail protocol's idle command is that shape for a mailbox; its
-  document was not reached when this page was written, and it is named and not quoted.
+  before an unlock is one bit.
 - *What it shows.* A vault's host is shown when each device of its tenant's is connected, to the
   moment, and so when it came on and went off, and each break of its network. It is shown when
-  something arrives, which it held already. A relay the device stands at, where another runs it,
-  and the network the device is on, are shown one standing circuit for each of the device's
-  people who keeps a vault, toward the relay that vault stands at, and a sealed frame on it when
-  something comes to wait. Both are conceded, in Consequences, and said in the row for a host.
+  something arrives, which it held already, and, where something waits, the moment the person
+  unlocks, by the carry. A relay the device stands at, where another runs it, and the network
+  the device is on, are shown one standing circuit for each of the device's people who keeps a
+  vault, toward the relay that vault stands at, and a sealed frame on it when something comes to
+  wait. Both are conceded, in Consequences, and said in the row for a host.
 - *What it costs.* For a device, an idle connection for each person and vault. For a relay, two
   connections for each, the device's and the one the vault comes on, for as long as the device
   is on; where the vault stands at another relay, the device's relay holds one of the circuits
@@ -1333,20 +1347,23 @@ one person, each is told that a host which keeps for two people of one device ca
 share it, and is told nothing of where another person's vault is. Of a message not yet sent they
 are told that it waits, on their own devices, and never that it was sent. Of a device whose
 person is not unlocked, that something waits at their vault, and nothing more. At pairing, where
-an hour already handed has no spare place left for the new contact, both are told that what the
-contact sends while every device of the person's is off will wait with the contact, and until
-when.
+an hour already handed has no spare place left for the new contact, each of the two is told by
+their own device that what the contact sends while every device of the person's is off will wait
+with the contact, and until when. A member of a channel who was never paired with has no pairing
+to be told at: one who joins a channel is told the same at joining, by their own device, of the
+members they never paired with, and `status` says of each channel until when its copies from
+such members are not held at the vault.
 
 What they can do is named with the command that does it. Asking no one: stand at a relay someone
 other than the vault's operator runs, and remove this one; run a relay and stand at it; put a
 network of their own choosing beneath, which changes the address that operator is handed and
-nothing else; or set a device to ask on the clock, so that a host is shown a moment in each five
-minutes and not the whole time it is on. Asking another: move the vault to a host other than the
-relay's, which holds only where another host is open to them, and needs the first host to serve
-while the move runs; and, for two people of one device, a vault each at a different host. A
-vault at a relay the device does not stand at changes nothing else a person is told: what this
-page says of a vault holds of every vault all the same. The words are the surface's, and what
-they say is this page's.
+nothing else; or set a device to ask on the clock, `device ask on`, so that a host is shown a
+moment in each five minutes and not the whole time it is on. Asking another: move the vault to a
+host other than the relay's, which holds only where another host is open to them, and needs the
+first host to serve while the move runs; and, for two people of one device, a vault each at a
+different host. A vault at a relay the device does not stand at changes nothing else a person is
+told: what this page says of a vault holds of every vault all the same. The words are the
+surface's, and what they say is this page's.
 
 - *Not built.* Each of these readouts.
 
@@ -1504,29 +1521,31 @@ answer this page gives is a relay a few people share, run by one of them.
   which the far relay proves its fresh value to the device; it costs an exchange more on every
   open and is not built. (8) One operator who runs a person's vault and the relay their device
   stands at is handed who the person is beside the address their device connects from, for as
-  long as the device is connected to the vault, and so beside what (1) hands that relay. The
+  long as the device is connected to the vault, and so beside what the rows for that relay hand
+  it: (1), the count of doors a device holds, and, while that row stands, when a person's own
+  doors open and close. So until a device's doors keep one shape, a host of both can still tell
+  from the relay's side when the person is unlocked and roughly how many people they know. The
   door the vault stands under and the value of each circuit are in both views, and nothing else
-  a vault holds is. That is what this row concedes, and no more: no line of this page rests on
-  its absence, and until the reference holds the rule, what its vault is handed beyond this is
-  not conceded and is owed. The ways back that ask no one: stand at a relay someone other than
-  the vault's operator runs, and remove this one; run a relay and stand at it; or put a network
-  of the person's own choosing beneath, which changes the address and nothing else that (1)
-  hands that relay. At a relay of another's or of the person's own, the vault's operator is
-  shown that relay's address and no device's. One asks another: move the vault to a host other
-  than the relay's, which holds only where another host is open to the person. This protocol
-  builds no hop of its own. (9) A host that keeps for two people of one device can tell that
-  they share it, whoever runs their relay: both connections begin when the device comes on and
-  end when it goes off. Nothing a device does removes it. The way back is a vault each at a
-  different host, and Kotton cannot tell two hosts that are one. (10) A device keeps, for each
-  person and each vault, a key that reads with no unlock. Whoever reads the device's store is
-  told with it when something comes to wait for that person, and reads which vault each person
-  of the device keeps; they take nothing, open nothing and sign nothing. The seam is a key that
-  is made again at each carry, and a vault that tells its tenant when one key is connected twice
-  at once; neither is built. With these, the page's row for a host says what a vault's host is
-  shown: when each device is connected, to the moment, when something arrives, and when a
-  tenant's bytes move. Covering the frame that says something waits, which would keep an arrival
-  from a relay another runs and from the network, is left out, and stays possible as a person's
-  option.
+  a vault holds is. That is what this row concedes: no line of this page rests on its absence,
+  and until the reference holds the rule, what its vault is handed beyond this is not conceded
+  and is owed. The ways back that ask no one: stand at a relay someone other than the vault's
+  operator runs, and remove this one; run a relay and stand at it; or put a network of the
+  person's own choosing beneath, which changes the address and nothing else that (1) hands that
+  relay. At a relay of another's or of the person's own, the vault's operator is shown that
+  relay's address and no device's. One asks another: move the vault to a host other than the
+  relay's, which holds only where another host is open to the person. This protocol builds no
+  hop of its own. (9) A host that keeps for two people of one device can tell that they share
+  it, whoever runs their relay: both connections begin when the device comes on and end when it
+  goes off. Nothing a device does removes it. The way back is a vault each at a different host,
+  and Kotton cannot tell two hosts that are one. (10) A device keeps, for each person and each
+  vault, a key that reads with no unlock. Whoever reads the device's store is told with it when
+  something comes to wait for that person, and reads which vault each person of the device
+  keeps; they take nothing, open nothing and sign nothing. The seam is a key that is made again
+  at each carry, and a vault that tells its tenant when one key is connected twice at once;
+  neither is designed. With these, the page's row for a host says what a vault's host is shown:
+  when each device is connected, to the moment, when something arrives, and when a tenant's
+  bytes move. Covering the frame that says something waits, which would keep an arrival from a
+  relay another runs and from the network, is left out, and stays possible as a person's option.
 - **`status` names each relay a person has, what is held there, and which relay said what.** Of
   a relay the person operates it says the record of where they reach is on their own machine. Of
   a relay they rent it says that where the device is and which relays it reaches are held there,
@@ -1633,15 +1652,16 @@ answer this page gives is a relay a few people share, run by one of them.
   network an ask's kind, an operator's among them; a label for a vault's door that only the
   vault can stand under; a vault standing at more than one relay; a reservation that carries
   many labels on one connection; whether the tag at an open guards anything the door's label
-  does not; how a holder shows it still stands on a channel that is idle; a person's relay for
-  each person on a machine two people share; how a device that passes on a key to open is told
-  that key was replaced alone, since no stand is refused by it; whether a device moves to the
-  later of two keys a relay both reads before the earlier is refused, which wants something
-  carried beside a key and is not taken here; the resolver a carrying relay asks for a far
-  relay's name, a party that has no row yet; the bytes of the asks and answers, which the golden
-  encodings fix; whether a relay says, inside a channel's answer, the address it announces,
-  which the signed answer carried; a token of admission that cannot be linked, in place of a key
-  shared by those admitted.
+  does not; how a holder shows it still stands on a channel that is idle, on which the
+  connection a device keeps toward its vault rests, with the wait for an idle leg; a person's
+  relay for each person on a machine two people share; how a device that passes on a key to open
+  is told that key was replaced alone, since no stand is refused by it; whether a device moves
+  to the later of two keys a relay both reads before the earlier is refused, which wants
+  something carried beside a key and is not taken here; the resolver a carrying relay asks for a
+  far relay's name, a party that has no row yet; the bytes of the asks and answers, which the
+  golden encodings fix; whether a relay says, inside a channel's answer, the address it
+  announces, which the signed answer carried; a token of admission that cannot be linked, in
+  place of a key shared by those admitted.
 
 ## Prior art
 
@@ -1815,17 +1835,19 @@ reached when this page was written, the entry says so and asserts nothing.
   records everything it is shown and is also handed the whole of the vault's store and every
   frame the vault is sent, in which no label, key or tag the relay is shown from the tenant's
   device is in, or can be made from, what the vault holds, but the vault's own doors and the
-  circuits' values, and in which the record of both, read whole, is equal between a run where
-  the tenant unlocks and locks with nothing to carry and one where nobody does; a run in which a
-  locked device shows that something waits at once after it arrives, with no ask repeated; a run
-  with two tenants who are contacts, in which no value held for one equals or makes a value held
-  for the other over a week of hours with no message sent; a run in which the doors held for a
-  tenant are the ladder's count whatever their contacts, and two hours' sets share nothing; and
-  a run in which a contact made after hours were handed is held for at the vault in those hours,
-  and the vault's store is the same as before the pairing.Done when it also includes the same
-  run, in which the device holds one remote address for each relay it stands at, and the test of
-  the release as amended; and, following it, when a device stands at two relays, a run in which
-  a delivery goes by both and the recipient files one copy.
+  circuits' values, and in which the vault's store, the frames it is sent and the circuits
+  toward it, read whole, are equal between a run where the tenant unlocks and locks with nothing
+  to carry and one where nobody does; a run in which a locked device shows that something waits
+  at once after it arrives, with no ask repeated; a run in which a path is cut without a close,
+  and the device opens again within the wait for an idle leg and is told by the first frame; a
+  run with two tenants who are contacts, in which no value held for one equals or makes a value
+  held for the other over a week of hours with no message sent; a run in which the doors held
+  for a tenant are the ladder's count whatever their contacts, and two hours' sets share
+  nothing; and a run in which a contact made after hours were handed is held for at the vault in
+  those hours, and the vault's store is the same as before the pairing. Done when it also
+  includes the run with two relays, above, in which the device holds one remote address for each
+  relay it stands at, and the test of the release as amended; and, following it, when a device
+  stands at two relays, a run in which a delivery goes by both and the recipient files one copy.
 - `kotton-vault`: its door for the hour; its line names the relay it stands at, by key and
   addresses, and the vault's own addresses in kind 2 where it gives any; it asks no relay to
   carry; a door for each key to ask, the one request that key is admitted to, and the frame it
@@ -1839,7 +1861,7 @@ reached when this page was written, the entry says so and asserts nothing.
   of a delivery which path was signed for, the setting and each failure, that one operator runs
   this person's vault and the relay this device stands at where the vault's line shows it, what
   waits to be sent as waiting on this person's devices, and whether each device is told as
-  things arrive or asks on the clock, with the setting for it; `drive enrol`, `host relay add`
+  things arrive or asks on the clock, with `device ask` for it; `drive enrol`, `host relay add`
   and the acceptance of an invite to stand say the same before it is so; `host relay
   rule|invite|forget` and `host enrol` say each answer to an operator by name, not admitted with
   both things it may mean.
