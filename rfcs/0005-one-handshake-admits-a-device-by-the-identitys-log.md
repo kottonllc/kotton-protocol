@@ -218,7 +218,7 @@ identity or where its log stands, except to a recovery claim, below. A device wh
 lies further past a drive's log than 64 events is admitted there once a device the drive admits
 has connected. A drive keeps no row for a device, and is never told of one by another. What it
 keeps from a device is the key to ask that device hands it for itself (RFC 0007), which is in no
-log and admits to one request, below.
+log and admits to one channel, on which it makes no request, below.
 
 A responder is checked by what the initiator already holds for it. A drive is the key the device
 enrolled it under, or the key on the line printed beside a recovery phrase. Another of the
