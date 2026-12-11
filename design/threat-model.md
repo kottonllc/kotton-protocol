@@ -8,20 +8,31 @@ and not by design," it says so.
 Learns: that a tenant exists and under which operator key; the tenant's identity, as its key
 log, which the vault holds from enrolment, and the keys of the tenant's devices it was told of;
 how many trees it keeps for them, the size of each, and when one appears or leaves; when those
-bytes change; and
-which packs are read and written and when; and which of the tenant's devices is moving or making
-a drive, and when. For a move it sees that already from which device writes. For a making, the
-making lease is taken at one of the tenant's vaults whichever vault the drive is made at, so
-that vault learns of a making it may otherwise never see: which device of the tenant is making a
-drive, and when, with no name and no place. Cannot learn: a filename, a file's size, how many
-files there are, which chunks belong together, or the shape of a drive's folders. Cannot be
-compelled to produce plaintext, because it holds none and has no verb that returns any. A
-warrant yields a byte count. Volume and access pattern are the known leaks; fixed allocation and
-oblivious access are the known answers and are not built. By design (RFC 0007) a vault is
-reached at the relay it stands at and learns no address a device connects from, but for a device
-whose person set it to dial that vault directly. Today a device dials a vault's address before
-it tries a relay's circuit, so the vault learns that address, until the reference's issue under
-that RFC lands.
+bytes change; and which packs are read and written and when; and which of the tenant's devices
+is moving or making a drive, and when. For a move it sees that already from which device writes.
+For a making, the making lease is taken at one of the tenant's vaults whichever vault the drive
+is made at, so that vault learns of a making it may otherwise never see: which device of the
+tenant is making a drive, and when, with no name and no place. Cannot learn: a filename, a
+file's size, how many files there are, which chunks belong together, or the shape of a drive's
+folders. Cannot be compelled to produce plaintext, because it holds none and has no verb that
+returns any. A warrant yields a byte count. Volume and access pattern are the known leaks; fixed
+allocation and oblivious access are the known answers and are not built. By design (RFC 0007) a
+vault is reached at the relay it stands at and learns no address a device connects from, but for
+a device whose person set it to dial that vault directly. By the same design it is handed
+nothing a relay is shown, but the doors it stands under itself and the value of each circuit
+that reaches it. It holds a key to ask for each device of each tenant, under which a device is
+told whether something waits and nothing else. It holds its tenant's doors as a set for each
+hour, at a count from a fixed ladder and in no order, so it learns at which door of which hour
+something arrived, when and how much, and neither how many people its tenant knows nor which
+door of one hour is which of the next. Each device of a tenant's that is on keeps a connection
+toward it, the same whoever is unlocked, so it learns when each device is connected, to the
+moment. A person's keys are used toward it only when something is carried, so it learns when its
+tenant's bytes move and nothing of an unlock in which nothing does. Where two tenants share a
+device it can tell that they do, since both connections begin and end with the device. It
+delivers nothing for a tenant and dials no device. Today a device dials a vault's address before
+it tries a relay's circuit, so the vault learns that address; a vault is handed labels its
+tenant's devices also stand under, is connected to only inside a person's unlock, and tries what
+its tenant has not yet sent; each until the reference's issue under that RFC lands.
 
 ## A relay's operator
 
@@ -54,8 +65,10 @@ nothing of which relays it reaches, until the reference's issue under that RFC l
 
 By design (RFC 0007) sees one remote address at a time beyond itself for each relay the device
 stands at, one of those the relay's line names, with when and how much, and how many connections
-the device holds there, one for each door it stands at, a number that follows its contacts; and
-on that connection a version byte, fresh values, lengths and sealed bytes. Cannot learn which
+the device holds there, one for each door it stands at, a number that follows its contacts, and
+one more that stands for each of the device's people who keeps a vault, with a sealed frame on
+it when something comes to wait; and on each connection a version byte, fresh values, lengths
+and sealed bytes. Cannot learn which
 relays the person reaches, or whom. A device whose person set it to dial directly shows this
 network each relay, or the vault, it connects to. Today a device connects to each contact's
 relay and to its vault itself, and this network sees each of them, until the reference's issue
@@ -76,15 +89,37 @@ person and no address. Is answered as nobody: what answers a knock is proved by 
 
 ## One landlord running both
 
-Learns what the two above learn, joined: which handles belong to the same person, when that
-person's devices are awake, how often they write, and, where the relay is the one that person's
-devices stand at (RFC 0007), which relays that person reaches and is reached from, and when. A
-landlord who runs a vault and the relay that vault stands at, where the person's devices stand
-elsewhere, learns the address of the person's relay and no device's. This is the cost of renting
-both from one provider. It is shown to each of your contacts as a readout, and the way out is to
-rent the vault elsewhere and move, which needs the first landlord to serve while the move runs
-and nothing else; a device of yours that keeps the drive whole cannot feed the move instead
-today, and should.
+By design (RFC 0007) learns what the two above learn, joined in one place and no other: for as
+long as a tenant's device keeps its connection to the vault, who the tenant is beside the
+address it comes from, since the door the vault stands under and the value of each circuit are
+in both views. So, where the relay is the one that person's devices stand at, it learns who the
+person is beside the address their device connects from, which relays that person reaches and is
+reached from, and when. No other value a vault holds is among what a relay is shown, and the
+connection is the same whoever is unlocked. A landlord who runs a vault and the relay that vault
+stands at, where the person's devices stand elsewhere, learns the address of the person's relay
+and no device's. This is the cost of renting both from one provider, and it is conceded, in the
+concessions page's row for one operator. It also holds, at the relay's side, what the
+concessions page's rows for that relay hand it, now set beside who: a count of doors that
+follows the person's contacts, and when the person's own doors open and close, which is their
+unlock. Those two are conceded in their own rows, and end when a device's doors keep one shape,
+a design that is not built. Today such a landlord learns more at the vault's side: which handles
+belong to the same person, and when that person's unlock is open. That is not conceded, and the
+reference owes it, until its issue under that RFC lands. By design the person is told what this
+landlord is handed, before it is so and at every `status`, and never that the landlord keeps it;
+that readout is not built. The ways out that ask no one are to stand at a relay someone else
+runs and remove this one, to run a relay and stand at it, or to put a network of your own
+choosing beneath, which changes the address and nothing else. The other is to rent the vault
+elsewhere and move, which holds only where another host is open to you, and needs the first
+landlord to serve while the move runs and nothing else; a device of yours that keeps the drive
+whole cannot feed the move instead today, and should.
+
+## One host that keeps for two people of one device
+
+By design (RFC 0007) holds no key and no value common to the two, and can tell that they share a
+machine all the same: each person's connection begins when the device comes on and ends when it
+goes off. It needs no relay for that. Where it also runs the relay the device stands at, it is
+shown both at one address. This is conceded, in a row of its own, and the way out is a vault
+each at a different host.
 
 ## An app
 

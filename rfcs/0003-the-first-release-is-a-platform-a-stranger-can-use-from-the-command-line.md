@@ -91,7 +91,10 @@ announcement) · `direct off|on [<vault>]` (whether this device connects itself 
 does not stand at, or to the one vault named; off until told, since a device reaches other
 people's relays and its own vault through the relay it stands at, RFC 0007; the person is told
 before it is set that each machine it then reaches sees this device's address, and it is said
-back at every `status`) · `reset` (start this device fresh).
+back at every `status`) · `ask off|on [<vault>]` (whether this device asks its person's vaults,
+or the one named, every five minutes whether something waits, in place of the connection it
+keeps toward each; off until told, since a device that is on is told as things arrive, RFC
+0007; said back at every `status`) · `reset` (start this device fresh).
 
 **Drives.** `drive create <name> [--on <vault>]` · `list` (where each lives, its size, which
 devices pin it whole) · `show` · `move <drive> --to <vault>` (under the same key; every device
@@ -174,8 +177,11 @@ devices stand at the relay, and with it the key their own contacts open doors th
 
 **Seeing it.** `status` (daemon, drives, devices, host, each relay this person has, what is
 held there, of what is waiting which relay said what of which far relay and since when, and of
-a delivery which path was signed for, whether this device dials directly, what is waiting to be
-sent and which relay it waits on, what is syncing, and what arrived: a message, a share and,
+a delivery which path was signed for, whether this device dials directly, whether one operator
+runs this person's vault and the relay this device stands at, as far as the vault's line shows,
+whether this device is told as things arrive at a vault or asks on the clock,
+what is waiting to be sent, that it waits on this person's own devices and which relay it waits
+on, what is syncing, and what arrived: a message, a share and,
 after the first release, a transfer offer, delivered to the daemon without polling and shown
 here and by `message inbox`; while every device of the person's is asleep a message or a share
 waits sealed at their vault until a device of theirs takes it) · `log` (what this device's
