@@ -30,45 +30,53 @@ so it learns at which door of which hour something arrived, when and how much, a
 many people its tenant knows nor which door of one hour is which of the next. It knocks at its
 tenant's relay when something comes to wait and dials no device, so it learns when each device
 came to wait, by one ask each time, and not when it went off; and, when it knocks, whether a
-device was waiting. Where it stands at a relay its tenant does not, it is handed which relay its
-tenant stands at. A storage knocks nowhere, dials nothing and is handed no relay. A person's
-keys are used toward either only when something is carried, so a mailbox learns the moment its
-tenant takes what waited, a storage when its tenant's bytes move, and neither anything of an
-unlock in which nothing is carried. Both admit by the identity's log, so a landlord of either
-holds who the tenant is, and one who runs both learns both halves and which arrivals are a note
-that a drive changed. Where two tenants share a device their mailbox's landlord can tell that
-they do, since both ask when the device comes on; a storage's cannot. Neither delivers anything
-for a tenant. Today a vault is one program under one key; a device dials its address before it
-tries a relay's circuit, so the vault learns that address; a vault is handed labels its tenant's
-devices also stand under, is connected to only inside a person's unlock, and tries what its
-tenant has not yet sent; each until the reference's issue under that RFC lands.
+device was waiting. A mailbox its tenant has left learns, for the hours already handed it, at
+most a week, what arrives at the doors it still answers. Where it stands at a relay its tenant
+does not, it is handed which relay its tenant stands at. A storage knocks nowhere, dials nothing
+and is handed no relay. A person's keys are used toward either only when something is carried,
+so a mailbox learns the moment its tenant takes what waited, a storage when its tenant's bytes
+move, and neither anything of an unlock in which nothing is carried. Both admit by the
+identity's log, so a landlord of either holds who the tenant is, and one who runs both learns
+both halves and which arrivals are a note that a drive changed. Where two tenants share a device
+their mailbox's landlord can tell that they do, since both ask when the device comes on; a
+storage's cannot. Neither delivers anything for a tenant. Today a vault is one program under one
+key; a device dials its address before it tries a relay's circuit, so the vault learns that
+address; a vault is handed labels its tenant's devices also stand under, is connected to only
+inside a person's unlock, and tries what its tenant has not yet sent; each until the reference's
+issue under that RFC lands.
 
 ## A relay's operator
 
 By design (RFC 0007) learns: handles, bytes and timing; which handles are awake; the address
 each device and vault that stands at it connects from, and which of its admission keys made each
 tag; for each circuit one of those devices asks it to carry to another relay, that relay's key
-and addresses, when and how much, a sealed open and its answer's kind, and nothing that names
-a door there; and of a circuit that arrives from another relay, that relay's address and no
+and addresses, when and how much, a sealed open and its answer's kind, and nothing that names a
+door there; and of a circuit that arrives from another relay, that relay's address and no
 device's. Can tell that a node which holds many doors at the end of many busy circuits is likely
 a vault, and, where it holds a vault's line, which door is that vault's and so the vault's key.
 Cannot learn: whose a vault is, who operates one, a tenant's name, which of the people who stand
 at it asked for a circuit beyond the address they asked from, or any durable identity of a
-person on any route, because every handle is per contact and per epoch. Of a door at another
-relay it is handed nothing that names it; what is left to judge doors by is times, sizes, the
-kind of each answer and which far relays a device opens together, and timing is not covered.
-That it is handed no handle rests, for an open it carries, on the fresh value it reports being
-the far relay's, which is its own word, and at first contact on the key it reports, which is its
-word too (RFC 0007, the seventh concession). The reference's relay is built to hold nothing past
-delivery, of what it carries outward as of what it carries in, and to write down no far relay,
-no handle and no address; the run that would hold that of what it carries outward is not built,
-a tenant cannot check it of a relay someone else runs, and no line here rests on it. Where a
-person stands at several relays, each is handed the same. What a relay is handed of a person who
-runs it is that person's own record. Of a tenant it is routing, at a relay the tenant chose and
-leaves asking no one. A relay reached by a device whose person set it to dial directly learns
-that device's address. Today no relay carries outward and a device connects itself to each
-contact's relay, so that relay learns the device's address and the device's own relay learns
-nothing of which relays it reaches, until the reference's issue under that RFC lands.
+person on any route, because every handle is per contact and per epoch, but for one that is per
+device: the label a device waits under to be woken (RFC 0007), which is one device's, for one
+person's mailbox, at this relay, for its hour. A device waits under the hour's and the one
+before's whoever is unlocked, so a relay can tell that its stands are one device's from hour to
+hour and from address to address for as long as it goes on standing, and loses it once it has
+been off for two hours. The label is another at every other relay, and names no person. Of a
+door at another relay it is handed nothing that names it; what is left to judge doors by is
+times, sizes, the kind of each answer and which far relays a device opens together, and timing
+is not covered. That it is handed no handle rests, for an open it carries, on the fresh value it
+reports being the far relay's, which is its own word, and at first contact on the key it
+reports, which is its word too (RFC 0007, the seventh concession). The reference's relay is
+built to hold nothing past delivery, of what it carries outward as of what it carries in, and to
+write down no far relay, no handle and no address; the run that would hold that of what it
+carries outward is not built, a tenant cannot check it of a relay someone else runs, and no line
+here rests on it. Where a person stands at several relays, each is handed the same. What a relay
+is handed of a person who runs it is that person's own record. Of a tenant it is routing, at a
+relay the tenant chose and leaves asking no one. A relay reached by a device whose person set it
+to dial directly learns that device's address. Today no relay carries outward and a device
+connects itself to each contact's relay, so that relay learns the device's address and the
+device's own relay learns nothing of which relays it reaches, until the reference's issue under
+that RFC lands.
 
 ## The network a device is on
 
@@ -121,11 +129,12 @@ what this landlord is handed, before it is so and at every `status`, and never t
 keeps it; that readout is not built. The ways out that ask no one are to stand at a relay
 someone else runs and remove this one, to run a relay and stand at it, or to put a network of
 your own choosing beneath, which changes the address and nothing else. Another is to move the
-mailbox alone, to another host or to a machine of your own, which asks nothing of the landlord
-you leave. The other is to rent storage elsewhere and move a drive, which holds only where
-another host is open to you, and needs the first landlord to serve while the move runs and
-nothing else; a device of yours that keeps the drive whole cannot feed the move instead today,
-and should.
+mailbox alone, to another host or to a machine of your own, which needs nothing from the
+landlord you leave; for the hours already handed it, at most a week, that landlord can still
+answer at your doors and learns what arrives there, and what it holds back waits with its
+sender. The other is to rent storage elsewhere and move a drive, which holds only where another
+host is open to you, and needs the first landlord to serve while the move runs and nothing else;
+a device of yours that keeps the drive whole cannot feed the move instead today, and should.
 
 ## One host that keeps for two people of one device
 

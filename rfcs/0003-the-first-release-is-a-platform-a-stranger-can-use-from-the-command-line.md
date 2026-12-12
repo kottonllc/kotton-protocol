@@ -69,8 +69,9 @@ the shell's own do the same over `kotton cat` and `kotton cp -`.
 
 **Identity.** `identity create <name>` (a passphrase, once) · `list` · `use` · `show` · `lock` ·
 `unlock` · `set-passphrase` · `mailbox [--to <mailbox>]` (where what is sent to this person
-waits while their devices sleep, and moving it to another, which asks nothing of the host that
-is left; RFC 0007) · `recovery` (add a recovery phrase and print it with the storage's line; a
+waits while their devices sleep, and moving it to another, which needs nothing from the host
+that is left and says until when that host can still answer for this person; RFC 0007) ·
+`recovery` (add a recovery phrase and print it with the storage's line, so it needs a storage; a
 phrase is stored nowhere and is never shown again; an earlier phrase stays able to recover until
 a rotation retires it) · `rotate` (new keys under the same identity, from a phrase, with the
 contest window the identity page describes; the other phrases are retired by it, but for one
