@@ -37,8 +37,8 @@ device socket another OS user serves. A device daemon above several OS accounts 
 design and would take an RFC of its own. Outside the daemons, `kctl` keeps its operator key in
 the device's store and reaches it by one door, which takes `kdeviced`'s challenge and answers the
 key's public half and a signature over the login message; `kotton device reset` removes the base
-directory, the device's store with it, and deletes what an install made before that store kept in
-the keychain; and `kvaultd` keeps its own
+directory, the device's store with it, and deletes from the keychain each person's entries, kept
+there today, and what an install made before that store kept there; and `kvaultd` keeps its own
 key in the store of its state directory. One process per user on the path an install runs, and
 one process reading the keychain for every user on the machine, are on the [not-built
 list](not-yet.md).
