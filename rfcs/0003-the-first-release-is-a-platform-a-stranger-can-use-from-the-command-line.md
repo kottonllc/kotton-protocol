@@ -67,15 +67,17 @@ the shell's own do the same over `kotton cat` and `kotton cp -`.
 
 ### What a person can do
 
-**Identity.** `identity create <name>` (a passphrase, once) · `list` · `use` · `show` · `lock`
-· `unlock` · `set-passphrase` · `recovery` (add a recovery phrase and print it with the vault
-line; a phrase is stored nowhere and is never shown again; an earlier phrase stays able to
-recover until a rotation retires it) · `rotate` (new keys under the same identity, from a
-phrase, with the contest window the identity page describes; the other phrases are retired by
-it, but for one committed before the phrase it is from, which still stands against it in its
-holder's hands, RFC 0005) · `recover` (take an identity back on a new machine) · `session
-list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
-release) · `rm` · `whoami`. `id` is the short form.
+**Identity.** `identity create <name>` (a passphrase, once) · `list` · `use` · `show` · `lock` ·
+`unlock` · `set-passphrase` · `mailbox [--to <mailbox>]` (where what is sent to this person
+waits while their devices sleep, and moving it to another, which asks nothing of the host that
+is left; RFC 0007) · `recovery` (add a recovery phrase and print it with the storage's line; a
+phrase is stored nowhere and is never shown again; an earlier phrase stays able to recover until
+a rotation retires it) · `rotate` (new keys under the same identity, from a phrase, with the
+contest window the identity page describes; the other phrases are retired by it, but for one
+committed before the phrase it is from, which still stands against it in its holder's hands, RFC
+0005) · `recover` (take an identity back on a new machine) · `session list|end` (the sessions
+the daemon holds for this identity, and ending one; follows the first release) · `rm` ·
+`whoami`. `id` is the short form.
 
 **Devices.** `device add` (pair another device by the six digits) · `join <name> <code>` (the
 other side) · `list` (with last seen and the drives each keeps whole) · `show` · `rename` · `rm
@@ -88,18 +90,19 @@ listener and an announcement on the network it is on, so another of the person's
 can find it and `send` to it; off until told, since a relay introduces the person's devices
 otherwise; `always` is said back at every `status`, and is refused where the platform has no
 announcement) · `direct off|on [<vault>]` (whether this device connects itself to a relay it
-does not stand at, or to the one vault named; off until told, since a device reaches other
-people's relays and its own vault through the relay it stands at, RFC 0007; the person is told
-before it is set that each machine it then reaches sees this device's address, and it is said
-back at every `status`) · `ask off|on [<vault>]` (whether this device asks its person's vaults,
-or the one named, every five minutes whether something waits, in place of the connection it
-keeps toward each; off until told, since a device that is on is told as things arrive, RFC
-0007; said back at every `status`) · `reset` (start this device fresh).
+does not stand at, or to the one mailbox or storage named; off until told, since a device
+reaches other people's relays and its own mailbox and storage through the relay it stands at,
+RFC 0007; the person is told before it is set that each machine it then reaches sees this
+device's address, and it is said back at every `status`) · `ask off|on [<mailbox>]` (whether
+this device asks its person's mailbox every five minutes whether something waits, in place of
+waiting at its relay to be woken; off until told, since a device that is on is told as things
+arrive, RFC 0007; said back at every `status`) · `reset` (start this device fresh).
 
-**Drives.** `drive create <name> [--on <vault>]` · `list` (where each lives, its size, which
-devices pin it whole) · `show` · `move <drive> --to <vault>` (under the same key; every device
-follows) · `export <drive> <path>` (the whole drive, sealed, to a disk) · `enrol <line>`
-(accept a host's vault as a place for drives; it asks nothing else).
+**Drives.** `drive create <name> [--on <storage>]` · `list` (where each lives, its size, which
+devices pin it whole) · `show` · `move <drive> --to <storage>` (under the same key; every device
+follows) · `export <drive> <path>` (the whole drive, sealed, to a disk) · `enrol <line>` (accept
+what a host's invite holds: its storage as a place for drives, its mailbox as where what is sent
+to this person waits, or both, saying which before it is so; it asks nothing else).
 
 **What this device holds.** `pin default whole|on-demand` (this device's default for every
 drive it has not been told about: the first device starts at whole, a device paired later at on
@@ -164,47 +167,49 @@ Kotton may ship one as one app among any.
 **The keychain.** `secret set|get|list|rm|generate` (passwords and tokens as sealed records
 with a verb a person reaches for; passkeys wait for a browser or an OS to present them to).
 
-**Host.** `host mint` (the lines that stand up a relay and a vault) · `host enrol <line>` (the
-operator completes the key `mint` made, from a relay's line, a vault's, or a host's one line for
-both; no digits, since it is their own) · `host list` · `host health` · `host relay
-add|remove|status` (the relays this person added, any number and one being enough; a device
-stands at each, RFC 0007; `status` lists them, each with its addresses, of which a person
-says one beside a contact's code, and what is held there) · `host relay rule|invite|forget` and
-`host vault people|invite|digits|space|drop|stand|move|forget` (operating a relay or a vault of
-your own, for the people you admit; `host relay invite` hands a person the key that lets their
-devices stand at the relay, and with it the key their own contacts open doors there with, RFC
-0007).
+**Host.** `host mint` (the lines that stand up a relay, a mailbox and a storage, three programs,
+all three unless told fewer, and a host's one line for those it runs) · `host enrol <line>` (the
+operator completes the key `mint` made, from a relay's line, a mailbox's, a storage's, or a
+host's one line for all it runs; no digits, since it is their own) · `host list` · `host health`
+· `host relay add|remove|status` (the relays this person added, any number and one being enough;
+a device stands at each, RFC 0007; `status` lists them, each with its addresses, of which a
+person says one beside a contact's code, and what is held there) · `host relay
+rule|invite|forget`, `host mailbox people|invite|digits|space|drop|stand|move|forget` and `host
+storage people|invite|digits|space|drop|stand|move|forget` (operating a relay, a mailbox or a
+storage of your own, for the people you admit; an invite from a host that runs both a mailbox
+and a storage holds both; `host relay invite` hands a person the key that lets their devices
+stand at the relay, and with it the key their own contacts open doors there with, RFC 0007).
 
-**Seeing it.** `status` (daemon, drives, devices, host, each relay this person has, what is
-held there, of what is waiting which relay said what of which far relay and since when, and of
-a delivery which path was signed for, whether this device dials directly, whether one operator
-runs this person's vault and the relay this device stands at, as far as the vault's line shows,
-whether this device is told as things arrive at a vault or asks on the clock,
-what is waiting to be sent, that it waits on this person's own devices and which relay it waits
-on, what is syncing, and what arrived: a message, a share and,
+**Seeing it.** `status` (daemon, drives, devices, host, each relay this person has, what is held
+there, of what is waiting which relay said what of which far relay and since when, and of a
+delivery which path was signed for, whether this device dials directly, which host holds this
+person's mailbox and which keeps each drive, whether one operator runs any of them and the relay
+this device stands at, as far as the lines show, whether this device is told as things arrive or
+asks its mailbox on the clock, what is waiting to be sent, that it waits on this person's own
+devices and which relay it waits on, what is syncing, and what arrived: a message, a share and,
 after the first release, a transfer offer, delivered to the daemon without polling and shown
 here and by `message inbox`; while every device of the person's is asleep a message or a share
-waits sealed at their vault until a device of theirs takes it) · `log` (what this device's
+waits sealed at their mailbox until a device of theirs takes it) · `log` (what this device's
 daemon was asked: which device or app read or wrote what, when, from where; kept as sealed
 records on this device, shown per device, and replicated to a drive only if the person pins it
 there, so no host learns a person's rhythm from it; it does not see reads of ciphertext at a
-host nor what happens to a copy handed out) · `doctor` (follows the first release: the
-machine's fitness, and `doctor logs` for the daemon's own event log, which is about the daemon
-and not about the person) · `repl`.
+host nor what happens to a copy handed out) · `doctor` (follows the first release: the machine's
+fitness, and `doctor logs` for the daemon's own event log, which is about the daemon and not
+about the person) · `repl`.
 
 ### The test of the release
 
-Two people, each at a machine of their own and each with a host of their own, a relay and a
-vault they stood up from the lines `host mint` prints, and each with their device standing at
-their own relay. They pair as contacts on a code and a relay's address that one reads aloud to
-the other (`contact pair`, `contact join <code> --relay <address>`). One sends the other a
-message while every device of the other's is off; it waits sealed at the recipient's vault and
-is read when a device of theirs wakes. One shares a file, and the other opens it from their own
-tree. The test needs no machine and no party beyond the two people's own devices and hosts.
-Through the run each device holds a connection to the relay it stands at and to no other machine
-beyond its own network, and each relay is shown the other relay's address and no device's (RFC
-0007). The run is made from the release's own archives on fresh machines, and `v0.1.0` is not
-tagged before it passes.
+Two people, each at a machine of their own and each with a host of their own, a relay, a mailbox
+and a storage they stood up from the lines `host mint` prints, and each with their device
+standing at their own relay. They pair as contacts on a code and a relay's address that one
+reads aloud to the other (`contact pair`, `contact join <code> --relay <address>`). One sends
+the other a message while every device of the other's is off; it waits sealed at the recipient's
+mailbox and is read when a device of theirs wakes. One shares a file, and the other opens it
+from their own tree. The test needs no machine and no party beyond the two people's own devices
+and hosts. Through the run each device holds a connection to the relay it stands at and to no
+other machine beyond its own network, and each relay is shown the other relay's address and no
+device's (RFC 0007). The run is made from the release's own archives on fresh machines, and
+`v0.1.0` is not tagged before it passes.
 
 ### Where it runs
 
@@ -266,7 +271,7 @@ meaning this RFC gives it, and each line of the Decision that names one says so 
 | `id bind-device` | `device bind` |
 | `device add/join/list` | unchanged |
 | `device name`, `device revoke`, `device reset` | `device rename`, `device rm`, `device reset` |
-| `device admit <vault invite>` | `drive enrol`, the tenant accepting a vault by its invite; `--browser` and `--gateway` leave with the portal |
+| `device admit <vault invite>` | `drive enrol`, the tenant accepting a mailbox, a storage or both by a host's invite; `--browser` and `--gateway` leave with the portal |
 | `device add --blind` | leaves; the tenant's acceptance is `drive enrol`, by invite |
 | `keep` | `cp -r <folder> <drive>:/` |
 | `enrol <relay line\|vault line\|host line>` | `host enrol <line>`, the operator completing their own key |
@@ -287,7 +292,7 @@ meaning this RFC gives it, and each line of the Decision that names one says so 
 | `host:` | kept in the REPL only; from the shell a bare path is the machine's |
 | `mint` | `host mint` |
 | `relay set/clear/status` | `host relay add/remove/status`: a person's relays are a set (RFC 0007) |
-| `relay rule/invite/forget`, `vault …` | `host relay …`, `host vault …` |
+| `relay rule/invite/forget`, `vault …` | `host relay …`, `host mailbox …`, `host storage …` |
 | `peer` | replaced: devices are `device`, nodes are `host`, as RFC 0002 has it |
 | `config status`, `net` | `status` |
 | `config paths` | `doctor`, which follows the first release |

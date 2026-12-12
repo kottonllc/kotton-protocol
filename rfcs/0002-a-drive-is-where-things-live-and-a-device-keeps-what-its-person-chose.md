@@ -24,10 +24,16 @@ itself to a drive, and how it reaches one?
 ## Decision
 
 **A drive is where a person's things live.** A drive is a tenancy on a vault: the vault keeps
-sealed packs it cannot open, for the tenants it admits, and a person's drive is their tenancy
-on one, whether they run the vault at home or rent it. A person may have several drives, on one
+sealed packs it cannot open, for the tenants it admits, and a person's drive is their tenancy on
+one, whether they run the vault at home or rent it. A person may have several drives, on one
 vault or many; anything may be kept in one. Each is a tree the vault keeps for the tenancy, and
-a device names a drive by the vault's key, the tenancy and the tree, wherever the vault runs.
+a device names a drive by the vault's key, the tenancy and the tree, wherever the vault runs. A
+vault is two programs (RFC 0007): a storage, which keeps drives, and a mailbox, which holds what
+is sent to a person until a device of theirs collects it and keeps no drive. What this page says
+of a vault it says of the storage: a drive is a tenancy on a storage and is named by the
+storage's key, and a mailbox is handed nothing of a drive, its listing included. A device keeps
+two places for a person, where what is sent to them waits and where each drive is kept, and the
+two may be at one host.
 
 **A drive's name is sealed at the vault that keeps it.** A drive's existence cannot be a record
 inside it, since a device must know a drive is there before it can read anything in it. So a
@@ -42,23 +48,25 @@ names no vault, so it says nothing of a first landlord. A device learns the pers
 the vaults it reaches: a vault's listing, its names opened under the person's key, is the
 authority for which drives that vault keeps, and a device reads it after every pass with that
 vault and whenever it is asked for its drives, so a drive made or moved on one device is known
-to the others at their next pass and nobody has to tell them. Two finished copies that share an
-id are one drive kept twice, as a move leaves it for a moment; two that do not are two drives.
-The person's first drive is named `personal`. It is made at the first vault the person enrols,
-by the device that enrols it, and the person runs no verb for it: its name is sealed there like
-any drive's, it lives on that one vault until a move carries it, and each device's local tree is
-its view of it, whole or on demand as its pins say, wherever it lives. Its id is the one
-constant id, `first`, kept inside the sealed name as every id is and opened by no vault, so that
-every device of the person's finds from a vault's listing alone which drive its local tree is a
-view of; in nothing else is it set apart, and it moves, is pinned and is claimed whole as any
-drive is. A vault enrolled after the first is a place for drives: it holds nothing of the
-person's until a drive is made or moved there. A device makes `personal` only when no listing it
-reaches carries `first`, so two devices apart from each other may each make one, and then two
-finished trees carry `first` with no move begun between them. They are not one drive kept twice.
-A device that finds both keeps syncing with the one it synced with before, or with neither until
-its person chooses, and tells the person; the person names one `personal`, and the other is
-resealed by that device under a fresh random id and a name the person gives it, as a drive like
-any other. A verb that merges two drives is left open.
+to the others at their next pass. A device passes with a storage when its person changes a drive
+there, and when another of their devices leaves it a note that one changed, which waits at the
+person's mailbox as anything sent to them does (RFC 0007); a storage tells nobody. Two finished
+copies that share an id are one drive kept twice, as a move leaves it for a moment; two that do
+not are two drives. The person's first drive is named `personal`. It is made at the first vault
+the person enrols, by the device that enrols it, and the person runs no verb for it: its name is
+sealed there like any drive's, it lives on that one vault until a move carries it, and each
+device's local tree is its view of it, whole or on demand as its pins say, wherever it lives.
+Its id is the one constant id, `first`, kept inside the sealed name as every id is and opened by
+no vault, so that every device of the person's finds from a vault's listing alone which drive
+its local tree is a view of; in nothing else is it set apart, and it moves, is pinned and is
+claimed whole as any drive is. A vault enrolled after the first is a place for drives: it holds
+nothing of the person's until a drive is made or moved there. A device makes `personal` only
+when no listing it reaches carries `first`, so two devices apart from each other may each make
+one, and then two finished trees carry `first` with no move begun between them. They are not one
+drive kept twice. A device that finds both keeps syncing with the one it synced with before, or
+with neither until its person chooses, and tells the person; the person names one `personal`,
+and the other is resealed by that device under a fresh random id and a name the person gives it,
+as a drive like any other. A verb that merges two drives is left open.
 
 **A device keeps what its person chose.** For each drive and each folder, the person says
 whether this device keeps a local copy or fetches on demand; the pin settings are that choice,
