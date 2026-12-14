@@ -15,8 +15,10 @@ drive is made at, so that storage learns of a making it may otherwise never see:
 the tenant is making a drive, and when, with no name and no place. Cannot learn: a filename, a
 file's size, how many files there are, which chunks belong together, or the shape of a drive's
 folders. Cannot be compelled to produce plaintext, because it holds none and has no verb that
-returns any. A warrant yields a byte count. Volume and access pattern are the known leaks; fixed
-allocation and oblivious access are the known answers and are not built. By design (RFC 0007)
+returns any. A warrant yields no plaintext. It yields the sealed bytes, who the tenant is and
+which devices are theirs, and whatever of the above the landlord kept. Volume and access pattern
+are the known leaks; fixed allocation and oblivious access are the known answers and are not
+built. By design (RFC 0007)
 there are two programs, a mailbox that holds what is sent to a tenant until a device of theirs
 collects it and a storage that keeps their drives, each with its own key and line and neither
 handed where the other is; what is above is the storage's. Each is reached at the relay it

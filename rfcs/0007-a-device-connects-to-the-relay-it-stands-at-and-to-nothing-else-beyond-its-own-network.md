@@ -1595,6 +1595,11 @@ tell: two operators who are one under two keys. A device compares the relay it s
 the relay each line names, and the hosts of two lines where one host's line gave both, by key,
 and tells only what the lines show.
 
+Of every relay a person rents, and of every mailbox and storage, they are told, at adding or
+enrolling it, that whoever runs it may keep whatever it is shown for as long as they choose,
+that nothing it sends says what it kept, and that leaving it takes back nothing it was shown;
+and again when they leave one.
+
 Of any mailbox a person is told, at enrolling it, that its host is shown when each of their
 devices comes on and, within the hour, when it goes off, and when something arrives for them,
 and nothing of what it is or who sent it; of any storage, that its host is shown how much they
@@ -1830,14 +1835,15 @@ answer this page gives is a relay a few people share, run by one of them.
   With these, the page's row for a host says what each host is shown: a mailbox's, each ask of
   each device, when something arrives and when it is taken; a storage's, how much is kept, when
   a tenant's bytes move and when they unlock; and whoever a storage's host rents its disks from,
-  the sealed bytes and when they move, with nothing that says whose. Knocks that cover a knock,
-  which would keep an arrival from a relay another runs and from the network, are left out, and
-  stay possible as a person's option.
+  the sealed bytes and when they move, with nothing that says whose. The page's last row says
+  what holds of every host: it may keep what it is shown. Knocks that cover a knock, which would
+  keep an arrival from a relay another runs and from the network, are left out, and stay
+  possible as a person's option.
 - **`status` names each relay a person has, what is held there, and which relay said what.** Of
   a relay the person operates it says the record of where they reach is on their own machine. Of
-  a relay they rent it says that where the device is and which relays it reaches are held there,
-  and that no content and no identity are. Of what is waiting it says which relay said what of
-  which far relay, and since when; of a delivery, which path was signed for.
+  a relay they rent it says that where the device is and which relays it reaches are handed to
+  it, and that no content and no identity are. Of what is waiting it says which relay said what
+  of which far relay, and since when; of a delivery, which path was signed for.
 - **A relay is the address seen at the far end,** so its operator is the party asked about what
   came from it, and is handed nothing to answer with but that it carried, and for which address.
 - **A person with one relay stops sending while it is down,** as well as being reached, and a
