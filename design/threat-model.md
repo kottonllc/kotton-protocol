@@ -29,14 +29,14 @@ holds its tenant's doors as a set for each hour, at a count from a fixed ladder 
 so it learns at which door of which hour something arrived, when and how much, and neither how
 many people its tenant knows nor which door of one hour is which of the next. It knocks at its
 tenant's relay when something comes to wait and dials no device, so it learns when each device
-is on, to the hour, by an ask each time the device comes to wait, once an hour while it waits
-and at each unlock; and, when it knocks, whether a device was waiting. A mailbox its tenant has
+is on, to the hour, by an ask each time the device comes to wait and once an hour while it
+waits; and, when it knocks, whether a device was waiting. A mailbox its tenant has
 left learns, for the hours already handed it, at most a week, what arrives at the doors it still
 answers and all else that a mailbox learns, since each device still asks it. Where it stands at
 a relay its tenant does not, it is handed which relay its tenant stands at. A storage knocks
 nowhere, dials nothing and is handed no relay. A person's keys are used toward either only when
-something is carried, so a mailbox learns the moment its tenant takes what waited and, of an
-unlock in which nothing waited, an ask like any other. A storage learns when its tenant's bytes
+something is carried, so a mailbox learns the moment its tenant takes what waited and nothing
+of an unlock in which nothing waited. A storage learns when its tenant's bytes
 move and when its tenant unlocks, since each device reads its listing then. Where a storage's
 landlord rents its disks, the party it rents from holds the sealed trees and learns how much
 there is and when it moves, and nothing that says whose; it can be asked for them without the

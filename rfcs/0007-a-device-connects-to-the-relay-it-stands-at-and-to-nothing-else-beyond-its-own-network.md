@@ -1371,15 +1371,16 @@ Its first frame says that the key is admitted, names no event, says whether some
 that tenant, and says whether the values it held until this ask were the ones now handed; then
 the channel closes. The device makes no request in it.
 
-A device asks again, with the same values, on three more occasions: every 3600 seconds for as
-long as it stands, to confirm its label; once on a wake, where its person is not unlocked,
-above; and at each unlock. So a device and its mailbox that have fallen out of step, the mailbox
-having lost a value, an ask not having arrived, or the value held not being this stand's, are in
-step again at the next confirmation, and the longest a device that stands can go untold of
-something that waits is 3600 seconds. What arrived while a device was off, asleep or without a
-network is told at its next coming to stand, and what is sent meanwhile waits sealed at the
-mailbox. Where a frame says the values held were not the ones handed and the device had not come
-to stand since its last ask, the device counts it, and `status` says so.
+A device asks again, with the same values, on two more occasions: every 3600 seconds for as
+long as it stands, to confirm its label; and once on a wake, where its person is not unlocked,
+above. It makes no ask at an unlock: it goes by what its last ask or wake said. So a device and
+its mailbox that have fallen out of step, the mailbox having lost a value, an ask not having
+arrived, or the value held not being this stand's, are in step again at the next confirmation,
+and the longest a device that stands can go untold of something that waits is 3600 seconds,
+whether or not anyone unlocks in that time. What arrived while a device was off, asleep or
+without a network is told at its next coming to stand, and what is sent meanwhile waits sealed
+at the mailbox. Where a frame says the values held were not the ones handed and the device had
+not come to stand since its last ask, the device counts it, and `status` says so.
 
 Where the mailbox stands at a relay the device does not stand at, the knock is carried, as any
 open is. At a carry the device hands its mailbox what a reach note hands a contact for each
@@ -1424,9 +1425,9 @@ set it. `status` says which a device does: told as things arrive, or asking ever
   admitted open is told to the holder; an open nobody comes to ends. That is what a relay does
   for a contact's door.
 - *What it shows.* A mailbox's host is shown each ask of each device of its tenant's: when it
-  came on, woke, found its network again or changed its address; once an hour for as long as it
-  stands, and so, within the hour, when it stopped; and at each unlock, an ask like any other
-  that it can tell from a confirmation only by when it comes. When it knocks it is shown whether
+  came on, woke, found its network again or changed its address; and once an hour for as long
+  as it stands, and so, within the hour, when it stopped. An unlock makes no ask, so no ask says
+  whether anyone is unlocked. When it knocks it is shown whether
   a device stood then, by the answer to the knock and, of a device nobody has unlocked, by the
   ask that follows. It is shown when something arrives, which it held already, and, where
   something waits, the moment the person unlocks, by the carry. A storage's host is shown none
@@ -1511,8 +1512,8 @@ relays. To a storage: the person changed a drive kept there; a note from another
 devices says a drive changed there; or the device came to stand inside the unlock or the unlock
 opened, when it reads the listing, above. It moves the drive and reads the listing. Each is made
 at once. No carry is made otherwise. So what a mailbox is shown under a person's keys is the
-moment its tenant takes what waited, and nothing of an unlock in which nothing waited but an ask
-like any other. A storage is shown when its tenant's bytes move, which a host that keeps bytes
+moment its tenant takes what waited, and nothing of an unlock in which nothing waited. A
+storage is shown when its tenant's bytes move, which a host that keeps bytes
 is shown already, and it is shown each unlock, by the listing read then: that is what it costs
 for a missed note to be a delay and no more. Three things a person begins are outside this:
 enrolling a mailbox or a storage by its invite, the first knock and a recovery.
@@ -1647,7 +1648,7 @@ surface: does what is held there compose into a record, and whose would it be?
 | A relay the person rents, that their device stands at; each such relay in a set | what the row above is handed, and which of the relay's keys made each tag. An open at a label the device waits under to be woken, that nobody comes to, when something comes to wait for one of its people, and the address of the relay it came by. No content, no identity and no key of the person's arrives, and nothing that names a door at another relay | the device's address for as long as its network keeps it; the far relays' addresses and keys; nothing else outlasts its hour | if its operator keeps what passes: one address beside the relays it reaches and is reached from, over time, and how often and how much to each, at a party the person chose and leaves asking no one. It is handed nothing that names a door at a far relay; what is left to tell doors by is times, sizes, the kind of each answer and which far relays are opened together, since a delivery opens every relay of a note at once. That no label is handed rests, for an open it carries, on its own word for the far relay's fresh value, and at first contact for the key too (concession 7). Whether it is kept is the operator's doing and not this page's. An identity only where one landlord runs the person's mailbox too |
 | A contact's relay; each relay a contact stands at | the address of each relay that carried for the sender, which is every relay the sender stands at, within one hour's labels; the two labels for their hour, when and how much; the address the door's holder connects from | those relays' addresses, and that they are one set: they arrive together, within one hour's labels | the sender's set of relays, seen together each hour. Where every relay in it carries many, a crowd; where any one of them carries that person alone, or no one else stands at the same set, that person, the same at every relay their contacts stand at. Nothing of where a device is |
 | A contact's mailbox | at a door it holds, the key made for that door and hour, and sealed bytes | the sealed bytes, until a device of its tenant's takes them | nothing; it is handed no address of the sender or of any relay of the sender's, and nothing it holds for the sender, where the sender is its tenant too, equals or makes what it holds for the contact, until a message passes |
-| The person's own mailbox | who, by the log; a key to ask for each device of each tenant; for each hour a set of doors at the ladder's count; an ask from each device of a tenant's each time it comes to stand, once an hour while it stands and at each unlock, and in it the value its label is made from; each carry, and how much; at which door of which hour something arrived, when and how much; when it knocks, whether a device stood; where it stands at a relay its tenant does not, the line of each relay the tenant's device stands at and the key that opens there | the log; when each device asked; when something arrived and when it was taken; the tenant's relays, where handed | no address: it is handed no device's. Not how many people its tenant knows, not one contact from hour to hour, nothing of an unlock in which nothing was carried, and nothing of a drive or of where one is kept. When each device came on and, within the hour, when it went off (the row for a host). Which relay its tenant stands at, where the two hosts differ. Where two tenants share a device, that they do (concession 9) |
+| The person's own mailbox | who, by the log; a key to ask for each device of each tenant; for each hour a set of doors at the ladder's count; an ask from each device of a tenant's each time it comes to stand and once an hour while it stands, and in it the value its label is made from; each carry, and how much; at which door of which hour something arrived, when and how much; when it knocks, whether a device stood; where it stands at a relay its tenant does not, the line of each relay the tenant's device stands at and the key that opens there | the log; when each device asked; when something arrived and when it was taken; the tenant's relays, where handed | no address: it is handed no device's. Not how many people its tenant knows, not one contact from hour to hour, nothing of an unlock in which nothing was carried, and nothing of a drive or of where one is kept. When each device came on and, within the hour, when it went off (the row for a host). Which relay its tenant stands at, where the two hosts differ. Where two tenants share a device, that they do (concession 9) |
 | The person's own storage | who, by the log; a door for each device of each tenant; each carry, and how much; how many trees it keeps and the size of each; a listing read at each unlock of a tenant's and each time a device comes to stand inside one | the log; the sealed trees; when its tenant's bytes moved and when they unlocked | no address, and no relay of its tenant's. Nothing of what arrives for them, of when a device is on, of their contacts or of where their mailbox is. How much they keep, when it moves and when they unlock (the row for a host). Where its host rents its disks, the party it rents from holds the sealed trees and when they moved, and not whose they are |
 | The relay a mailbox or a storage stands at | every byte to and from it, by label and hour; the address of each relay that carries to it | those relays' addresses; that program's endpoint | a node of a mailbox's or a storage's shape beside the relays that reach it; its key, where the relay holds its line; not a person, unless one landlord runs that program too |
 | One who holds the line of a mailbox or a storage and stands at the relay it stands at | when a first knock is made there | that program's key | that mailbox or storage; no person and no address |
@@ -1739,7 +1740,7 @@ answer this page gives is a relay a few people share, run by one of them.
   two programs, and neither is handed where the other is. Each is handed nothing a relay is
   shown, but that a mailbox can make the label its tenant's device is woken at. A mailbox holds
   its tenant's doors as a set for each hour at the ladder's count, is shown each ask of each
-  device of its tenant's, and of an unlock an ask like any other, knocks and does not dial, and
+  device of its tenant's, and of an unlock no ask at all, knocks and does not dial, and
   delivers nothing for a sender. A storage is shown when its tenant's bytes move and when its
   tenant unlocks, and neither knocks nor dials. A relay's operator can tell a mailbox or a
   storage by its shape. The threat model's rows are corrected in this pull request.
@@ -2129,7 +2130,7 @@ reached when this page was written, the entry says so and asserts nothing.
   each hour already handed given to a new contact at pairing; a stand under one wake label for
   each person who keeps a mailbox, made from a value drawn for that stand and the relay's key,
   from the daemon's start, the same whoever is unlocked; the value handed in the ask, and the
-  ask made again every 3600 seconds and at each unlock; an ask on each wake by a device whose
+  ask made again every 3600 seconds and not at an unlock; an ask on each wake by a device whose
   person is not unlocked, and nothing shown that the ask does not bear out; a carry made to the
   mailbox the unlock names and never to the one the open copy names; a mailbox moved, both asked
   until the hours handed the first have passed, and the person told until when; one ask at each
