@@ -113,9 +113,26 @@ nothing: the handshake is answered by the process that holds the key.
 
 **A device's key is one person's, on one device.** The key a device presents in the handshake to
 a drive or to another of its person's devices is made for one identity on that device and held
-as that person's other keys there are held. At a contact's door it presents the pair's key for
-the hour and no key of its own. The machine's key is not presented to a drive or to another
-device. Two people who share a machine share no key a vault sees.
+as that person's other keys there are held, but for one thing: where the person's keys are
+sealed on the device, the device key is sealed beside them under a key that also needs a secret
+the device keeps in its own store, under a random identifier, so a copy of the sealed keys
+opened without that store opens no device key. A recovery or a join gives the device a new
+device key, and removing the person removes the secret. A device that joins seals what the
+join hands it, where it is handed the data keys, under a passphrase its person chooses there
+(where it is handed none of the person's keys and no copy of theirs stands there, its device
+key and what the device already held of theirs), in a copy of version 7, or 8 where it is
+bound to the device, which lists what it seals in a fixed order: the master secret, the
+identity key, the content key, the device key, the device's share of the threshold key, and
+the group's public package. Every entry is sealed with the copy's version, its own
+name, the list and that secret's identifier as associated data, and the content key with its
+epoch too, so an entry opens only in the copy it was sealed in; the share is sealed under the
+same key as the device key. A copy holds the device key and that secret's identifier always, the
+master secret and the content key together or neither, the share and the package together or
+neither, and the identity key only beside the master secret and the content key; any other list
+is refused before a key is derived. A later seal of a person's copy lists at least what the copy
+it replaces lists. At a contact's door it presents the pair's key for the hour and no key of its
+own. The machine's key is not presented to a drive or to another device. Two people who share a
+machine share no key a vault sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It
 acts under the identity's current keys and does not change them, and it names one change: a key

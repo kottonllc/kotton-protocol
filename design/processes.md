@@ -45,7 +45,12 @@ request is a compile error until someone assigns it one. A remote caller of the 
 answered by that daemon and by no process in front of it. A device is answered by the one
 handshake, under a key the daemon holds, at the door it reached: the peer listener's, whether
 its frames came over QUIC, a relay's circuit or `kquicd`, or a door the daemon opened on the
-local network. A browser is answered by the ceremony of the browser's door, through `khttpd`.
+local network. One of a user's own devices is answered under that user's device key, for as
+long as that user stands: from the moment their key can be read until their unlock ends, and a
+connection admitted before then is answered nothing after it. A contact's device is answered
+under the pair's key for the hour. A user daemon has no standing of its own: with no user
+standing, the peer listener is bound and answers under no key. A browser is answered by the
+ceremony of the browser's door, through `khttpd`.
 A gateway carries frames it cannot open and holds none of a person's keys. From there each is
 answered only the verbs its tier allows, a device as the peer the handshake named. Pairing's
 socket is not such a door: a device that reaches it is answered by pairing's ceremony, under
@@ -63,6 +68,8 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   platform abstraction), `pair` (the pairing handshake, with no I/O of its own), `proc`,
   `time`, `infer` (the inference mechanism).
 - **Carriers.** `context` holds per-user and per-device data and handles, never behaviour.
+  `devicekey` holds the type of a user's device key and nothing else; `identity`, `peer` and
+  `device` name it and no other crate does.
 - **Primitives.** `wire` (every wire format and persisted shape; the request and response
   enums live here and their surfaces are pinned to committed files, and a field that carries a
   token, a code, a credential or a key prints as `<redacted>` and crosses the wire unchanged),
@@ -73,9 +80,35 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   `secret`.
 - **Two authorities in one crate.** `device`: its `runtime` acts on the machine's (the
   device's operational key and the one peer listener), its `users` module on that of each
-  user the process serves (it resolves their roots and opens their stores). `kuserd` builds
-  it for its users and `kvaultd` for its pools, through the same module. Separating the two
-  is on the [not-built list](not-yet.md).
+  user the process serves (it resolves their roots, among them the device key the listener
+  answers under while that user stands, and opens their stores). A vault presents the
+  device's operational key as its own. A user daemon presents it to no drive and no other
+  device: it stands, dials and pairs for each user under that user's device key, which is made
+  for one identity on one device and is never the machine's. A user's device key is sealed
+  in that user's copy as a fourth entry, under a key made from two parts: one made from the
+  copy's unlock key, and a secret this device keeps for the copy in its own store, never in a
+  platform's, under a random identifier the copy carries, so the store names nobody. Neither
+  the credential with the copy nor the device's store alone opens it, so a copy opened without
+  this device's store, moved or restored, opens to the user's roots and not the key, and that
+  unlock says so; a recovery or a join gives the device a new key, and removing the user
+  removes the secret. The key is read only while their unlock is open, so the doors
+  their own devices reach, their reservations and the dials that prove it stand only then and
+  are withdrawn when it closes. A device that joined an identity seals the same way, under the
+  passphrase its person chooses for it at the join, before anything is dialled: where the join
+  handed it the data keys, its copy lists them, its share of the identity's threshold key and
+  the group's public package, with the device key. Where it handed none of the person's keys
+  and no copy of theirs stands there, it seals the device key and whatever the device's
+  platform store held of that person, the device key alone where it held nothing. A join that
+  seals writes none of what it seals to the platform store, so that user stands there only
+  while the unlock is open too. Where a copy of theirs already stands there, a join is dialled
+  only where their device key reads and under the passphrase that copy is sealed under; one that
+  then hands none of their keys keeps the copy as it was and writes no key. A device that joined
+  under an earlier build keeps its keys there until its person sets a passphrase there, or joins
+  it again handing it the data keys or none of their keys, either of which seals them and
+  deletes those entries. A join handed a share and no data keys, a co-signer's, seals nothing:
+  it keeps its share and the group's package there as before, and a device key the join made,
+  and says the passphrase was not used. `kuserd` builds `device` for its users and `kvaultd` for
+  its pools, through the same module. Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
