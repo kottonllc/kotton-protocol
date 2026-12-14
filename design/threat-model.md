@@ -3,91 +3,95 @@
 What each party can and cannot learn or do, as the code stands. Where the answer is "today,
 and not by design," it says so.
 
-## A vault's landlord
+## A mailbox's landlord and a storage's
 
 Learns: that a tenant exists and under which operator key; the tenant's identity, as its key
-log, which the vault holds from enrolment, and the keys of the tenant's devices it was told of;
-how many trees it keeps for them, the size of each, and when one appears or leaves; when those
-bytes change; and which packs are read and written and when; and which of the tenant's devices
-is moving or making a drive, and when. For a move it sees that already from which device writes.
-For a making, the making lease is taken at one of the tenant's vaults whichever vault the drive
-is made at, so that vault learns of a making it may otherwise never see: which device of the
-tenant is making a drive, and when, with no name and no place. Cannot learn: a filename, a
+log, which it holds from enrolment, and the keys of the tenant's devices it was told of; how
+many trees it keeps for them, the size of each, and when one appears or leaves; when those bytes
+change; and which packs are read and written and when; and which of the tenant's devices is
+moving or making a drive, and when. For a move it sees that already from which device writes.
+For a making, the making lease is taken at one of the tenant's storages whichever storage the
+drive is made at, so that storage learns of a making it may otherwise never see: which device of
+the tenant is making a drive, and when, with no name and no place. Cannot learn: a filename, a
 file's size, how many files there are, which chunks belong together, or the shape of a drive's
 folders. Cannot be compelled to produce plaintext, because it holds none and has no verb that
 returns any. A warrant yields a byte count. Volume and access pattern are the known leaks; fixed
-allocation and oblivious access are the known answers and are not built. By design (RFC 0007) a
-vault is two programs, a mailbox that holds what is sent to a tenant until a device of theirs
+allocation and oblivious access are the known answers and are not built. By design (RFC 0007)
+there are two programs, a mailbox that holds what is sent to a tenant until a device of theirs
 collects it and a storage that keeps their drives, each with its own key and line and neither
 handed where the other is; what is above is the storage's. Each is reached at the relay it
 stands at and learns no address a device connects from, but for a device whose person set it to
 dial that one directly. Each is handed nothing a relay is shown, but the doors it stands under
 itself and the value of each circuit that reaches it, and, the mailbox alone, the label its
-tenant's device waits under to be woken, for its hour. A mailbox holds a key to ask for each
+tenant's device waits under to be woken, for one stand. A mailbox holds a key to ask for each
 device of each tenant, under which a device is told whether something waits and nothing else. It
 holds its tenant's doors as a set for each hour, at a count from a fixed ladder and in no order,
 so it learns at which door of which hour something arrived, when and how much, and neither how
 many people its tenant knows nor which door of one hour is which of the next. It knocks at its
 tenant's relay when something comes to wait and dials no device, so it learns when each device
-came to wait, by one ask each time, and not when it went off; and, when it knocks, whether a
-device was waiting. A mailbox its tenant has left learns, for the hours already handed it, at
-most a week, what arrives at the doors it still answers. Where it stands at a relay its tenant
-does not, it is handed which relay its tenant stands at. A storage knocks nowhere, dials nothing
-and is handed no relay. A person's keys are used toward either only when something is carried,
-so a mailbox learns the moment its tenant takes what waited, a storage when its tenant's bytes
-move, and neither anything of an unlock in which nothing is carried. Both admit by the
-identity's log, so a landlord of either holds who the tenant is, and one who runs both learns
-both halves and which arrivals are a note that a drive changed. Where two tenants share a device
-their mailbox's landlord can tell that they do, since both ask when the device comes on; a
-storage's cannot. Neither delivers anything for a tenant. Today a vault is one program under one
-key; a device dials its address before it tries a relay's circuit, so the vault learns that
-address; a vault is handed labels its tenant's devices also stand under, is connected to only
-inside a person's unlock, and tries what its tenant has not yet sent; each until the reference's
-issue under that RFC lands.
+is on, to the hour, by an ask each time the device comes to wait, once an hour while it waits
+and at each unlock; and, when it knocks, whether a device was waiting. A mailbox its tenant has
+left learns, for the hours already handed it, at most a week, what arrives at the doors it still
+answers and all else that a mailbox learns, since each device still asks it. Where it stands at
+a relay its tenant does not, it is handed which relay its tenant stands at. A storage knocks
+nowhere, dials nothing and is handed no relay. A person's keys are used toward either only when
+something is carried, so a mailbox learns the moment its tenant takes what waited and, of an
+unlock in which nothing waited, an ask like any other. A storage learns when its tenant's bytes
+move and when its tenant unlocks, since each device reads its listing then. Where a storage's
+landlord rents its disks, the party it rents from holds the sealed trees and learns how much
+there is and when it moves, and nothing that says whose; it can be asked for them without the
+landlord hearing of it, and a tenant is told what the landlord says of it. Both admit by the
+identity's log, so a landlord of either holds who the tenant is and the list of their devices,
+two landlords can tell they serve one person, and one who runs both learns both halves and which
+arrivals are a note that a drive changed. Where two tenants share a device their mailbox's
+landlord can tell that they do, since both ask when the device comes on; a storage's cannot.
+Neither delivers anything for a tenant. Today the two are one program, `kvaultd`, under one key;
+a device dials its address before it tries a relay's circuit, so the program learns that
+address; it is handed labels its tenant's devices also stand under, is connected to only inside
+a person's unlock, and tries what its tenant has not yet sent; each until the reference's issue
+under that RFC lands.
 
 ## A relay's operator
 
 By design (RFC 0007) learns: handles, bytes and timing; which handles are awake; the address
-each device and vault that stands at it connects from, and which of its admission keys made each
-tag; for each circuit one of those devices asks it to carry to another relay, that relay's key
-and addresses, when and how much, a sealed open and its answer's kind, and nothing that names a
-door there; and of a circuit that arrives from another relay, that relay's address and no
-device's. Can tell that a node which holds many doors at the end of many busy circuits is likely
-a vault, and, where it holds a vault's line, which door is that vault's and so the vault's key.
-Cannot learn: whose a vault is, who operates one, a tenant's name, which of the people who stand
-at it asked for a circuit beyond the address they asked from, or any durable identity of a
-person on any route, because every handle is per contact and per epoch, but for one that is per
-device: the label a device waits under to be woken (RFC 0007), which is one device's, for one
-person's mailbox, at this relay, for its hour. A device waits under the hour's and the one
-before's whoever is unlocked, so a relay can tell that its stands are one device's from hour to
-hour and from address to address for as long as it goes on standing, and loses it once it has
-been off for two hours. The label is another at every other relay, and names no person. Of a
-door at another relay it is handed nothing that names it; what is left to judge doors by is
-times, sizes, the kind of each answer and which far relays a device opens together, and timing
-is not covered. That it is handed no handle rests, for an open it carries, on the fresh value it
-reports being the far relay's, which is its own word, and at first contact on the key it
-reports, which is its word too (RFC 0007, the seventh concession). The reference's relay is
-built to hold nothing past delivery, of what it carries outward as of what it carries in, and to
-write down no far relay, no handle and no address; the run that would hold that of what it
-carries outward is not built, a tenant cannot check it of a relay someone else runs, and no line
-here rests on it. Where a person stands at several relays, each is handed the same. What a relay
-is handed of a person who runs it is that person's own record. Of a tenant it is routing, at a
-relay the tenant chose and leaves asking no one. A relay reached by a device whose person set it
-to dial directly learns that device's address. Today no relay carries outward and a device
-connects itself to each contact's relay, so that relay learns the device's address and the
-device's own relay learns nothing of which relays it reaches, until the reference's issue under
-that RFC lands.
+each device, mailbox and storage that stands at it connects from, and which of its admission
+keys made each tag; for each circuit one of those devices asks it to carry to another relay,
+that relay's key and addresses, when and how much, a sealed open and its answer's kind, and
+nothing that names a door there; and of a circuit that arrives from another relay, that relay's
+address and no device's. Can tell that a node which holds many doors at the end of many busy
+circuits is likely a mailbox or a storage, and, where it holds that program's line, which door
+is its own and so its key. Cannot learn: whose a mailbox or a storage is, who operates one, a
+tenant's name, which of the people who stand at it asked for a circuit beyond the address they
+asked from, or any durable identity of a person on any route, because every handle is per
+contact and per epoch, and the label a device waits under to be woken (RFC 0007) is made for one
+stand, from a value drawn for it, at this relay and no other. While a person is unlocked the
+doors their contacts reach them at keep their labels for an hour, so a relay can tell one device
+at two addresses inside that hour; that is not removed. Of a door at another relay it is handed
+nothing that names it; what is left to judge doors by is times, sizes, the kind of each answer
+and which far relays a device opens together, and timing is not covered. That it is handed no
+handle rests, for an open it carries, on the fresh value it reports being the far relay's, which
+is its own word, and at first contact on the key it reports, which is its word too (RFC 0007,
+the seventh concession). The reference's relay is built to hold nothing past delivery, of what
+it carries outward as of what it carries in, and to write down no far relay, no handle and no
+address; the run that would hold that of what it carries outward is not built, a tenant cannot
+check it of a relay someone else runs, and no line here rests on it. Where a person stands at
+several relays, each is handed the same. What a relay is handed of a person who runs it is that
+person's own record. Of a tenant it is routing, at a relay the tenant chose and leaves asking no
+one. A relay reached by a device whose person set it to dial directly learns that device's
+address. Today no relay carries outward and a device connects itself to each contact's relay, so
+that relay learns the device's address and the device's own relay learns nothing of which relays
+it reaches, until the reference's issue under that RFC lands.
 
 ## The network a device is on
 
 By design (RFC 0007) sees one remote address at a time beyond itself for each relay the device
 stands at, one of those the relay's line names, with when and how much, and how many connections
 the device holds there, one for each door it stands at, a number that follows its contacts, and
-two more for each of the device's people who keeps a mailbox, with a sealed frame on one of them
-when something comes to wait; and on each connection a version byte, fresh values, lengths and
-sealed bytes. Cannot learn which relays the person reaches, or whom. A device whose person set
-it to dial directly shows this network each relay, or the vault, it connects to. Today a device
-connects to each contact's relay and to its vault itself, and this network sees each of them,
+one more for each of the device's people who keeps a mailbox, with a sealed frame on it when
+something comes to wait; and on each connection a version byte, fresh values, lengths and sealed
+bytes. Cannot learn which relays the person reaches, or whom. A device whose person set it to
+dial directly shows this network each relay, mailbox or storage it connects to. Today a device
+connects to each contact's relay and to `kvaultd` itself, and this network sees each of them,
 until the reference's issue under that RFC lands.
 
 ## A listener between two relays
@@ -96,12 +100,13 @@ Sees the two relays' addresses, when and how much, and a version byte, fresh val
 sealed bytes: no handle, no key and no signature (RFC 0007). Where each relay carries one
 person, it sees that those two people's relays speak.
 
-## One who holds a vault's line and stands at its relay
+## One who holds a mailbox's or a storage's line and stands at its relay
 
-By design (RFC 0007) can make the label of that vault's door for the hour and, where the relay's
-rule lets them stand, hold a place at it. Learns when a first knock is made at that vault.
-Holds, durably, the vault's key, which the line already gave. Joins that to the vault, and to no
-person and no address. Is answered as nobody: what answers a knock is proved by the vault's key.
+By design (RFC 0007) can make the label of that program's door for the hour and, where the
+relay's rule lets them stand, hold a place at it. Learns when a first knock is made there.
+Holds, durably, the program's key, which the line already gave. Joins that to the mailbox or the
+storage, and to no person and no address. Is answered as nobody: what answers a knock is proved
+by the program's key.
 
 ## One landlord running both
 
@@ -114,15 +119,15 @@ beside the address their device connects from, which relays that person reaches 
 from, and when. No other value a mailbox holds is among what a relay is shown, and the label,
 the ask and the knock are the same whoever is unlocked. One who keeps the person's storage too,
 which is what most hosts will be, holds beside this how much the person keeps and when it moves,
-and nothing more. A landlord who runs a vault and the relay that vault stands at, where the
-person's devices stand elsewhere, learns the address of the person's relay and no device's, and,
-where it is a mailbox, that relay's line: the two hosts then hold in common, for its hour, the
-label the device waits under. This is the cost of renting both from one provider, and it is
+and nothing more. A landlord who runs a mailbox or a storage and the relay it stands at, where
+the person's devices stand elsewhere, learns the address of the person's relay and no device's,
+and, where it is a mailbox, that relay's line: the two hosts then hold in common, for one stand,
+the label the device waits under. This is the cost of renting both from one provider, and it is
 conceded, in the concessions page's row for one operator. It also holds, at the relay's side,
 what the concessions page's rows for that relay hand it, now set beside who: a count of doors
 that follows the person's contacts, and when the person's own doors open and close, which is
 their unlock. Those two are conceded in their own rows, and end when a device's doors keep one
-shape, a design that is not built. Today such a landlord learns more at the vault's side: which
+shape, a design that is not built. Today such a landlord learns more at `kvaultd`'s side: which
 handles belong to the same person, and when that person's unlock is open. That is not conceded,
 and the reference owes it, until its issue under that RFC lands. By design the person is told
 what this landlord is handed, before it is so and at every `status`, and never that the landlord
@@ -140,10 +145,10 @@ a device of yours that keeps the drive whole cannot feed the move instead today,
 
 By design (RFC 0007) one that holds a mailbox for each holds no key, no label and no value
 common to the two, and can tell that they share a machine all the same: both ask each time the
-device comes on, wakes or finds its network again. It needs no relay for that. Where it also
-runs the relay the device stands at, it is shown both waiting at one address. One that keeps
-only storage for the two cannot tell. This is conceded, in a row of its own, and the way out is
-a mailbox each at a different host.
+device comes on, wakes or finds its network again, and each hour after. It needs no relay for
+that. Where it also runs the relay the device stands at, it is shown both waiting at one
+address. One that keeps only storage for the two cannot tell. This is conceded, in a row of its
+own, and the way out is a mailbox each at a different host.
 
 ## An app
 
@@ -164,7 +169,7 @@ Holds the key to what you shared with them and nothing else, and keeps what they
 One who operates the relay they stand at sees which relays you reach them from, every relay you
 stand at, together (RFC 0007), which the reach note on their card already names, and never where
 your device is, unless you set that device to dial directly. Can prove delivery only under a
-device key your own reach note lists, so neither a vault nor a relay can forge a receipt. A
+device key your own reach note lists, so neither a mailbox nor a relay can forge a receipt. A
 member removed from a channel cannot open the next epoch.
 
 ## A remote caller
@@ -183,12 +188,12 @@ device held, which the identity log records and your contacts follow.
 ## Someone with your phrase
 
 Holds the identity, not only the data, because the phrase is the identity's authority. With the
-phrase and the vault's line, which is not secret, they can run `id recover` on a device of their
-own: it puts back the data roots from the copy the phrase opens, and rotates the identity onto
-that device's key by an event the phrase's reserve key signs. Each node the device names checks
-the event against the log, admits the device as yours, and syncs your things to it. It then
-signs as you, and a contact who gets a note from it follows the log to its key and from then
-refuses what your other devices sign with the key it replaced.
+phrase and the storage's line, which is not secret, they can run `id recover` on a device of
+their own: it puts back the data roots from the copy the phrase opens, and rotates the identity
+onto that device's key by an event the phrase's reserve key signs. Each node the device names
+checks the event against the log, admits the device as yours, and syncs your things to it. It
+then signs as you, and a contact who gets a note from it follows the log to its key and from
+then refuses what your other devices sign with the key it replaced.
 
 Your other devices are not told. The event goes to the nodes the recovering device names and to
 no device, so each of yours keeps the log as it was and shows nothing; your nodes still admit
@@ -214,9 +219,9 @@ controls.
 ## This project
 
 Has no exemption from any of the above. Its apps are confined like anyone's, its relay reads
-nothing, its vault opens nothing, and its licence forbids a fork from removing a user's
-ownership without saying so in source. There is no account with us, and nothing of yours on a
-server of ours.
+nothing, its mailbox and its storage open nothing, and its licence forbids a fork from removing
+a user's ownership without saying so in source. There is no account with us, and nothing of
+yours on a server of ours.
 
 ## What this model does not cover
 

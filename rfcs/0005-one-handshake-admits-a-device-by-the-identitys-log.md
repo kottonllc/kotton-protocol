@@ -14,23 +14,23 @@ RFC 0002 decided, or not what the principles ask.
 
 - **Identity rides the transport.** A drive reached over a relay's circuit, a link that is not
   QUIC, or a host that ends TLS itself has to carry TLS inside the connection to say who it is.
-  And TLS 1.3 shows a server's certificate to whoever connects, so a stranger who finds a
-  vault's address learns its durable key.
-- **A drive admits a device by a row.** At enrolment a vault keeps one row, for the device that
-  enrolled it. Every other device is introduced afterwards by a signed message from the device
-  that holds the identity's key, sent once to each drive that exists at that moment and ordered
-  by the sender's clock. A drive enrolled later is never told of the devices that already exist.
-  A drive that was unreachable when a device was withdrawn is never told again, and the
-  withdrawn device keeps its door there (the reference's #64). The identity's key log, which the
-  vault already holds, could not have told it: its events carry the identity's keys and its
-  recovery, and name no device.
+  And TLS 1.3 shows a server's certificate to whoever connects, so a stranger who finds the
+  address of a host's program learns its durable key.
+- **A drive admits a device by a row.** At enrolment the program that keeps a drive keeps one
+  row, for the device that enrolled it. Every other device is introduced afterwards by a signed
+  message from the device that holds the identity's key, sent once to each drive that exists at
+  that moment and ordered by the sender's clock. A drive enrolled later is never told of the
+  devices that already exist. A drive that was unreachable when a device was withdrawn is never
+  told again, and the withdrawn device keeps its door there (the reference's #64). The
+  identity's key log, which that program already holds, could not have told it: its events carry
+  the identity's keys and its recovery, and name no device.
 - **The key a device presents is the machine's.** There is one per machine, for every person who
-  uses it, and it is shown to every vault. A vault that serves two people who share a machine
-  can join them by it.
+  uses it, and it is shown to every host's program. One that serves two people who share a
+  machine can join them by it.
 
-The path a connection takes is a fourth matter and is not decided here. A device dials a vault's
-address before it tries a relay's circuit, so a vault sees the address a device connects from.
-The path is RFC 0007's.
+The path a connection takes is a fourth matter and is not decided here. A device dials the
+address of the program that keeps its drive before it tries a relay's circuit, so that program
+sees the address a device connects from. The path is RFC 0007's.
 
 ## Decision
 
@@ -100,22 +100,22 @@ beneath shows what it shows to whoever reaches it, before any frame: on the QUIC
 listener completes TLS with anyone, so one who connects learns that something there accepts
 QUIC, and on a relay's circuit an open tells the one who opens it that a reservation stands.
 
-**A transport carries bytes.** QUIC, a relay's circuit, whether one relay carries it or two
-(RFC 0007), a WebSocket to a vault that cannot
-accept QUIC, and a link such as Bluetooth each carry the same frames. On the QUIC path the
-frames are one stream, and TLS still runs beneath, as QUIC requires, with a certificate made for
-the connection and checked by nobody, no protocol name and no ticket: it carries no identity and
-proves nothing. Pairing's socket presents such a certificate too, and the key each side of a
-ceremony learns of the other crosses inside the ceremony's sealed channel, by the frames the
-ceremony already runs where there is no certificate; its frames and its version are not changed.
-A process that accepts a transport's connections and holds no key carries the frames and answers
-nothing: the handshake is answered by the process that holds the key.
+**A transport carries bytes.** QUIC, a relay's circuit, whether one relay carries it or two (RFC
+0007), a WebSocket to a mailbox or a storage that cannot accept QUIC, and a link such as
+Bluetooth each carry the same frames. On the QUIC path the frames are one stream, and TLS still
+runs beneath, as QUIC requires, with a certificate made for the connection and checked by
+nobody, no protocol name and no ticket: it carries no identity and proves nothing. Pairing's
+socket presents such a certificate too, and the key each side of a ceremony learns of the other
+crosses inside the ceremony's sealed channel, by the frames the ceremony already runs where
+there is no certificate; its frames and its version are not changed. A process that accepts a
+transport's connections and holds no key carries the frames and answers nothing: the handshake
+is answered by the process that holds the key.
 
 **A device's key is one person's, on one device.** The key a device presents in the handshake to
 a drive or to another of its person's devices is made for one identity on that device and held
 as that person's other keys there are held. At a contact's door it presents the pair's key for
 the hour and no key of its own. The machine's key is not presented to a drive or to another
-device. Two people who share a machine share no key a vault sees.
+device. Two people who share a machine share no key a mailbox or a storage sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It
 acts under the identity's current keys and does not change them, and it names one change: a key
@@ -230,31 +230,33 @@ recovers, the key on the mailbox's line in what it recovers. Another of the pers
 a key among the devices their log names. A contact's door is the key the pair derives for the
 hour, below.
 
-**Who stands at a door and is in no log.** A vault's operator acts for no identity. Its payload
-names none, in the place the identity would be, and the vault admits it by its own set of
-operators' keys and never by a log. A device that holds only a recovery authority names none
-either, since it cannot name the identity it acts for. A vault tells the two apart by the key
-and by nothing in the payload: an initiator that names none and whose key is not an operator's
-is asked for its events as any initiator a log does not admit is asked, which is where a claim
-is made, and is sent nothing an operator is sent. A key to ask (RFC 0007) is in no log either. A
-device hands it to its person's mailbox inside a channel this handshake made under that person's
-device key, which the log admits; its payload names no identity; and the mailbox admits it by
-the key, at the door it holds for that key, and to nothing a log admits to. The mailbox's first
-frame to it says that the key is admitted, names no event and says whether something waits (RFC
-0007): the place of the latest event holds none, no events are exchanged, nothing of a log is
-sent, and the mailbox closes the channel. The payload is padded to one length whoever sends it,
-a device, an operator or a device with a claim to make, so the handshake does not tell the path
-one from another. A gateway and a co-signer are paired by a person and hold none of that
-person's data keys. The log names only devices that hold them, so a gateway and a co-signer are
-admitted by the pairing of the person who paired them, at that person's devices and nowhere
-else, by the key and with no identity in their payload, and reach no drive. A contact's door
-runs this handshake under the keys the pair derives for the hour, the initiator's and the
-responder's both, with no identity in its payload. A responder knows the door by the key the
-first message opened under, and admits there the key the pair derives for the initiator and no
-other. Neither end shows the other a device's key, and a mailbox that keeps the door for its
-person answers there under the hour's key that person's device gave it, as a device would: at
-the label made to be handed to a mailbox, where the key admitted is the one the pair made for
-that door (RFC 0007).
+**Who stands at a door and is in no log.** The operator of a mailbox or of a storage acts for no
+identity. Its payload names none, in the place the identity would be, and the mailbox or the
+storage admits it by its own set of operators' keys and never by a log. A device that holds only
+a recovery authority names none either, since it cannot name the identity it acts for. Each
+tells the two apart by the key and by nothing in the payload: an initiator that names none and
+whose key is not an operator's is asked for its events as any initiator a log does not admit is
+asked, which is where a claim is made, and is sent nothing an operator is sent. A key to ask
+(RFC 0007) is in no log either. A device hands it to its person's mailbox inside a channel this
+handshake made under that person's device key, which the log admits; its payload names no
+identity and holds, where the device waits under a wake label, the value that label is made from
+for each relay, at most 8 (RFC 0007); and the mailbox admits it by the key, at the door it holds
+for that key, and to nothing a log admits to. The mailbox's first frame to it says that the key
+is admitted, names no event, says whether something waits and says whether the values it held
+were those now handed (RFC 0007): the place of the latest event holds none, no events are
+exchanged, nothing of a log is sent, and the mailbox closes the channel. The payload is padded
+to one length whoever sends it, a device, an operator or a device with a claim to make, so the
+handshake does not tell the path one from another. A gateway and a co-signer are paired by a
+person and hold none of that person's data keys. The log names only devices that hold them, so a
+gateway and a co-signer are admitted by the pairing of the person who paired them, at that
+person's devices and nowhere else, by the key and with no identity in their payload, and reach
+no drive. A contact's door runs this handshake under the keys the pair derives for the hour, the
+initiator's and the responder's both, with no identity in its payload. A responder knows the
+door by the key the first message opened under, and admits there the key the pair derives for
+the initiator and no other. Neither end shows the other a device's key, and a mailbox that keeps
+the door for its person answers there under the hour's key that person's device gave it, as a
+device would: at the label made to be handed to a mailbox, where the key admitted is the one the
+pair made for that door (RFC 0007).
 
 **A request of a kind a side does not know is answered, and the channel stays.** Inside a
 channel this handshake makes, once the responder has admitted the initiator, the responder's
@@ -273,25 +275,26 @@ request, and a responder closes on a request that says more, whatever its kind. 
 begins with one byte, in the same place in every channel and for every kind, and one value of it
 is not known, which the golden encodings fix; the rest of an answer is its kind's own. A
 responder that reads a request of a kind it does not know answers it not known, that one byte
-and nothing more, and keeps the channel; a vault that keeps a door for its person does the same.
-A vault's requests are sorted by role, beside the golden encodings: a mailbox knows a mailbox's
-and a storage a storage's, so a request for a drive made of a mailbox, and one for what waits
-made of a storage, is answered not known by this rule and by no other. The answer is the same
-whatever the kind and whatever followed it. The responder passes over the request by its length,
-acts on nothing in it, keeps nothing of it, and reads the request after it as it reads any.
-Answers are given in the order of the requests they answer, so the one who asked knows which
-request was not known. The one who asked takes not known as that side's answer for that kind on
-that channel, and for nothing else: it is not a refusal of the person, and it changes nothing
-the asker holds of them. So a kind of request added after the first tag meets a side that does
-not know it without a second form of any channel, and is added as VERSIONING.md has a request
-added. The versions each side states, above, say which meanings and encodings the two share; a
-kind one side does not know is not a version, and this answer is what it gets. A page that adds
-a kind says what its asker does on not known. Before the responder has admitted the initiator
-nothing here applies: a responder closes on a frame that has no kind byte, or any other, as
-above, and a recovery claim is answered and closed on as it is. What the answer tells is told to
-one the responder admitted, and to no one else: that this side does not know that kind. Where a
-person's devices, or their vault, differ in what they know, one who is answered differently at
-one door at two times can tell that more than one build answers there.
+and nothing more, and keeps the channel; a mailbox that keeps a door for its person does the
+same. The requests a mailbox knows and those a storage knows are two sets, beside the golden
+encodings: a mailbox knows a mailbox's and a storage a storage's, so a request for a drive made
+of a mailbox, and one for what waits made of a storage, is answered not known by this rule and
+by no other. The answer is the same whatever the kind and whatever followed it. The responder
+passes over the request by its length, acts on nothing in it, keeps nothing of it, and reads the
+request after it as it reads any. Answers are given in the order of the requests they answer, so
+the one who asked knows which request was not known. The one who asked takes not known as that
+side's answer for that kind on that channel, and for nothing else: it is not a refusal of the
+person, and it changes nothing the asker holds of them. So a kind of request added after the
+first tag meets a side that does not know it without a second form of any channel, and is added
+as VERSIONING.md has a request added. The versions each side states, above, say which meanings
+and encodings the two share; a kind one side does not know is not a version, and this answer is
+what it gets. A page that adds a kind says what its asker does on not known. Before the
+responder has admitted the initiator nothing here applies: a responder closes on a frame that
+has no kind byte, or any other, as above, and a recovery claim is answered and closed on as it
+is. What the answer tells is told to one the responder admitted, and to no one else: that this
+side does not know that kind. Where a person's devices, or their mailbox or storage, differ in
+what they know, one who is answered differently at one door at two times can tell that more than
+one build answers there.
 
 **Recovery keeps its door, and the door opens less.** A device that holds only a recovery
 authority, the phrase or a guardian's, is not among the identity's devices, and cannot write the
@@ -417,7 +420,7 @@ made there by a device that holds the withdrawal.
   key already known can be recognised, and no device's key. Asked again it learns whether the
   log has moved, and no drive counts the asking. The landlord learns that a holder of the
   authority asked and when, the key of the device that asked, and no address it asked from but
-  for a device set to dial that vault (RFC 0007), and holds nothing that shows any of it to
+  for a device set to dial that storage (RFC 0007), and holds nothing that shows any of it to
   anyone else. A listener on the path can tell a claim's connection from another by the lengths
   of its frames, and learns nothing of whose it is. The claim's exchange asks one new thing of a
   responder: it keeps its ephemeral value until it has read the frame that answers its first,
@@ -432,7 +435,8 @@ made there by a device that holds the withdrawal.
 - A landlord learns the whole history of the person's devices, each key and the order in which
   it was admitted and withdrawn, from the first. Before, it learned the devices introduced to
   it. Two landlords of one person hold the same log and the same device keys, and can tell they
-  serve one person. That is true today, since a vault holds the identity's log from enrolment.
+  serve one person. That is true today, since each holds the identity's log from enrolment, and
+  it is so of a mailbox's landlord and a storage's alike (RFC 0007).
 - A contact who holds the person's log, to follow their key by it, is to hold the roots alone:
   no device's key, and no salt, without which no key can be tried against a root, not one a
   reach note has shown it either. A root is 32 bytes whether it is one leaf or the top of many,
@@ -501,8 +505,8 @@ made there by a device that holds the withdrawal.
   after it, and a request that says more than the bound, closed on; the tenant-device types of
   #20 are not moved in, since the message they carry ends. In this pull request: RFC 0002's
   paragraph on the handshake and RFC 0003's line for `device rm` are corrected as above; the
-  threat model's row for a vault's landlord is corrected for what is already true, that it holds
-  the identity's log, the keys of the devices it was told of, and the address a device dials it
+  threat model's row for a landlord is corrected for what is already true, that it holds the
+  identity's log, the keys of the devices it was told of, and the address a device dials it
   from; and `rfcs/README.md` asks of an RFC what #12 asked of this one. The threat model's rows
   for a landlord, for a person holding the phrase and for someone with your device, and the
   processes page's transports, change when the system does. By amendment, for #49, #50 and #53:
@@ -510,9 +514,9 @@ made there by a device that holds the withdrawal.
   0002's Reaches line for `kotton` are corrected. It ships in the minor version that names this
   RFC.
 - `kotton`: the handshake over QUIC and over a circuit, in place of mutual TLS as the bearer of
-  identity, answered in the user daemon with `kquicd` carrying its frames; a vault's operator
-  admitted by the vault's operator set, a gateway and a co-signer by pairing and named in no
-  log, a contact's door under the pair's keys for the hour, and pairing's socket under a
+  identity, answered in the user daemon with `kquicd` carrying its frames; an operator admitted
+  by the operator set of the program it operates, a gateway and a co-signer by pairing and named
+  in no log, a contact's door under the pair's keys for the hour, and pairing's socket under a
   certificate made for the connection; a device key for each person on a device; the log's
   device event, the inception and the recovery rotations naming keys under a device root their
   digests cover, with the salt and the keys beside it in a whole copy, which is checked against
@@ -522,10 +526,10 @@ made there by a device that holds the withdrawal.
   frame that answers the ask; the recovery claim as an exchange and a tag, in place of the
   signature a certificate carried, checked against the event the door answers from and answered
   with that event's name, a path and the sealed copy in place of the whole log; admission by the
-  log at a vault and at a device, with the row for a tenant's device and the message that
-  introduced one removed. Nothing is released, so no identity or log is carried over: the
-  inception's digest changes with what it names. The reference's issue is opened when this
-  lands, and #64 closes under it.
+  log at a mailbox, at a storage and at a device, with the row for a tenant's device and the
+  message that introduced one removed. Nothing is released, so no identity or log is carried
+  over: the inception's digest changes with what it names. The reference's issue is opened when
+  this lands, and #64 closes under it.
 - `kotton-vault`: it admits a device by the log and its operator by its own set, and accepts the
   handshake over whatever it can listen on.
 - `kotton-cli`: `device rm` says what the wait is and when to rotate, `identity rotate` says
