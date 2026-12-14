@@ -113,9 +113,13 @@ is answered by the process that holds the key.
 
 **A device's key is one person's, on one device.** The key a device presents in the handshake to
 a drive or to another of its person's devices is made for one identity on that device and held
-as that person's other keys there are held. At a contact's door it presents the pair's key for
-the hour and no key of its own. The machine's key is not presented to a drive or to another
-device. Two people who share a machine share no key a mailbox or a storage sees.
+as that person's other keys there are held, but for one thing: where the person's keys are
+sealed on the device, the device key is sealed beside them under a key that also needs a secret
+the device keeps in its own store, under a random identifier, so a copy of the sealed keys
+opened without that store opens no device key. A recovery or a join gives the device a new
+device key, and removing the person removes the secret. At a contact's door it presents the
+pair's key for the hour and no key of its own. The machine's key is not presented to a drive or
+to another device. Two people who share a machine share no key a mailbox or a storage sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It
 acts under the identity's current keys and does not change them, and it names one change: a key

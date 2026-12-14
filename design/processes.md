@@ -84,8 +84,14 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   answers under while that user stands, and opens their stores). A vault presents the
   device's operational key as its own. A user daemon presents it to no drive and no other
   device: it stands, dials and pairs for each user under that user's device key, which is made
-  for one identity on one device and is never the machine's. A user's device key is a root
-  sealed under that user's credential and read only while their unlock is open, so the doors
+  for one identity on one device and is never the machine's. A user's device key is sealed
+  in that user's copy as a fourth entry, under a key made from two parts: one made from the
+  copy's unlock key, and a secret this device keeps for the copy in its own store, never in a
+  platform's, under a random identifier the copy carries, so the store names nobody. Neither
+  the credential with the copy nor the device's store alone opens it, so a copy opened without
+  this device's store, moved or restored, opens to the user's roots and not the key, and that
+  unlock says so; a recovery or a join gives the device a new key, and removing the user
+  removes the secret. The key is read only while their unlock is open, so the doors
   their own devices reach, their reservations and the dials that prove it stand only then and
   are withdrawn when it closes. On a device that joined an identity there is no sealed copy to
   hold it: the key is kept in the platform keychain and that user stands from the daemon's
