@@ -231,10 +231,11 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   other goes by way of a drive a storage keeps. A device-only folder does not pass between them
   until they share a network: that is what the folder costs, its person is told so before it is
   set, and whether a relay may join two devices of one person is left open, with the reason this
-  page refuses a transfer there, which it does not give. - A device-only folder leaves a
-  storage's host nothing of the folder: no bytes, no sizes and no times. The person's mailbox is
-  still handed a sealed note when it changes, as it is for any drive (RFC 0007). What the
-  folder's history costs a device grows until a rule for letting go of it is decided, left open.
+  page refuses a transfer there, which it does not give.
+- A device-only folder leaves a storage's host nothing of the folder: no bytes, no sizes and no
+  times. The person's mailbox is still handed a sealed note when it changes, as it is for any
+  drive (RFC 0007). What the folder's history costs a device grows until a rule for letting go
+  of it is decided, left open.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
   decided by its own RFC; nothing here forecloses them.
