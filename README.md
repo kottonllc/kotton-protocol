@@ -9,7 +9,7 @@ Kotton exists so that the people who generate data are the people who own it. Th
 makes that true is several processes, each holding exactly the authority it acts on, talking
 over channels. This repository is the contract between them: every request and reply, what
 crosses with it, what each side must verify, and the surface an app sees. Anyone may
-implement it — a compositor, a desktop, a vault, a client — and the reference
+implement it — a compositor, a desktop, a mailbox, a storage, a client — and the reference
 implementations exist to prove it, not to be mandatory.
 
 - [`rfcs/`](rfcs/README.md): the decisions that bind more than one repository, and how one lands.
@@ -32,7 +32,8 @@ table is:
 |---|---|
 | `kotton-protocol` | the RFCs, the pages and the record schemas here; the crates and the client library in `kotton` |
 | `kotton` | in `kotton`, but for the sandbox host, which is not a process of its own there |
-| `kotton-cli`, `kotton-relay`, `kotton-vault` | in `kotton` |
+| `kotton-cli`, `kotton-relay` | in `kotton` |
+| `kotton-mailbox`, `kotton-storage` | in `kotton`, as one program, `kvaultd`; the two programs are not built |
 | `kotton-dist` | in `kotton-dist` |
 | `kotton-gateway`, `kotton-portal`, `kotton-compositor`, `kotton-desktop`, `kotton-sdk`, `kotton-infer` | in the reference tree, `kotton-ahead` |
 | `kotton-kernel` | reserved, and empty |

@@ -2173,19 +2173,20 @@ reached when this page was written, the entry says so and asserts nothing.
   device holds one remote address for each relay it stands at, and the test of the release as
   amended; and, following it, when a device stands at two relays, a run in which a delivery goes
   by both and the recipient files one copy.
-- `kotton-vault`: two programs, a mailbox and a storage, that share library code and no key;
-  each with its door for the hour, its own operators and tenants, and a line that says which it
-  is and names the relay it stands at, by key and addresses, and its own addresses in kind 2
-  where it gives any; each answers the other's requests not known, and its listener is shown no
-  device's address with the setting off. The mailbox: a door for each key to ask, the one
-  channel that key is admitted to, on which no request is made and whose first frame says
-  whether something waits; the value of the latest ask kept for each key to ask and relay, and
-  no earlier one; one knock at the wake label of each relay when something comes to wait and
-  never for each arrival, its caller's label fresh, at the relay it stands at and carried to
-  each relay its tenant handed it; its tenants' doors held as a set for each hour, with no order
-  and nothing kept between hours; nothing of a tenant's delivered, and no device dialled. The
-  storage: a door for each device of a tenant's; no label of a tenant's, no key to ask and no
-  relay handed it; no open made, and no relay asked to carry.
+- `kotton-mailbox` and `kotton-storage` (RFC 0001): two programs, a mailbox and a storage, that
+  share the contract's crates and no key; each with its door for the hour, its own operators and
+  tenants, and a line that says which it is and names the relay it stands at, by key and
+  addresses, and its own addresses in kind 2 where it gives any; each answers the other's
+  requests not known, and its listener is shown no device's address with the setting off. The
+  mailbox: a door for each key to ask, the one channel that key is admitted to, on which no
+  request is made and whose first frame says whether something waits; the value of the latest
+  ask kept for each key to ask and relay, and no earlier one; one knock at the wake label of
+  each relay when something comes to wait and never for each arrival, its caller's label fresh,
+  at the relay it stands at and carried to each relay its tenant handed it; its tenants' doors
+  held as a set for each hour, with no order and nothing kept between hours; nothing of a
+  tenant's delivered, and no device dialled. The storage: a door for each device of a tenant's;
+  no label of a tenant's, no key to ask and no relay handed it; no open made, and no relay asked
+  to carry.
 - `kotton-cli`: `host relay add|remove`, a line that prints each address of a relay, `contact
   pair` shows the relay beside the code, `contact join --relay`, `device direct`, and `status`
   names each relay, what is held there, which relay said what of which far relay and since when,

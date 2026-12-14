@@ -14,8 +14,8 @@ crate answers the question "on whose authority does this act?"
 | `ksyncd` | watches the local tree and triggers sync; no key | `kuserd` | the user socket with a bootstrap token |
 | `kquicd` | the QUIC gateway: carries the peer listener's frames to the user daemon over the user socket and answers nothing; holds no key of Kotton's | remote devices; `kuserd` | QUIC in; the user socket out |
 | `khttpd` | the HTTP and WebSocket gateway for a browser; holds a remote-origin token and can reach no local-tier verb | a browser; `kuserd` | HTTPS in; the user socket or a relayed circuit out |
-| `kvaultd` | the vault: keeps sealed packs it cannot open; no apps, no display, no plaintext verb | devices, the relay, the landlord | QUIC with seven verbs; a local control socket; HTTP to a shelf |
-| `kotton-relay` | circuits; no inbox | nodes, vaults, gateways; a relay it carries to | HTTP and one WebSocket route |
+| `kvaultd` | the storage and the mailbox, one program today (RFC 0007's two are not built): keeps sealed packs it cannot open and holds what is sent to its tenants; no apps, no display, no plaintext verb | devices, the relay, the landlord | QUIC with seven verbs; a local control socket; HTTP to a shelf |
+| `kotton-relay` | circuits; no inbox | nodes, `kvaultd`, gateways; a relay it carries to | HTTP and one WebSocket route |
 | `kotton`, `kctl` | the CLI and REPL for a user; the device-owner CLI | `kuserd`; `kdeviced` | the sockets, with a session token |
 
 What runs depends on what starts it. The start script an install carries, `kotton-start`, and
@@ -84,7 +84,7 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
 - **Two authorities in one crate.** `device`: its `runtime` acts on the machine's (the
   device's operational key and the one peer listener), its `users` module on that of each
   user the process serves (it resolves their roots, among them the device key the listener
-  answers under while that user stands, and opens their stores). A vault presents the
+  answers under while that user stands, and opens their stores). `kvaultd` presents the
   device's operational key as its own. A user daemon presents it to no drive and no other
   device: it stands, dials and pairs for each user under that user's device key, which is made
   for one identity on one device and is never the machine's. A user's device key is sealed
@@ -124,7 +124,7 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
 SDK), `apps/` (the project's own apps), `examples/` and `extensions/`.
 
 `infra/relay` is the relay. `infra/release` is the installers and the start script. `tests/`
-is the integration suite, which runs real daemons, a real vault and a real relay on one
+is the integration suite, which runs real daemons, a real `kvaultd` and a real relay on one
 machine. `xtask/` is the build and check tooling.
 
 A dependency rule between the regions is checked at build: `core` may not depend on `client`

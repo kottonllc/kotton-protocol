@@ -130,5 +130,5 @@ one from after do not verify each other's signatures of that kind.
 - `kotton-protocol`: this page. RFC 0004's sentence stands, and its tag is the first row.
   Before the first release a row is added here by a pull request, before or with its kind's
   change; after it, by an RFC. It ships in the minor version that names this RFC.
-- `kotton-vault`, `kotton-cli`, `kotton-gateway`, `kotton-portal`, `kotton-dist`: nothing of
-  their own; they take `kotton`'s changes.
+- `kotton-mailbox`, `kotton-storage`, `kotton-cli`, `kotton-gateway`, `kotton-portal`,
+  `kotton-dist`: nothing of their own; they take `kotton`'s changes.

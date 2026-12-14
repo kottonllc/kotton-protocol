@@ -547,8 +547,8 @@ made there by a device that holds the withdrawal.
   message that introduced one removed. Nothing is released, so no identity or log is carried
   over: the inception's digest changes with what it names. The reference's issue is opened when
   this lands, and #64 closes under it.
-- `kotton-vault`: it admits a device by the log and its operator by its own set, and accepts the
-  handshake over whatever it can listen on.
+- `kotton-mailbox` and `kotton-storage`: each admits a device by the log and its operator by its
+  own set, and accepts the handshake over whatever it can listen on.
 - `kotton-cli`: `device rm` says what the wait is and when to rotate, `identity rotate` says
   when its rotation will not stand, and `status` shows a drive whose log is behind.
 - `kotton-relay`, `kotton-gateway`, `kotton-portal`, `kotton-dist`: nothing.
