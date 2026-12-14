@@ -85,7 +85,8 @@ repository. 5. The mailbox, into `kotton-mailbox`, and the storage, into `kotton
 once it is a program of its own in `kotton` and its owed list is empty, and the storage after
 the RFC that says what a storage needs to know. What the two share is library code and no key
 and no state. Where that code is the contract's it is this repository's crates; a home for any
-that is not is decided before the first of the two is cut.
+that is not is decided before the first of the two is cut. Both are cut before the first
+release, as every part it ships is, and no release ships one program that is both.
 
 From a cut until this repository's first tag, a dependent pins the commit, as `VERSIONING.md`
 says of a commit between tags. The tags are the first release's last step, after every cut
