@@ -1057,13 +1057,14 @@ another of their devices, and where none is left and no copy is kept the person 
 again. Each of the two admits a device by the identity's log, as RFC 0005 has it, so each holds
 the identity's keys and the same list of the person's devices, and no other value in common with
 the other. Where a person puts the two with two hosts, those hosts can tell that they serve one
-person; that is conceded, in the row for a host. An identity of its own at each host is not
-taken for version 1: it multiplies the keys a device holds and the steps to add, remove and
-recover a device. A mailbox or a storage uses the identity it admits by, and the log under it,
+person; that is conceded, in the row for a host. An identity of its own at each host is decided
+for the first release and is not on this page: it multiplies the keys a device holds and the
+steps to add, remove and recover a device, and what it is waits on RFC 0005's words. Until
+they land, this page is written for a host that admits by the one identity.
+A mailbox or a storage uses the identity it admits by, and the log under it,
 to admit a device, to make the doors this page names and, a storage, to answer a claim (RFC
 0005), and for nothing else: it looks nothing up by either and hands neither to any other party.
-So an identity made for one host, when that is designed, is admitted there as any is, with no
-change at the host.
+So an identity made for one host is admitted there as any is, with no change at the host.
 
 - *Why three.* It is the standard shape: a front door that holds connections and passes small
   frames, a mailbox behind it that holds what arrived for a device that was away, and storage
@@ -1936,8 +1937,9 @@ answer this page gives is a relay a few people share, run by one of them.
   person's option; a bound on how often one label is knocked at, beyond one at a time, which a
   relay that keeps no row for a caller has nothing to count by; a key to ask that is made again
   at each carry, and a mailbox that says how often one asked; an identity of its own at each
-  host, so that two hosts could not tell they serve one person, which is not taken for version
-  1; a person with more than one mailbox beyond a move; whether the label a device waits under
+  host, so that two hosts could not tell they serve one person, which is decided for the first
+  release and waits on RFC 0005's words; a person with more than one mailbox beyond a move;
+  whether the label a device waits under
   takes a place among a device's reservations once they keep one shape; how often a device
   confirms its label, which is 3600 seconds here and is a value beside the golden encodings; how
   long one channel of RFC 0005's may be kept; whether the caller's label of every open is made
