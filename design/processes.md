@@ -93,11 +93,22 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   unlock says so; a recovery or a join gives the device a new key, and removing the user
   removes the secret. The key is read only while their unlock is open, so the doors
   their own devices reach, their reservations and the dials that prove it stand only then and
-  are withdrawn when it closes. On a device that joined an identity there is no sealed copy to
-  hold it: the key is kept in the platform keychain and that user stands from the daemon's
-  start, and a sealed copy there is not built. `kuserd` builds `device` for its users and
-  `kvaultd` for its pools, through the same module. Separating the two is on the
-  [not-built list](not-yet.md).
+  are withdrawn when it closes. A device that joined an identity seals the same way, under the
+  passphrase its person chooses for it at the join, before anything is dialled: where the join
+  handed it the data keys, its copy lists them, its share of the identity's threshold key and
+  the group's public package, with the device key. Where it handed none of the person's keys
+  and no copy of theirs stands there, it seals the device key and whatever the device's
+  platform store held of that person, the device key alone where it held nothing. A join that
+  seals writes none of what it seals to the platform store, so that user stands there only
+  while the unlock is open too. Where a copy of theirs already stands and the join handed none
+  of their keys, the copy is kept as it was, and a device key the join made beside a copy that
+  seals none is kept in the platform keychain. A device that joined under an earlier build
+  keeps its keys there until its person sets a passphrase there, or joins it again handing it
+  the data keys or none of their keys, either of which seals them and deletes those entries.
+  A join handed a share and no data keys, a co-signer's, seals nothing: it keeps the device
+  key, its share and the group's package there as before and says the passphrase was not used.
+  `kuserd` builds `device` for its users and `kvaultd` for its pools, through the same module.
+  Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
