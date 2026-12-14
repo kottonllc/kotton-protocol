@@ -83,8 +83,9 @@ pinned to a repository other than this one, which brings the library and the con
 nothing of the system's, and across which no tag is made. 4. The client library, into this
 repository. 5. The mailbox, into `kotton-mailbox`, and the storage, into `kotton-storage`, each
 once it is a program of its own in `kotton` and its owed list is empty, and the storage after
-the RFC that says what a storage needs to know. What the two share is the contract's crates and
-nothing else: code both need that is no part of the contract is each one's own.
+the RFC that says what a storage needs to know. What the two share is library code and no key
+and no state. Where that code is the contract's it is this repository's crates; a home for any
+that is not is decided before the first of the two is cut.
 
 From a cut until this repository's first tag, a dependent pins the commit, as `VERSIONING.md`
 says of a commit between tags. The tags are the first release's last step, after every cut
@@ -132,11 +133,11 @@ The implementations are AGPL-3.0-or-later, as the trust path is.
   to a person and the other what a person keeps, each under a key of its own, and neither is
   handed where the other is (RFC 0007). A host may run one, or both, or both with a relay, and a
   person may take each from a different host. That they ship together by default is the
-  distribution's doing and no repository's. - The storage and the inference runtime are the
-  first tests of the contract: a storage must need nothing but the protocol and somewhere to
-  rest sealed bytes, a disk of its own or disks its host rents (RFC 0007), and a device asks it
-  the same verbs either way. What a storage needs to know, and nothing else, is an RFC of its
-  own.
+  distribution's doing and no repository's.
+- The storage and the inference runtime are the first tests of the contract: a storage must need
+  nothing but the protocol and somewhere to rest sealed bytes, a disk of its own or disks its
+  host rents (RFC 0007), and a device asks it the same verbs either way. What a storage needs to
+  know, and nothing else, is an RFC of its own.
 - Tooling is not copied repository by repository: the gates every repository runs are one
   small versioned crate and one reusable workflow; the gates that read prose live here, with
   the prose. The integration suite belongs to the distribution and tests archives, since
