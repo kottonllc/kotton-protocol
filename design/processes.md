@@ -100,15 +100,15 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   and no copy of theirs stands there, it seals the device key and whatever the device's
   platform store held of that person, the device key alone where it held nothing. A join that
   seals writes none of what it seals to the platform store, so that user stands there only
-  while the unlock is open too. Where a copy of theirs already stands and the join handed none
-  of their keys, the copy is kept as it was, and a device key the join made beside a copy that
-  seals none is kept in the platform keychain. A device that joined under an earlier build
-  keeps its keys there until its person sets a passphrase there, or joins it again handing it
-  the data keys or none of their keys, either of which seals them and deletes those entries.
-  A join handed a share and no data keys, a co-signer's, seals nothing: it keeps the device
-  key, its share and the group's package there as before and says the passphrase was not used.
-  `kuserd` builds `device` for its users and `kvaultd` for its pools, through the same module.
-  Separating the two is on the [not-built list](not-yet.md).
+  while the unlock is open too. Where a copy of theirs already stands there, a join is dialled
+  only where their device key reads and under the passphrase that copy is sealed under; one that
+  then hands none of their keys keeps the copy as it was and writes no key. A device that joined
+  under an earlier build keeps its keys there until its person sets a passphrase there, or joins
+  it again handing it the data keys or none of their keys, either of which seals them and
+  deletes those entries. A join handed a share and no data keys, a co-signer's, seals nothing:
+  it keeps its share and the group's package there as before, and a device key the join made,
+  and says the passphrase was not used. `kuserd` builds `device` for its users and `kvaultd` for
+  its pools, through the same module. Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
