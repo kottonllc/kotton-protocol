@@ -87,14 +87,31 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   answers under while that user stands, and opens their stores). A vault presents the
   device's operational key as its own. A user daemon presents it to no drive and no other
   device: it stands, dials and pairs for each user under that user's device key, which is made
-  for one identity on one device and is never the machine's. A user's device key is a root
-  sealed under that user's credential and read only while their unlock is open, so the doors
+  for one identity on one device and is never the machine's. A user's device key is sealed
+  in that user's copy as a fourth entry, under a key made from two parts: one made from the
+  copy's unlock key, and a secret this device keeps for the copy in its own store, never in a
+  platform's, under a random identifier the copy carries, so the store names nobody. Neither
+  the credential with the copy nor the device's store alone opens it, so a copy opened without
+  this device's store, moved or restored, opens to the user's roots and not the key, and that
+  unlock says so; a recovery or a join gives the device a new key, and removing the user
+  removes the secret. The key is read only while their unlock is open, so the doors
   their own devices reach, their reservations and the dials that prove it stand only then and
-  are withdrawn when it closes. On a device that joined an identity there is no sealed copy to
-  hold it: the key is kept in the platform keychain and that user stands from the daemon's
-  start, and a sealed copy there is not built. `kuserd` builds `device` for its users and
-  `kvaultd` for its pools, through the same module. Separating the two is on the
-  [not-built list](not-yet.md).
+  are withdrawn when it closes. A device that joined an identity seals the same way, under the
+  passphrase its person chooses for it at the join, before anything is dialled: where the join
+  handed it the data keys, its copy lists them, its share of the identity's threshold key and
+  the group's public package, with the device key. Where it handed none of the person's keys
+  and no copy of theirs stands there, it seals the device key and whatever the device's
+  platform store held of that person, the device key alone where it held nothing. A join that
+  seals writes none of what it seals to the platform store, so that user stands there only
+  while the unlock is open too. Where a copy of theirs already stands there, a join is dialled
+  only where their device key reads and under the passphrase that copy is sealed under; one that
+  then hands none of their keys keeps the copy as it was and writes no key. A device that joined
+  under an earlier build keeps its keys there until its person sets a passphrase there, or joins
+  it again handing it the data keys or none of their keys, either of which seals them and
+  deletes those entries. A join handed a share and no data keys, a co-signer's, seals nothing:
+  it keeps its share and the group's package there as before, and a device key the join made,
+  and says the passphrase was not used. `kuserd` builds `device` for its users and `kvaultd` for
+  its pools, through the same module. Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
