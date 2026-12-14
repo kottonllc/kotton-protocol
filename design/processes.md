@@ -7,8 +7,8 @@ crate answers the question "on whose authority does this act?"
 
 | Process | What it is | Talks to | Over |
 | --- | --- | --- | --- |
-| `kdeviced` | the device daemon; runs as the same OS user as each `kuserd` it starts and each client that reaches it; when it runs, starts one `kuserd` per registered user, and reads one entry of the platform keychain, the device operational key, for a supervised child that asks; it can reach no user's data | spawns `kuserd`; the operator CLI `kctl` | a device socket with challenge-response |
-| `kuserd` | the user daemon; opens the platform keychain and reads from it the device operational key and the roots of every user it serves; holds the keys, store, apps, windows and sync engine of those users, and the one peer listener: each user on the machine when `kotton-start` runs it, one user when `kdeviced` starts it | the CLI and REPL, the shell, the sidecars, peers | the user socket; QUIC to peers, carrying the one handshake under TLS that carries no identity |
+| `kdeviced` | the device daemon; runs as the same OS user as each `kuserd` it starts and each client that reaches it; when it runs, starts one `kuserd` per registered user; it opens no store, hands no key to a supervised child, and can reach no user's data | spawns `kuserd`; the operator CLI `kctl` | a device socket with challenge-response |
+| `kuserd` | the user daemon; opens the device's store, a file of Kotton's under the install's base directory, and reads from it the device operational key, and opens the platform keychain and reads from it the roots of every user it serves; holds the keys, store, apps, windows and sync engine of those users, and the one peer listener: each user on the machine when `kotton-start` runs it, one user when `kdeviced` starts it | the CLI and REPL, the shell, the sidecars, peers | the user socket; QUIC to peers, carrying the one handshake under TLS that carries no identity |
 | `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts | `kuserd` only | a socket pair handed to it at spawn, so there is no path to impersonate it on |
 | `kinferd` | the inference runtime: no key, no store, no network | `kuserd` only | a pair of pipes at spawn; kernel sandboxing on Linux |
 | `ksyncd` | watches the local tree and triggers sync; no key | `kuserd` | the user socket with a bootstrap token |
@@ -27,15 +27,18 @@ each user's keys. Started by `kdeviced`, a `kuserd` is told one user: it loads t
 other, refuses to create another, and listens on a socket named for that user, which `kotton`
 reaches only when `KUSERD_IPC_NAME` names it and `kctl` dials by name. Either way, every
 `kuserd` on a machine opens the two machine databases, reads the one peer port, and opens the
-platform keychain scoped to the install's base directory. `kdeviced` answers a supervised child
-authorized at its spawn with the device operational key, and it registers none: the `kuserd` it
-starts are not supervised children, so they read their roots from the keychain themselves.
+device's store and the platform keychain scoped to the install's base directory. `kdeviced` hands a
+supervised child no key and registers none: the `kuserd` it starts are not supervised children, so
+they read the device's key from the device's store and their roots from the keychain themselves.
 `kdeviced`, each `kuserd` it starts and their clients run as one OS user, and the users a device
 serves are told apart by their keys, never by OS accounts. On Unix each end holds that:
 `kdeviced` answers only its own OS user at its socket, and `kctl` and `kuserd` say nothing to a
 device socket another OS user serves. A device daemon above several OS accounts is not this
 design and would take an RFC of its own. Outside the daemons, `kctl` keeps its operator key in
-the keychain, `kotton device reset` deletes the install's entries, and `kvaultd` keeps its own
+the device's store and reaches it by one door, which takes `kdeviced`'s challenge and answers the
+key's public half and a signature over the login message; `kotton device reset` removes the base
+directory, the device's store with it, and deletes from the keychain each person's entries, kept
+there today, and what an install made before that store kept there; and `kvaultd` keeps its own
 key in the store of its state directory. One process per user on the path an install runs, and
 one process reading the keychain for every user on the machine, are on the [not-built
 list](not-yet.md).
@@ -93,11 +96,22 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   unlock says so; a recovery or a join gives the device a new key, and removing the user
   removes the secret. The key is read only while their unlock is open, so the doors
   their own devices reach, their reservations and the dials that prove it stand only then and
-  are withdrawn when it closes. On a device that joined an identity there is no sealed copy to
-  hold it: the key is kept in the platform keychain and that user stands from the daemon's
-  start, and a sealed copy there is not built. `kuserd` builds `device` for its users and
-  `kvaultd` for its pools, through the same module. Separating the two is on the
-  [not-built list](not-yet.md).
+  are withdrawn when it closes. A device that joined an identity seals the same way, under the
+  passphrase its person chooses for it at the join, before anything is dialled: where the join
+  handed it the data keys, its copy lists them, its share of the identity's threshold key and
+  the group's public package, with the device key. Where it handed none of the person's keys
+  and no copy of theirs stands there, it seals the device key and whatever the device's
+  platform store held of that person, the device key alone where it held nothing. A join that
+  seals writes none of what it seals to the platform store, so that user stands there only
+  while the unlock is open too. Where a copy of theirs already stands there, a join is dialled
+  only where their device key reads and under the passphrase that copy is sealed under; one that
+  then hands none of their keys keeps the copy as it was and writes no key. A device that joined
+  under an earlier build keeps its keys there until its person sets a passphrase there, or joins
+  it again handing it the data keys or none of their keys, either of which seals them and
+  deletes those entries. A join handed a share and no data keys, a co-signer's, seals nothing:
+  it keeps its share and the group's package there as before, and a device key the join made,
+  and says the passphrase was not used. `kuserd` builds `device` for its users and `kvaultd` for
+  its pools, through the same module. Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
