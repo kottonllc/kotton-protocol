@@ -1059,7 +1059,11 @@ the identity's keys and the same list of the person's devices, and no other valu
 the other. Where a person puts the two with two hosts, those hosts can tell that they serve one
 person; that is conceded, in the row for a host. An identity of its own at each host is not
 taken for version 1: it multiplies the keys a device holds and the steps to add, remove and
-recover a device.
+recover a device. A mailbox or a storage uses the identity it admits by, and the log under it,
+to admit a device, to make the doors this page names and, a storage, to answer a claim (RFC
+0005), and for nothing else: it looks nothing up by either and hands neither to any other party.
+So an identity made for one host, when that is designed, is admitted there as any is, with no
+change at the host.
 
 - *Why three.* It is the standard shape: a front door that holds connections and passes small
   frames, a mailbox behind it that holds what arrived for a device that was away, and storage
@@ -1950,7 +1954,8 @@ answer this page gives is a relay a few people share, run by one of them.
   that has no row yet; the bytes of the asks and answers, which the golden encodings fix;
   whether a relay says, inside a channel's answer, the address it announces, which the signed
   answer carried; a token of admission that cannot be linked, in place of a key shared by those
-  admitted.
+  admitted; the same token at a mailbox and at a storage, so that what a host is paid for is not
+  set beside whose it is.
 
 ## Prior art
 
