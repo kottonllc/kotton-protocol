@@ -100,13 +100,12 @@ one from after do not verify each other's signatures of that kind.
 - This page adds no message, no field and no value in the clear, and no signature is made that
   was not made before. It decides what the signed bytes begin with. No handshake, key exchange
   or admission is named by it, and no row of `design/threat-model.md` changes.
-- The kinds signed today without a row each gain one by their own change: a grant, a delegation
-  to a warm key, the notes to a rendezvous and to a relay, a guest's token, an enrolment, the
-  two pairings' records, the browser door's signatures, a delivery's acknowledgement, a reach
-  note and a message's sender signature. RFC 0007's three are among them: what a door's label
-  signs to stand, what a caller's label signs to open, and what an operator signs to ask. They
-  begin with ASCII bytes that carry no number and no zero byte, and RFC 0007's sentences are
-  corrected by the change that moves each.
+- The kinds signed today without a row each gain one by their own change: a grant, the notes to
+  a rendezvous and to a relay, a guest's token, the two pairings' records, the browser door's
+  signatures, a delivery's acknowledgement, a reach note and a message's sender signature. RFC
+  0007's three are among them: what a door's label signs to stand, what a caller's label signs
+  to open, and what an operator signs to ask. They begin with ASCII bytes that carry no number
+  and no zero byte, and RFC 0007's sentences are corrected by the change that moves each.
 - No release of this repository is tagged while a kind is signed without a row, or with a row
   not built. After the first release a row is added by an RFC that says so. Until every kind
   has moved, a holder of two kinds of signature under one key relies, for the kinds not yet
@@ -123,9 +122,8 @@ one from after do not verify each other's signatures of that kind.
 - `kotton`: one change for each signed kind, each with a vector and a test that a signature
   over the untagged bytes is refused, and a check that no signing site builds a message outside
   a registered builder. The log's event comes first, with the change that makes the log name
-  devices (RFC 0005); then a grant, a delegation to a warm key or the device event that
-  replaces it, the notes to a rendezvous and to a relay, the device daemon's login, a guest's
-  token, and the kinds whose tags are respelled.
+  devices (RFC 0005); then a grant, the notes to a rendezvous and to a relay, the device
+  daemon's login, a guest's token, and the kinds whose tags are respelled.
 - `kotton-relay`: its three signed kinds, with `kotton`'s change for each.
 - `kotton-protocol`: this page. RFC 0004's sentence stands, and its tag is the first row.
   Before the first release a row is added here by a pull request, before or with its kind's
