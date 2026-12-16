@@ -60,7 +60,7 @@ added by a pull request to this page; after it, by an RFC that says so.
 | Tag | What follows the zero byte | Who signs | Who checks |
 |---|---|---|---|
 | `kotton-schema-v1` | the definition's 32-byte digest (RFC 0004) | the schema's publisher | whoever registers or reads the schema |
-| `kotton-kel-event-v1` | the 217 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority its digest names, alone (RFC 0005) | every holder of the log |
+| `kotton-kel-event-v1` | the 208 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority whose leaf its digest covers, alone, under the key it kept (RFC 0005) | every holder of the log |
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
 
@@ -68,16 +68,16 @@ added by a pull request to this page; after it, by an RFC that says so.
 The log that names devices (RFC 0005) is signed under its row: the reference builds a form of
 it, refuses a signature over its bare bytes, and commits its vectors, each the covered bytes,
 the digest and a signature. No daemon writes or reads that form yet, and the form the reference
-builds is not yet the row's: it covers 216 bytes, an identity's key among them and no signers'
-root, count or form, and is signed under that key, not yet by a device's as the row says. Every
-log held today is in the earlier form, which is signed without that tag until the change that
-makes the log name devices reaches the daemons. The device daemon's login signs
-`kotton-kdeviced-auth-v1`, a zero byte and the challenge, and reads its person beside the
+builds is not yet the row's: it covers 216 bytes, an identity's key and a contest window among
+them and no signers' root, count or form, and is signed under that key, not yet by a device's as
+the row says. Every log held today is in the earlier form, which is signed without that tag
+until the change that makes the log name devices reaches the daemons. The device daemon's login
+signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge, and reads its person beside the
 signature, until its own change.
 
 **A log event's digest is over what is signed.** An event's signed message is the 19 bytes of
-its tag, the zero byte and the 217 bytes, 237 bytes in that order, and the event's digest is the
-SHA-256 of the same 237 bytes. So an identity's identifier, which is its inception's digest, is
+its tag, the zero byte and the 208 bytes, 228 bytes in that order, and the event's digest is the
+SHA-256 of the same 228 bytes. So an identity's identifier, which is its inception's digest, is
 a digest of a message that says it is a log event. The number in the tag is the log's form (RFC
 0005): an event of a later form is signed under a later tag, which lands as a row here with the
 RFC that states the form, and form 1's row stays for as long as a log holds an event of form 1.
