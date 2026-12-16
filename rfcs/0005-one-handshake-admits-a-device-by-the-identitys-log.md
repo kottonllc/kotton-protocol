@@ -204,21 +204,32 @@ each, where an identity's key and its numbers were, so its length is as it was. 
 root is over the device keys that stand once the event is applied. It is made as a device root
 is made, from the event's own salt, every leaf with the byte for a key admitted, and with the
 ASCII bytes `kotton-signer-blind`, `kotton-signer-leaf` and `kotton-signer-node` where a device
-root has its three. An event that changes no device carries the signers' root of the event
-before it, unchanged. A copy of an event that names device keys is whole only if the keys that
-stand once it is applied make its signers' root under its salt, and a drive or a device reads no
-device from one that is not.
+root has its three. An inception, a recovery rotation and a device event each carry a signers'
+root made from their own salt, a device event whether or not its change is applied; every other
+kind carries the signers' root of the event before it. A copy of an event that names device keys
+is whole only if the keys that stand once it is applied make its signers' root under its salt,
+and a drive or a device reads no device from one that is not; a device of the person that holds
+such an event tells its person.
 
 The counts say how many signers an event needs, one count for each kind of event a person's
 devices sign: a device event, an event that adds recovery authorities, a count event, which is a
 kind this page adds and which changes the counts and nothing else, and an interaction, which
-changes nothing. The counts an event's digest covers are those in force for the events after
-it. A count of zero is no count, and an event that carries one is not valid.
+changes nothing. The counts an event's digest covers are those in force for the events after it.
+In this version a count is one or two, and the counts for a device event, for an event that adds
+authorities and for a count event are one number: each of the three lets a device add a signer
+or change what the others need, so the lowest of them would be the count for all. A holder
+refuses an event that carries any other value, zero among them, or in which those three differ;
+an interaction's count is its own. The four bytes stay in the form, so a later version can widen
+either rule.
 
 An event that is neither an inception nor a recovery rotation is valid when it carries the
 signatures of as many signers as the count in force for its kind, which is the count the event
 before it carries. Where its own counts differ from that event's, it needs as many as that
-event's count for a count event too, if that is more, and an interaction may not differ. A
+event's count for a count event too, if that is more. What it may change is its kind's, and a
+holder checks each from what the digests cover: a device event carries the recovery commitment
+of the event before it, byte for byte; an event that adds authorities carries that event's
+signers' root; a count event carries its signers' root and its commitment; and an interaction
+carries its signers' root, its commitment and its counts. An event that does not is not valid. A
 signer is a device whose key is under the signers' root of the event before: its signature, over
 the message RFC 0010 gives an event, is carried with the key, the key's blind and the values
 beside its path. One signer, and no more than one, may instead be a recovery authority that the
@@ -248,12 +259,14 @@ event, for an event that adds authorities and for a count event, and leaves an i
 one: that is the device event that admits a second device where an authority is committed, or
 the event that adds the first authority where two devices stand. A device event that leaves one
 device writes them back to one. A recovery rotation writes one where it names one device and two
-where it names more. No other event changes a count but a count event, which a person asks for.
-So the first device admits the second alone, since there is no other; and from then on a device
-is admitted or withdrawn, an authority added and a count changed by two of the person's devices,
-or by one and a recovery authority, whose phrase is typed at that device, signs in memory and is
-kept nowhere. A device that signs second is shown, in words, the act it is asked to sign, and
-signs nothing else. No device falls back to one signer where the second cannot be reached.
+where it names more, so a person who had lowered a count and recovers with two devices is at two
+again, and is told so. A device writes no count that no set of signers its log then names could
+meet. No other event changes a count but a count event, which a person asks for. So the first
+device admits the second alone, since there is no other; and from then on a device is admitted
+or withdrawn, an authority added and a count changed by two of the person's devices, or by one
+and a recovery authority, whose phrase is typed at that device, signs in memory and is kept
+nowhere. A device that signs second is shown, in words, the act it is asked to sign, and signs
+nothing else. No device falls back to one signer where the second cannot be reached.
 
 A person may lower a count. That they did is read from the log and from no setting: more than
 one device, an authority committed, and a count of one. So a later admission does not raise it
@@ -261,35 +274,41 @@ again. What a person is told: `status` says the counts in force; a count of one 
 devices stand is said to be the weaker choice, there and where it is set, with what it gives up,
 which is that one device in another's hands removes the rest; and with two devices and no
 recovery authority the counts stay at one, the admission of the second device says so and offers
-to set a recovery method first, and `status` says it until one is set. These are what a device
-writes and tells, and not what a holder checks: a holder checks the count in force, and cannot
-tell how many devices stand. The numbers are the first version's defaults and are changeable
-with a new version, as is which kinds are counted alike. What the first tag settles is that an
-event's digest covers a count for its kind, and that every holder checks it.
+to set a recovery method first, and `status` says it until one is set, with what that state is:
+either device alone acts for the identity in everything, the setting of a recovery method
+included. These are what a device writes and tells, and not what a holder checks: a holder
+checks the count in force, and cannot tell how many devices stand. The numbers are the first
+version's defaults and are changeable with a new version, as is which kinds are counted alike.
+What the first tag settles is that an event's digest covers a count for its kind, and that every
+holder checks it.
 
 **The kinds of recovery authority are an open list.** Each key under a recovery commitment is
 carried with one byte for its kind, which its leaf covers. This page names two: a key a phrase
 derives, and a key a set of guardians share. A holder that meets an authority of a kind it does
 not know, in an event that commits one or beside a signature, does not read it as another kind.
-It holds that event not valid, holds the log as far as the event before, and a device of the
-person says that a newer version is needed. So a new kind of authority arrives with a new
-version, and a log that names none of it reads as it did. An authority of any kind this page
-names counts as the one signer that is no device. An authority that a host holds for a person is
-no kind here; a page that adds one shows it to the person as the weaker choice and names the
-host as a party to their identity.
+It holds that event not valid and holds the log as far as the event before. Such a holder is
+behind, not settled: it counts the event among those it holds and cannot read, weighs no chain
+by it, a drive in that state is shown as behind in `status`, and a device of the person says
+that a newer version is needed. So a new kind of authority arrives with a new version, and a log
+that names none of it reads as it did. An authority of any kind this page names counts as the
+one signer that is no device. An authority that a host holds for a person is no kind here; a
+page that adds one shows it to the person as the weaker choice and names the host as a party to
+their identity.
 
 **A device's signature is checked by the log, by a holder of the roots alone as by any other.**
 Whatever a device signs for its person is checked the one way an event's signature is. It
 travels with the signer's key, the key's blind, the values beside its path, and the digest of
 the event whose signers' root the path reaches. A holder checks the path against that event in
 the log it holds, and takes the signature only if no later event it holds carries another
-signers' root. Every event that changes the devices carries a new one, so a withdrawn device's
-signature is refused by every holder of the withdrawal, and a device that still stands signs
-again under the root that replaced it. A holder that lacks the event named cannot check until it
-holds the log that far. What a device signs for its person outside the log, what each such
-signature covers, and who is given the log to check it by, are for the page that says what a
-device signs and opens outside the log; this page settles how one is checked, and nothing here
-says what a message to a person is sealed to.
+signers' root. Every device event carries a new one, so a withdrawn device's signature is
+refused by every holder of the withdrawal, and a device that still stands signs again under the
+root that replaced it. The rule is applied when a holder first takes a signature, and one taken
+stays taken: a later change of the devices does not undo what a holder checked while the signer
+stood. A holder that lacks the event named cannot check until it holds the log that far. What a
+device signs for its person outside the log, what each such signature covers, and who is given
+the log to check it by, are for the page that says what a device signs and opens outside the
+log; this page settles how one is checked, and nothing here says what a message to a person is
+sealed to.
 
 A signer's key is shown this way to a contact and to no app. A contact then holds the key of
 each device that signed an event of the log it holds or a signature sent to it, and of no other
@@ -307,10 +326,15 @@ last event the two chains share already committed the authority that signed it. 
 added after the parting counts for nothing against a rotation that counts, and no later rotation
 is weighed in its place. A chain that holds a rotation that counts stands over one that does
 not. Between two that do not, a chain that holds a recovery rotation at or after the parting
-stands over one that holds none, and where neither holds one the chain whose first unshared
-event has the lower digest, as bytes, stands. Where both hold a rotation that counts, or both
-hold only one that does not, a side keeps the chain it holds. A side that holds the chain that
-does not stand replaces it, from the parting on, when it is shown the one that does.
+stands over one that holds none, and where neither holds one the counts are weighed: the chain
+whose first unshared event needed more signers, by the counts the last event the two share
+carries, stands over one whose event needed fewer, and between two that needed as many the chain
+whose first unshared event has the lower digest, as bytes, stands. What an event needed is what
+it was held to above, its kind's count, or a count event's where it changes the counts and that
+is more; both are read from what digests cover, so every holder weighs alike. Where both hold a
+rotation that counts, or both hold only one that does not, a side keeps the chain it holds. A
+side that holds the chain that does not stand replaces it, from the parting on, when it is shown
+the one that does.
 
 What an event committed is read from its commitment, which its digest covers: it committed an
 authority if a path from that authority's key reaches the root. An event that sets a commitment
@@ -464,22 +488,23 @@ made there by a device that holds the withdrawal.
   renewed, and the renewals are a rhythm a host can read and a way for a person who was away to
   be locked out. A drive is as good as the log it holds.
 - A withdrawn device signs no event over its withdrawal or after it, since no signers' root from
-  there on shows its key. Over an event from before, it is one signer still. Where the count for
-  the kind stands at two it writes nothing valid alone. Where the count stands at one it can
-  write an event of its own: where its chain parts from the person's the lower digest decides,
-  so it may stand; and it can add a recovery authority of its own and rotate under it, which
-  stands over a chain that holds no recovery rotation and shuts the person's devices out, until
-  the person writes a recovery rotation. A rotation that is not a recovery rotation retires no
-  key against its holder, who can part the chain beneath it. Where the person's rotation is
-  under an authority the log committed before that holder added one, and is written over an
-  event from before that addition, it counts and the holder's does not, beside it or beneath it,
-  whoever moved first. Written over an event that already commits the holder's authority it
-  shares that event with them, both count, and each side keeps the chain it held. RFC 0003's
-  `identity rotate` is what a person has against a device in someone else's hands, and it is not
-  a race where their phrase was committed before that holder's authority and their rotation is
-  written beneath it. Where that holder has added an authority and not rotated under it, the
-  event a drive names to a device that holds only a phrase already commits that authority, and
-  whether it should name the one before the addition is left open (#55).
+  there on shows its key. Over an event from before, it is one signer still. Where the counts
+  stand at two, the one event it writes alone is an interaction, which changes nothing and
+  stands over no event that needed two. Where the counts stand at one it can write an event of
+  its own: where its chain parts from the person's over events that needed as many, the lower
+  digest decides, so it may stand; and it can add a recovery authority of its own and rotate
+  under it, which stands over a chain that holds no recovery rotation and shuts the person's
+  devices out, until the person writes a recovery rotation. A rotation that is not a recovery
+  rotation retires no key against its holder, who can part the chain beneath it. Where the
+  person's rotation is under an authority the log committed before that holder added one, and is
+  written over an event from before that addition, it counts and the holder's does not, beside
+  it or beneath it, whoever moved first. Written over an event that already commits the holder's
+  authority it shares that event with them, both count, and each side keeps the chain it held.
+  RFC 0003's `identity rotate` is what a person has against a device in someone else's hands,
+  and it is not a race where their phrase was committed before that holder's authority and their
+  rotation is written beneath it. Where that holder has added an authority and not rotated under
+  it, the event a drive names to a device that holds only a phrase already commits that
+  authority, and whether it should name the one before the addition is left open (#55).
 - What the rule costs is the identity whose recovery authorities were all added by the key that
   was taken: none lies beneath where that key's holder can part the chain, and the rule does not
   help it. The holder parts the chain before the first was added, no rotation counts on either
@@ -591,18 +616,29 @@ made there by a device that holds the withdrawal.
   every host; a log made for one host, where a page builds one, carries the same counts by the
   same rule, or one device would change at a host what two must change in the identity's log.
   It is conceded, as is a contact's holding the keys that signed.
-- A signature made before a change of the devices and checked after it is refused, whoever
-  made it, since a holder of the roots alone cannot tell a key that still stands from one
-  withdrawn. Its signer makes it again. What that asks of a thing signed, sent and collected
-  later is for the page that says what a device signs outside the log.
+- A signature made before a change of the devices and checked after it is refused, whoever made
+  it, since a holder of the roots alone cannot tell a key that still stands from one withdrawn.
+  Its signer makes it again. That is so of every device event, an admission as much as a
+  removal: what a person's devices signed and had not yet delivered, a reach note among them, is
+  refused by a holder of the event until it is shown again under the new root, and one already
+  taken is kept. What that asks of a thing signed, sent and collected later, and of a contact
+  who holds no note it can take until the next arrives, is for the page that says what a device
+  signs outside the log to weigh.
+- A holder that does not know a kind of authority a log commits holds that log as far as the
+  event before, and goes on admitting what that much of the log admits, a device withdrawn
+  since among them, until it runs a version that knows the kind, as a drive that lags does
+  today. It is behind, and it settles no chain by an event it cannot read.
 - A writer can carry a signers' root that the devices do not make. Every holder still reads
   the same signers from it, and a drive or a device reads no device from the event until a
   recovery rotation replaces it. It takes as many signers as any other event of its kind.
-- *Not built.* In the reference today every event carries one signature, under an identity's
-  key the first device holds, or under a recovery authority; an event's digest covers that key
-  and no signers' root and no count; no event is checked under a device's key; the kind that
-  puts a new identity key under the old is still in the form; an authority signs nothing but a
-  rotation and its key carries no kind; and nothing asks a second device to sign.
+- *Not built.* In the reference today every event carries one signature, under an identity's key
+  the first device holds, or under a recovery authority; an event's digest covers that key and
+  no signers' root and no count; no event is checked under a device's key; the kind that puts a
+  new identity key under the old is still in the form; an authority signs nothing but a rotation
+  and its key carries no kind; and nothing asks a second device to sign. A sealed copy still
+  lists an entry it calls the identity key, above: once this is built that entry signs no event
+  and stands for no identity, and whether the list keeps it, and for what, is for the page that
+  says what a device signs and opens outside the log.
 - Left open, each a follow-up and not a reason to wait: whether the contest window an event
   carries should decide between two rotations of the same standing; whether a drive should name,
   and `identity rotate` write over, the last event before any authority was added after the one
