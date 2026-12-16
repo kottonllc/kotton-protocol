@@ -211,25 +211,25 @@ bytes stand alone. An identifier is never made again from other bytes: it is the
 inception as that inception was written, for as long as the identity is held by anyone.
 
 **What an event's digest covers is a list of bytes this page gives, and nothing a serialiser
-makes.** In form 1 it is 208 bytes, in this order: the identity's 32 bytes, which are zeros in
+makes.** In form 1 it is 207 bytes, in this order: the identity's 32 bytes, which are zeros in
 an inception; the sequence number, eight bytes, most significant first, which is zero in an
 inception and in no other event; the digest of the event before, 32 bytes, zeros in an
-inception; the kind, one byte; the signers' root, 32 bytes; four counts, one byte each, for a
-device event, for an event that adds recovery authorities, for a count event and for an
-interaction, in that order; the recovery commitment, 32 bytes; the device root, one byte that
-says whether it is there and its 32, on an inception, a recovery rotation and a device event and
-on no other; the leaf of the authority that signed, one byte that says whether it is there and
-its 32, on a recovery rotation and on no other; and the form of the event after, one byte. The
-kinds are numbered: 1 an inception, 3 a recovery rotation, 5 an event that adds recovery
-authorities, 6 an interaction, 7 a device event, 8 a count event and 9 a form event; 2 and 4 are
-given to nothing. A byte that says whether a place is there is 1 or 0, a place that is not there
-holds zeros, and any other bytes there, a byte past the end, or one short, is no event. The
-message that is signed, and that the digest is made over, is the tag RFC 0010 gives a log event,
-a zero byte and these bytes. No field is found by a name or a length inside the bytes, none is
-optional but by its kind, every place is one a holder reads and holds to a rule, and no value in
-them is a key, a signature or a time. The golden encodings fix each place, and vectors hold
-them: for each kind of event the covered bytes, the digest and the signatures, with the list of
-fields beside them, so that a build that moves a byte fails before it ships.
+inception; the kind, one byte; the signers' root, 32 bytes; three counts, one byte each, for a
+device event, for an event that adds recovery authorities and for a count event, in that order;
+the recovery commitment, 32 bytes; the device root, one byte that says whether it is there and
+its 32, on an inception, a recovery rotation and a device event and on no other; the leaf of the
+authority that signed, one byte that says whether it is there and its 32, on a recovery rotation
+and on no other; and the form of the event after, one byte. The kinds are numbered: 1 an
+inception, 3 a recovery rotation, 5 an event that adds recovery authorities, 7 a device event, 8
+a count event and 9 a form event; 2, 4 and 6 are given to nothing. A byte that says whether a
+place is there is 1 or 0, a place that is not there holds zeros, and any other bytes there, a
+byte past the end, or one short, is no event. The message that is signed, and that the digest is
+made over, is the tag RFC 0010 gives a log event, a zero byte and these bytes. No field is found
+by a name or a length inside the bytes, none is optional but by its kind, every place is one a
+holder reads and holds to a rule, and no value in them is a key, a signature or a time. The
+golden encodings fix each place, and vectors hold them: for each kind of event the covered
+bytes, the digest and the signatures, with the list of fields beside them, so that a build that
+moves a byte fails before it ships.
 
 The signers' root is over the device keys that stand once the event is applied, of which there
 are at most 64: a device event that would admit a sixty-fifth changes nothing. It is made as a
@@ -249,16 +249,15 @@ person. How a root is made is its form's. A root is 32 bytes whatever is under i
 in what a digest covers holds a device's key or fixes how long one is.
 
 The counts say how many signers an event needs, one count for each kind of event a person's
-devices sign in this form: a device event, an event that adds recovery authorities, a count
-event, which changes the counts and nothing else, and an interaction, which changes nothing. A
-form event, below, is held to a count event's count. The counts an event's digest covers are
-those in force for the events after it. In this form a count is one or two, and the counts for a
-device event, for an event that adds authorities and for a count event are one number: each of
-the three lets a device add a signer or change what the others need, so the lowest of them would
-be the count for all. An interaction's count is one. A holder refuses an event that carries any
-other value, zero among them, in which those three differ, or whose count for an interaction is
-not one, an inception as any other. The four bytes stay, and a later form can widen any of
-these.
+devices sign in this form: a device event, an event that adds recovery authorities, and a count
+event, which changes the counts and nothing else. A form event, below, is held to a count
+event's count. The counts an event's digest covers are those in force for the events after it.
+In this form a count is one or two, and the three are one number: each lets a device add a
+signer or change what the others need, so the lowest of them would be the count for all. A
+holder refuses an event that carries any other value, zero among them, or in which the three
+differ, an inception as any other. The three bytes stay, and a later form can widen any of them.
+This form has no kind of event that changes nothing and that one device signs where the others
+take two; a later form adds one, with its count, if it is wanted.
 
 An event that is neither an inception nor a recovery rotation is valid when it carries the
 signatures of as many signers as the count in force for its kind, which is the count the event
@@ -268,16 +267,16 @@ holder checks each from what the digests cover and from what is carried of the a
 device event carries the recovery commitment of the event before it, byte for byte; an event
 that adds authorities carries that event's signers' root, and a commitment under which every
 leaf of that event's commitment lies, with at least one more; a count event and a form event
-carry its signers' root and its commitment, and a form event its counts; an interaction carries
-its signers' root, its commitment and its counts; and every event but a form event carries its
-form. An event that does not is not valid. A signer is a device whose key is under the signers'
-root of the event before: its signature, over the message above, is carried with the key and its
-kind, the key's blind and the six values beside its path. One signer, and no more than one, may
-instead be a recovery authority that the event before commits, signing under the key it shows,
-below. At least one signer is a device. A key counts once however often it signs, and a
-signature under a key neither root shows counts for nothing and spoils nothing. An event an
-authority signs beside a device is no recovery rotation: it keeps the devices and the commitment
-unless its kind changes them, and it counts for nothing when two chains are settled.
+carry its signers' root and its commitment, and a form event its counts; and every event but a
+form event carries its form. An event that does not is not valid. A signer is a device whose key
+is under the signers' root of the event before: its signature, over the message above, is
+carried with the key and its kind, the key's blind and the six values beside its path. One
+signer, and no more than one, may instead be a recovery authority that the event before commits,
+signing under the key it shows, below. At least one signer is a device. A key counts once
+however often it signs, and a signature under a key neither root shows counts for nothing and
+spoils nothing. An event an authority signs beside a device is no recovery rotation: it keeps
+the devices and the commitment unless its kind changes them, and it counts for nothing when two
+chains are settled.
 
 An inception is signed by the key of the device it is made on, the one key under its signers'
 root, which a holder of the whole copy checks. It commits one recovery authority, a phrase's,
@@ -300,29 +299,29 @@ leaf covers the kind, so neither half is dropped without the leaf no longer bein
 event carries is bounded in this form: at most eight signatures, at most 64 device keys, at most
 16 authorities under a commitment, six values beside a signer's path and at most four beside an
 authority's, and in all, with everything carried beside its digest, at most 262,144 bytes, which
-is room for two signers of the largest kinds now standardised. A holder closes on a copy that
-says more. An event is sent with its length before it and crosses in as many frames as it takes.
-Every value the check reads is in what the digest covers or is carried with a signature, so a
-holder of the roots alone reaches the answer a holder of whole copies does, on every event. A
-contact's copy therefore carries, with each event, the keys that signed it, each with its kind,
-its blind and its path, and no other device's key.
+holds eight signatures of the largest kind this page names, 29,856 bytes each, with what is
+carried beside them. A holder closes on a copy that says more. An event is sent with its length
+before it and crosses in as many frames as it takes. Every value the check reads is in what the
+digest covers or is carried with a signature, so a holder of the roots alone reaches the answer
+a holder of whole copies does, on every event. A contact's copy therefore carries, with each
+event, the keys that signed it, each with its kind, its blind and its path, and no other
+device's key.
 
-**The counts a device writes.** An inception writes every count as one. The three counts for the
-acts that change the identity go to two by the event after which a log holds two devices and
-their person holds a recovery method, which is a phrase whose words they have typed back to the
-device that kept them, below, or guardians: the device event that admits a second device where a
-method is held, or a count event written when the person types the words back where two devices
-stand, or the event that adds guardians there. An interaction's stays at one. A device event
-that leaves one device writes them back to one. A recovery rotation writes one where it names
-one device and two where it names more, so a person who had lowered a count and recovers with
-two devices is at two again, and is told so. A device writes no count that no set of signers its
-log then names could meet. No other event changes a count but a count event, which a person asks
-for. So the first device admits the second alone, since there is no other; and from then on a
-device is admitted or withdrawn, an authority added, a count changed and the form raised by two
-of the person's devices, or by one and a recovery authority, whose phrase is typed at that
-device, signs in memory and is not kept by its signing. A device that signs second is shown, in
-words, the act it is asked to sign, and signs nothing else. No device falls back to one signer
-where the second cannot be reached.
+**The counts a device writes.** An inception writes every count as one. The counts go to two
+when the person saves their words, and by that act: once the words are typed back and match,
+below, the device writes a recovery rotation from them, which names the devices that stand and
+writes every count as two, however many devices stand. From there every act that changes the
+identity takes two of the person's devices, or one and the phrase, which is typed at that
+device, signs in memory and is not kept by its signing; and no event above that rotation is one
+key's alone. So a person with one device and saved words admits a second by that device and the
+phrase, and a first device admits a second alone only where the words are not yet saved or were
+discarded. Every recovery rotation writes two, since whoever makes one holds words. A person who
+discarded their words stays at one until they set a method, and where such a person sets
+guardians the event that adds them may raise the counts, as the page that builds guardians says.
+No other event changes a count but a count event, which a person asks for. A device writes no
+count that no set of signers its log then names could meet, and one device and a phrase are such
+a set. A device that signs second is shown, in words, the act it is asked to sign, and signs
+nothing else. No device falls back to one signer where the second cannot be reached.
 
 Whether a person holds a recovery method is known to their devices and is in no event: that the
 words are kept and not yet saved, that they were saved, that they were discarded, and that the
@@ -330,18 +329,20 @@ person lowered a count, are each a fact a device keeps with that person's keys a
 on. No device raises a count on the strength of words not yet saved or discarded, since its
 person does not hold them.
 
-A person may lower a count, and a later admission does not raise it again. What a person is
-told: `status` says the count in force for the acts that change the identity, one or two, and an
-interaction's is one and is no setting; a count of one where two devices stand is said to be the
-weaker choice, there and where it is set, with what it gives up, which is that one device in
-another's hands removes the rest; and with two devices and no recovery method held the counts
-stay at one, the admission of the second device says so and asks the person to save their words
-first, and `status` says it until a method is held, with what that state is: either device alone
-acts for the identity in everything. These are what a device writes and tells, and not what a
-holder checks: a holder checks the count in force, and cannot tell how many devices stand or
-whether a method is held. The numbers a device writes are this version's defaults and change
-with a new version. The values a holder takes, and which kinds are counted alike, change with a
-later form.
+A person may lower a count, by a count event, which at two takes two devices or one and the
+phrase, and nothing raises it again but the person. What a person is told: `status` says the
+count in force, one or two; a count of one after the words were saved is said to be the weaker
+choice, there and where it is set, with what it gives up, which is that one device in another's
+hands acts for the identity in everything; where the words are not yet saved or were discarded
+the counts are at one, and `status` says so with what that state is; and where the counts are at
+two and one device stands, `status` says what that device does not do without the phrase: admit
+or withdraw a device, add or replace a recovery method, change a count or raise the form. A
+person at two who has one device and has lost their words changes nothing of their identity
+again, and is told so before they save: what is left to them is the device they have, for as
+long as they have it, and a new identity after. These are what a device writes and tells, and
+not what a holder checks: a holder checks the count in force, and cannot tell how many devices
+stand. The numbers a device writes are this version's defaults and change with a new version.
+The values a holder takes, and which kinds are counted alike, change with a later form.
 
 **An inception commits a phrase's authority, always.** That is the form's rule and no default: a
 device that makes an identity makes the words of its recovery phrase with it and commits their
@@ -357,10 +358,14 @@ under a random identifier, read only while that person's unlock is open, and onl
 them. Saved is something a device can tell: the person types the words back, and they match. A
 person's yes is not that. On a match the device deletes that secret and the entry, so no earlier
 copy or backup of the sealed file opens them, and whatever is then signed as the authority is
-signed from the words as typed, after the deletion, and from nothing the device kept. Where a
-person has set no passphrase on the device there is nothing to seal them under: the words are
-shown at once and are not kept. The recovery copy a drive keeps never holds them, and where
-several people use one device each person's words are in their own copy.
+signed from the words as typed, after the deletion, and from nothing the device kept. What is
+signed then is the recovery rotation that saving makes, above: it commits the phrase's next
+rung, names the devices that stand and writes the counts as two, and it stands over every event
+one key signed before it, the inception's first device among them. Every holder reads a recovery
+at that event, and so that the words were saved by then. Where a person has set no passphrase on
+the device there is nothing to seal them under: the words are shown at once and are not kept.
+The recovery copy a drive keeps never holds them, and where several people use one device each
+person's words are in their own copy.
 
 While the words rest on a device, that device, unlocked, is the identity. Whoever holds it so
 holds an authority that lies beneath every parting, and nothing later takes that from them: not
@@ -380,6 +385,26 @@ under it. Discarding is for good, and the person is told so where they discard: 
 later is an authority added later, which lies above every event before it and does not rule a
 parting made beneath its addition, and nothing of such an identity outlasts its devices or the
 way they sign.
+
+**Replacing the words.** A person replaces their recovery words in one of two ways, and
+`identity recovery replace` is both (RFC 0003). In each the device makes new words, shows them,
+and has them typed back before anything is written, so the new words rest on no device.
+
+With the old words: the person types them, and the device writes one recovery rotation, signed
+from the old words, which commits the first rung of the new phrase's authority and no rung of
+the old, names the devices that stand and writes the counts as two. No event after it commits
+the old words. The kind and the level of the new authority are what the version then writes, so
+this is also how a person moves to a later kind of recovery key. The old words still rule a
+parting beneath that rotation, in whoever's hands they are: a rotation retires them from there
+on, and not before.
+
+Without the old words: the person's devices, as many as the count in force asks, write an event
+that adds the new phrase's authority, and the device then writes a recovery rotation from the
+new words as typed, which commits their next rung alone. Nobody signed under the old words to do
+it, so whoever holds them holds a method of the same standing at that event and beneath it, and
+the new authority, being added, does not rule a parting made beneath its addition. The person is
+told both before they go on. Where the counts stand at two this way takes two devices: a person
+with one device who has lost their words cannot replace them.
 
 **The log says what form its next event is in.** A form is the whole of what a holder reads an
 event by: what its digest covers and where, the hash that makes its digest and its roots, how a
@@ -437,14 +462,24 @@ every key of it to kinds a later version names.
 
 This page names one kind of authority and gives it a number. Kind 1 is a phrase's. The key it
 shows is an Ed25519 key by RFC 0006. The key it keeps is a pair: an Ed25519 key by RFC 0006 and
-an SLH-DSA-SHA2-128s key by FIPS 205, 32 bytes each, in that order. Its signature is the Ed25519
-signature and then the SLH-DSA signature, each over the message above, the SLH-DSA one in the
-standard's pure form with an empty context, made with fresh randomness or without as its signer
-chooses, since a holder checks either; and a rotation by it counts only if both check. So a
-recovery by a phrase rests on the hash as well as on the algorithm a device signs by, and stands
-if either holds. A set of guardians' authority is spoken of on this page and is given no number
-here: its number, its keys and their algorithms are for the page that builds guardians, so that
-nothing of theirs is fixed before it is designed.
+an SLH-DSA-SHA2-256s key by FIPS 205, the standard's highest level; 32 bytes and then 64, which
+are 96. Its signature is the Ed25519 signature, 64 bytes, and then the SLH-DSA signature, 29,792
+bytes, each over the message above, the SLH-DSA one in the standard's pure form with an empty
+context, made with fresh randomness or without as its signer chooses, since a holder checks
+either; and a rotation by it counts only if both check. So a recovery by a phrase rests on the
+hash as well as on the algorithm a device signs by, and stands if either holds. A set of
+guardians' authority is spoken of on this page and is given no number here: its number, its keys
+and their algorithms are for the page that builds guardians, so that nothing of theirs is fixed
+before it is designed.
+
+**What the first release needs of the pair.** Three things, written here so that none is
+assumed: an implementation of SLH-DSA-SHA2-256s that has been audited; the standard's own test
+vectors passing in the reference; and review of this page's use of it from outside, before the
+tag. If any of the three is not met by the tag, this page is amended before the tag and says so:
+the first release then names, in place of kind 1, a phrase's authority whose kept key is an
+Ed25519 key alone, an inception commits that, and the pair arrives with a later version as a
+kind a person moves to by replacing their words, above. Such an identity's first authority stays
+what it was for a parting beneath that rotation, and its person is told so.
 
 A phrase makes its keys by one rule, which is its kind's for good. A phrase is 24 words by
 BIP-39, which carry 256 bits, and no shorter phrase is one. It gives 32 bytes, the first 32 of
@@ -452,8 +487,8 @@ the seed BIP-39 makes of its words with no passphrase. Each key is HKDF-SHA256 o
 bytes with no salt, and as its info an ASCII label, the byte of the authority's kind and the
 rung, four bytes, most significant first, the first rung being 0: under `kotton-phrase-shown`,
 32 bytes that are the seed of the shown Ed25519 key; under `kotton-phrase-kept-ed25519`, 32
-bytes that are the seed of the kept pair's Ed25519 key; under `kotton-phrase-kept-slh-dsa`, 48
-bytes that are, in order, the three 16-byte values FIPS 205's key generation takes, the secret
+bytes that are the seed of the kept pair's Ed25519 key; under `kotton-phrase-kept-slh-dsa`, 96
+bytes that are, in order, the three 32-byte values FIPS 205's key generation takes, the secret
 seed, the secret PRF key and the public seed; that these three are its whole input is to be
 confirmed against the standard when the vectors are made. So no key a phrase has shown, and no
 key it kept and has used, yields another or the phrase, and the vectors hold a phrase to its
@@ -472,12 +507,12 @@ signature is carried with the way its signer is shown, and this page names two: 
 device's key with its blind and the values beside its path, under the signers' root, and way 2,
 an authority's shown key with its kept key's digest and its path, under the commitment. An
 authority's kinds are above, and an event's kind is in what its digest covers. A later version
-adds to any of the four, in the same log and under the same identifier. A kind of key or of
-authority needs no form, since none is in what a digest covers. A kind of event is added within
-a form only where it is held to a count event's count, takes no leaf out of a commitment, and is
-weighed as a count event where two chains are settled; any other arrives with a form. A way of
-showing a signer is used in a log only after an event of that log has named it, signed in ways
-known before: the version that adds the way adds the kind of event that names it, or a form
+adds to any of the four lists, in the same log and under the same identifier. A kind of key or
+of authority needs no form, since none is in what a digest covers. A kind of event is added
+within a form only where it is held to a count event's count, takes no leaf out of a commitment,
+and is weighed as a count event where two chains are settled; any other arrives with a form. A
+way of showing a signer is used in a log only after an event of that log has named it, signed in
+ways known before: the version that adds the way adds the kind of event that names it, or a form
 does.
 
 A holder that meets one it does not know never reads it as another, and never takes on trust
@@ -603,39 +638,40 @@ leaves no two of them to the side that holds them, that is the same chain at eve
 device. A device whose event was replaced writes its change again and tells its person, and a
 responder that replaces part of its chain tells an initiator it admits.
 
-**A holder shown two chains says so.** No witness stands over a log at the first release, and no
-holder is asked to take another's word: a witness is a party the design does not trust, and one
-the person names would arrive with a form. What holders already can do is specified. A holder
-that is shown a chain it does not take keeps the first event of it that the two do not share,
-with its signatures, beside the log, and where the rule left the two to their holders, each a
-recovery rotation of the same standing, it keeps the rotation it did not take and never drops
-it. A device tells its person: that a second chain was shown, the event at which the two part,
-which stands and why, and, of a rotation of the same standing, that someone else holds one of
-their recovery methods. A drive tells each device of the person it admits: the frame in which it
-names the latest event it holds says how many such events it keeps, and the device asks for them
-inside the channel. A report is the event itself, which whoever receives it checks as it checks
-any, so a report asks no trust and a holder that makes one up is believed in nothing. Not
-decided here: the bytes of the count and of the request; how many such events a holder keeps
-where many are shown; and whether a contact that is shown two chains of a person's log gives the
-event to that person's devices, which would tell them which contact was shown it. A watcher that
-a holder chooses to compare with needs nothing in the log.
+**A holder shown two chains keeps both and tells its person.** No witness stands over a log at
+the first release. A witness is a party the design does not trust, and one that a person chooses
+arrives later, by a form. The rule a holder follows is this. Shown two chains for one identity
+of which neither extends the other, it settles them as above and keeps both: the chain it takes,
+and of the other the events from the parting on that it was shown, with their signatures, at
+most 64 of them, the first always and every recovery rotation always. It keeps them beside the
+log for as long as it holds the log, for at most 16 such chains, those shown first kept longest,
+and it never drops a recovery rotation of the same standing as one it holds. It tells its
+person. A device shows that a second chain was shown, the event at which the two part, which
+stands and why, and, of a rotation of the same standing, that someone else holds one of their
+recovery methods. A drive has no way to its person but through their devices: in the frame that
+names the latest event it holds it says how many such chains it keeps, and it gives them to a
+device of that person that asks inside the channel. And it goes no further. A holder gives what
+it kept to no one else, a contact's device to no one but the person whose device it is, and no
+holder asks another what it holds. What is given is the events themselves, which whoever
+receives them checks as it checks any. Not decided here: the bytes of that count and of the
+request.
 
 **A drive admits a device by the log, and by nothing else.** A drive holds an identity's log
 from enrolment, when the enrolling device gives it, and keeps no event for an identity it holds
 no log for. In its payload a device names the identity it acts for and the latest event of that
 identity's log it holds, by sequence number and digest. The responder checks the initiator's key
 against the log it holds for that identity. If the log admits the key, the responder's first
-frame says so, names the latest event it holds and says how many events of chains it did not
-take it keeps, above, and each side then sends the other the events of its chain the other
-lacks, from where the two part; a responder whose log then withdraws the initiator closes. If
-the log does not admit the key, or the responder holds no such log, or the payload names no
-identity and the key is not one the responder admits without a log, below, its first frame asks,
-in one form whatever the reason, for the events the initiator holds, and the initiator's answer
-begins with one byte, its kind, and four bytes, most significant first, the number of bytes that
-follow. That number is at most 1,048,576, the answer crosses in as many frames as it takes, and
-a responder closes on one that says more, having read no further: it is all a responder reads
-from one it has not admitted. Kind 1 is its events: the latest of them, each with its length
-before it, as many as that bound holds and at most 64, or none where it holds none. Kind 2 is a
+frame says so, names the latest event it holds and says how many chains it did not take it
+keeps, above, and each side then sends the other the events of its chain the other lacks, from
+where the two part; a responder whose log then withdraws the initiator closes. If the log does
+not admit the key, or the responder holds no such log, or the payload names no identity and the
+key is not one the responder admits without a log, below, its first frame asks, in one form
+whatever the reason, for the events the initiator holds, and the initiator's answer begins with
+one byte, its kind, and four bytes, most significant first, the number of bytes that follow.
+That number is at most 1,048,576, the answer crosses in as many frames as it takes, and a
+responder closes on one that says more, having read no further: it is all a responder reads from
+one it has not admitted. Kind 1 is its events: the latest of them, each with its length before
+it, as many as that bound holds and at most 64, or none where it holds none. Kind 2 is a
 recovery claim, below. A responder closes on an answer that has no kind byte, or any other. The
 responder checks that the events join the log it holds, each to the one before by its digest,
 before it checks any signature, and may close on an answer that is slow to come: this page sets
@@ -769,8 +805,7 @@ made there by a device that holds the withdrawal.
   be locked out. A drive is as good as the log it holds.
 - A withdrawn device signs no event over its withdrawal or after it, since no signers' root from
   there on shows its key. Over an event from before, it is one signer still. Where the counts
-  stand at two, the one event it writes alone is an interaction, which changes nothing and
-  stands over no event that needed two. Where the counts stand at one it can write an event of
+  stand at two it writes no event alone. Where the counts stand at one it can write an event of
   its own: where its chain parts from the person's over events that needed as many, the lower
   digest decides, so it may stand; and it can add a recovery authority of its own and rotate
   under it, which stands over a chain that holds no recovery rotation and shuts the person's
@@ -890,14 +925,14 @@ made there by a device that holds the withdrawal.
 - Every event costs, for each signer, a key with its kind and length, a blind and a path beside
   the signature, and an authority costs 32 bytes more than its key wherever it is carried. An
   act that two must sign costs the person a second device in reach, or their phrase typed at the
-  one. A person with two devices, a count of two and a recovery authority who loses one device
-  removes it from the other with the phrase. One who loses both recovers by a rotation, as
-  before. A person with two devices who holds no recovery method, their words not yet saved or
-  discarded, is at a count of one and is told so; had the count stood at two, the loss of one
-  device would have left no way to remove it.
+  one. A person whose words are saved and who loses one of two devices removes it from the other
+  with the phrase. One who loses every device recovers by a rotation, as before. A person whose
+  words are not yet saved or were discarded is at a count of one and is told so. And a person at
+  two with one device and no words left changes nothing of their identity again: the counts ask
+  for what they no longer hold, which is said to them before they save.
 - A holder of the log reads one value of the counts in this form, whether the acts that change
   the identity need one device or two, and the event at which it changed, and so that the person
-  had more than one device and held a recovery method when it went to two, and whether they have
+  had saved their recovery words by the event at which it went to two, and whether they have
   lowered it since. Each host that holds the log is shown that, alike at every host; a log made
   for one host, where a page builds one, carries the same counts by the same rule, or one device
   would change at a host what two must change in the identity's log. It is conceded, as is a
@@ -963,11 +998,12 @@ made there by a device that holds the withdrawal.
 - An event that one key signed alone can be parted from by that key for as long as the log holds
   no recovery rotation above it, whether or not the key has since been withdrawn: its holder
   writes another event over the same one before, and between two that needed as many the lower
-  digest decides. Every identity has such events, since the first device admits the second
-  alone, and the first device's key signed the inception. So withdrawing a device that signed
-  alone does not retire its key against a parting beneath; a recovery rotation does, where its
-  authority was committed before that parting, as every inception's is. `device rm` says so of a
-  device that signed alone and says to rotate, and the page of what is fixed lists it.
+  digest decides. Every identity begins with such events: the inception, and whatever its first
+  device wrote before the words were saved. The rotation that saving the words makes lies above
+  all of them and retires them, and from it on every event takes two signers. A person who
+  discarded their words keeps such events for as long as the identity lasts, so for them
+  withdrawing a device that signed alone does not retire its key against a parting beneath;
+  `device rm` says so, and the page of what is fixed lists it.
 - Words not yet saved are kept on the device that made the identity, and while they are, that
   device unlocked is the identity: its holder has an authority beneath every parting, which no
   withdrawal and no rotation takes from them. It is the one loss of a device the log does not
@@ -975,16 +1011,17 @@ made there by a device that holds the withdrawal.
   deleted with the words, and the person saving them; what tells them is the making of the
   identity and `status`. A phrase is no longer words that were never stored: they are stored on
   one device, sealed, until typed back, and nowhere after.
-- A recovery by a phrase carries two signatures, 64 bytes and 7,856, and its kept key is 64
-  bytes, once for each recovery. Signing the larger takes a device far longer than an Ed25519
-  signature does, which this page has not measured. A version carries SLH-DSA-SHA2-128s for
-  good, for an act most people make never or once. A guardians' authority has no kind until
-  their page names one.
-- A holder that is shown two chains keeps what it was shown and says so, to its person or to the
-  devices it admits. That is all the first release has in place of a witness: it shows a person
-  a second chain only at a holder their own devices reach, and two holders that are never shown
-  each other's chain do not learn that they differ. A device that holds only a phrase still
-  takes one drive's word for the event its rotation extends.
+- A recovery by a phrase carries two signatures, 64 bytes and 29,792, and its kept key is 96
+  bytes, once for each recovery, the one that saving the words makes among them. Signing the
+  larger takes a device far longer than an Ed25519 signature does, which this page has not
+  measured. A version carries SLH-DSA-SHA2-256s for as long as any log holds a rotation under
+  it, for an act most people make once or twice. A guardians' authority has no kind until their
+  page names one.
+- A holder that is shown two chains keeps both and tells its person, a drive through the devices
+  it admits, and goes no further. That is all the first release has in place of a witness: it
+  shows a person a second chain only at a holder their own devices reach, and two holders that
+  are never shown each other's chain do not learn that they differ. A device that holds only a
+  phrase still takes one drive's word for the event its rotation extends.
 - A writer can carry a signers' root that the devices do not make. Every holder still reads the
   same signers from it, and a drive or a device reads no device from the event until a recovery
   rotation names the devices anew; a later device event does not restore it, since its own root
@@ -996,16 +1033,17 @@ made there by a device that holds the withdrawal.
   root, no count and no form; an identifier is carried as its 32 bytes with nothing that says
   how it was made; no event is checked under a device's key, and no key carries a kind or a
   length; the kind that puts a new identity key under the old is still in the form, a recovery
-  rotation is two kinds, by its authority, and there is no count event and no form event; an
-  authority is one Ed25519 key, shown where it is committed, which signs its rotation, and it
-  signs nothing else; a phrase makes one key for a rung, under another label; an inception
-  commits no authority, and a phrase's words are shown once and kept nowhere; no root is filled;
-  a holder that meets what it does not know refuses the event and is not behind; a holder keeps
-  nothing of a chain it did not take and reports none; one frame holds an initiator's events;
-  the vectors hold the form built and not this one; and nothing asks a second device to sign. A
-  sealed copy still lists an entry it calls the identity key, above: once this is built that
-  entry signs no event and stands for no identity, and whether the list keeps it, and for what,
-  is for the page that says what a device signs and opens outside the log.
+  rotation is two kinds, by its authority, and there is no count event and no form event, and
+  there is an event that changes nothing; an authority is one Ed25519 key, shown where it is
+  committed, which signs its rotation, and it signs nothing else; a phrase makes one key for a
+  rung, under another label; an inception commits no authority, and a phrase's words are shown
+  once and kept nowhere; no root is filled; a holder that meets what it does not know refuses
+  the event and is not behind; a holder keeps nothing of a chain it did not take and reports
+  none; one frame holds an initiator's events; the vectors hold the form built and not this one;
+  and nothing asks a second device to sign. A sealed copy still lists an entry it calls the
+  identity key, above: once this is built that entry signs no event and stands for no identity,
+  and whether the list keeps it, and for what, is for the page that says what a device signs and
+  opens outside the log.
 - Left open, each a follow-up and not a reason to wait: whether a contest window, should one be
   designed, is to decide between two rotations of the same standing; whether a drive should
   name, and `identity rotate` write over, the last event before any authority was added after
@@ -1029,11 +1067,10 @@ made there by a device that holds the withdrawal.
   with what a device gives a contact of the log, and whether a signer's key need be shown to a
   contact at all; a kind of guardians' authority whose kept key does not rest on the algorithm a
   device signs by; what a holder does with a kind a later version no longer writes; when a
-  device offers its person a form event; whether an interaction, which changes nothing and takes
-  one signer, keeps its place in the form; whether the admission of a second device should be
-  signed again once two stand; the bytes by which a drive reports the events of chains it did
-  not take, how many a holder keeps, and what a contact does with one; and how an identifier is
-  written for a person to read.
+  device offers its person a form event; a kind of event that changes nothing and takes one
+  signer, which a later form adds if it is wanted; the bytes by which a drive says how many
+  chains it did not take it keeps, and gives them; and how an identifier is written for a person
+  to read.
 
 ## Reaches
 
@@ -1053,24 +1090,26 @@ made there by a device that holds the withdrawal.
   0010's row for a log event is corrected, with the length of what a digest covers; the
   concessions page gains a row for the keys a contact holds, a row for the counts and the form a
   holder reads, and a row for what a holder of whole copies reads of devices and recovery
-  methods; and `design/fixed.md` lists what the first release fixes for ever, each with why,
-  beside what changes with a version and what with a form. RFC 0003's lines for `identity
-  create`, `recovery` and `rotate` are corrected for words kept until saved and for a form with
-  no contest window. The vectors, which RFC 0006 holds for events and which are made again in
-  this form, carry: each kind of event in its 208 bytes with the list of its fields, the digest
-  and the signatures; each root from its leaves, one leaf, an odd row and a filled row among
-  them, and an empty commitment, refused; a phrase to its three keys and its leaf; a rotation
-  whose kept key does not make the leaf, one that commits its own leaf, and an event that drops
-  a leaf, each refused; an identifier with a first byte not known, and two alike but for that
+  methods; and `design/fixed.md` lists what the first release fixes, each with why, beside what
+  changes with a version and what with a form. RFC 0003's lines for `identity create`,
+  `recovery` and `rotate` are corrected for words kept until saved and for a form with no
+  contest window. The vectors, which RFC 0006 holds for events and which are made again in this
+  form, carry: each kind of event in its 207 bytes with the list of its fields, the digest and
+  the signatures; each root from its leaves, one leaf, an odd row and a filled row among them,
+  and an empty commitment, refused; a phrase to its three keys and its leaf; a rotation whose
+  kept key does not make the leaf, one that commits its own leaf, and an event that drops a
+  leaf, each refused; an identifier with a first byte not known, and two alike but for that
   byte, unequal; an event of a kind not known with enough signers, held behind, and one with too
   few, refused; a kind not known against a count event at a parting; a form event against an
   equal event, and one that names a lower form, refused; a pair with one half failing; an event
-  longer than a frame; and counts of zero, of three and unequal, refused. The threat model
-  changes when this is built: that removing a device does not retire its key against a parting
-  beneath and a rotation does; that words not yet saved on a device are the identity; what the
-  log holds against a break of the way devices sign, and what follows a first recovery; what a
-  contact and a host read of a log; and that a device with only a phrase takes one drive's word
-  for the event it extends. It ships in the minor version that names this RFC.
+  longer than a frame; counts of zero, of three and unequal, refused; a rotation that saving
+  makes, and the two ways of replacing the words; and FIPS 205's own vectors for
+  SLH-DSA-SHA2-256s, passing. The threat model changes when this is built: that removing a
+  device does not retire its key against a parting beneath and a rotation does; that words not
+  yet saved on a device are the identity; what the log holds against a break of the way devices
+  sign, and what follows a first recovery; what a contact and a host read of a log; and that a
+  device with only a phrase takes one drive's word for the event it extends. It ships in the
+  minor version that names this RFC.
 - `kotton`: the handshake over QUIC and over a circuit, in place of mutual TLS as the bearer of
   identity, answered in the user daemon with `kquicd` carrying its frames; a vault's operator
   admitted by the vault's operator set, a gateway by pairing and named in no log, a contact's
@@ -1083,28 +1122,31 @@ made there by a device that holds the withdrawal.
   it carries makes it; every event signed by the person's devices, as many as the count its
   predecessor's digest covers for its kind, each signature with its key, blind and path under
   the signers' root, an authority beside a device where one stands in, the count event and the
-  form event, one kind of recovery rotation, the form byte in what a digest covers and no
-  contest window, an identifier carried with the byte that says how it was made, a kind and a
-  length with every key and signature, a signers' root filled to 64, an authority as a shown key
-  and a kept key that a phrase derives apart, with its leaf, the kept pair with
-  SLH-DSA-SHA2-128s, an inception that commits a phrase's authority, the words sealed under a
-  secret of their own until typed back and what a device keeps and hands on of whether a method
-  is held, a holder left behind only by enough signers and keeping what it could not read, the
-  events of chains not taken kept and reported, a device that is behind writing nothing, an
-  event and an initiator's answer carried across frames, and no key that is the identity's in
-  the log; the first frame's wait, and the kind byte of the frame that answers the ask; the
-  recovery claim as an exchange and a tag, in place of the signature a certificate carried,
-  checked against the event the door answers from and answered with that event's name, a path
-  and the sealed copy in place of the whole log; admission by the log at a vault and at a
-  device, with the row for a tenant's device and the message that introduced one removed.
-  Nothing is released, so no identity or log is carried over: the inception's digest changes
-  with what it names. The reference's issue is opened when this lands, and #64 closes under it.
+  form event, no event that changes nothing, one kind of recovery rotation, the form byte in
+  what a digest covers and no contest window, an identifier carried with the byte that says how
+  it was made, a kind and a length with every key and signature, a signers' root filled to 64,
+  an authority as a shown key and a kept key that a phrase derives apart, with its leaf, the
+  kept pair with SLH-DSA-SHA2-256s, an inception that commits a phrase's authority, the rotation
+  that saving the words makes and the counts of two it writes, the two ways of replacing the
+  words, the words sealed under a secret of their own until typed back and what a device keeps
+  and hands on of whether a method is held, a holder left behind only by enough signers and
+  keeping what it could not read, the events of chains not taken kept and reported, a device
+  that is behind writing nothing, an event and an initiator's answer carried across frames, and
+  no key that is the identity's in the log; the first frame's wait, and the kind byte of the
+  frame that answers the ask; the recovery claim as an exchange and a tag, in place of the
+  signature a certificate carried, checked against the event the door answers from and answered
+  with that event's name, a path and the sealed copy in place of the whole log; admission by the
+  log at a vault and at a device, with the row for a tenant's device and the message that
+  introduced one removed. Nothing is released, so no identity or log is carried over: the
+  inception's digest changes with what it names. The reference's issue is opened when this
+  lands, and #64 closes under it.
 - `kotton-vault`: it admits a device by the log and its operator by its own set, and accepts the
   handshake over whatever it can listen on.
 - `kotton-cli`: `device rm` says what the wait is and when to rotate, `identity rotate` says
   when its rotation will not stand, `status` shows a drive whose log is behind and says the
   counts and the form in force, whether the words are saved, not yet saved or discarded and what
   each means, and a second chain where one was shown; the making of an identity says what words
-  not yet saved are, `device rm` says to rotate where the device signed alone, and each verb
-  that two must sign says who must sign before it asks.
+  not yet saved are, `device rm` says what a withdrawal does not retire where the words were
+  discarded, `identity recovery replace` replaces the words either way and says what each
+  leaves, and each verb that two must sign says who must sign before it asks.
 - `kotton-relay`, `kotton-gateway`, `kotton-portal`, `kotton-dist`: nothing.
