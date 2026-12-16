@@ -69,15 +69,15 @@ the shell's own do the same over `kotton cat` and `kotton cp -`.
 
 **Identity.** `identity create <name>` (a passphrase, once; it makes the identity's recovery
 phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · `set-passphrase` ·
-`recovery` (show the recovery phrase with the vault line and ask whether it is saved; until its
-person confirms, the device keeps the words sealed and says the phrase is not yet saved, which
-is the weaker state, and from then it keeps none and never shows them again; or discard them
-unseen, for good; an earlier phrase stays able to recover until a rotation retires it) ·
-`rotate` (new keys under the same identity, from a phrase; the other phrases are retired by it,
-but for one committed before the phrase it is from, which still stands against it in its
-holder's hands, RFC 0005) · `recover` (take an identity back on a new machine) · `session
-list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
-release) · `rm` · `whoami`. `id` is the short form.
+`recovery` (show the recovery phrase, 24 words, with the vault line, and ask for the words typed
+back; until they are and they match, the device keeps the words sealed and says the phrase is
+not yet saved, which is the weaker state, and from then it keeps none and never shows them
+again; or discard them unseen, for good; an earlier phrase stays able to recover until a
+rotation retires it) · `rotate` (new keys under the same identity, from a phrase; the other
+phrases are retired by it, but for one committed before the phrase it is from, which still
+stands against it in its holder's hands, RFC 0005) · `recover` (take an identity back on a new
+machine) · `session list|end` (the sessions the daemon holds for this identity, and ending one;
+follows the first release) · `rm` · `whoami`. `id` is the short form.
 
 **Devices.** `device add` (pair another device by the six digits) · `join <name> <code>` (the
 other side) · `list` (with last seen and the drives each keeps whole) · `show` · `rename` · `rm
