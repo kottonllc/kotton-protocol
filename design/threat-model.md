@@ -187,8 +187,8 @@ Locked: holds cached ciphertext, mutable pointers, and the session token file, w
 disk in plaintext today and should not be. Unlocked: is you, until you rotate the keys that
 device held, which the identity log records and your contacts follow. A device whose join
 sealed what it was handed is one in this respect too: that is sealed under the passphrase you
-chose for it there and read only while it is unlocked. One that joined under an earlier build,
-or as a co-signer, keeps its keys in the platform keychain, a [concession](concessions.md).
+chose for it there and read only while it is unlocked. One that joined under an earlier build
+keeps its keys in the platform keychain, a [concession](concessions.md).
 
 ## Someone with your phrase
 

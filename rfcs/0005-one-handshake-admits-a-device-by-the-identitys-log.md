@@ -122,17 +122,16 @@ join hands it, where it is handed the data keys, under a passphrase its person c
 (where it is handed none of the person's keys and no copy of theirs stands there, its device
 key and what the device already held of theirs), in a copy of version 7, or 8 where it is
 bound to the device, which lists what it seals in a fixed order: the master secret, the
-identity key, the content key, the device key, the device's share of the threshold key, and
-the group's public package. Every entry is sealed with the copy's version, its own
-name, the list and that secret's identifier as associated data, and the content key with its
-epoch too, so an entry opens only in the copy it was sealed in; the share is sealed under the
-same key as the device key. A copy holds the device key and that secret's identifier always, the
-master secret and the content key together or neither, the share and the package together or
-neither, and the identity key only beside the master secret and the content key; any other list
-is refused before a key is derived. A later seal of a person's copy lists at least what the copy
-it replaces lists. At a contact's door it presents the pair's key for the hour and no key of its
-own. The machine's key is not presented to a drive or to another device. Two people who share a
-machine share no key a mailbox or a storage sees.
+identity key, the content key and the device key. A join hands the joining device no part of
+the identity's key, and no device holds a share of one. Every entry is sealed with the copy's
+version, its own name, the list and that secret's identifier as associated data, and the
+content key with its epoch too, so an entry opens only in the copy it was sealed in. A copy
+holds the device key and that secret's identifier always, the master secret and the content key
+together or neither, and the identity key only beside the master secret and the content key;
+any other list is refused before a key is derived. A later seal of a person's copy lists at
+least what the copy it replaces lists. At a contact's door it presents the pair's key for the
+hour and no key of its own. The machine's key is not presented to a drive or to another device.
+Two people who share a machine share no key a mailbox or a storage sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It
 acts under the identity's current keys and does not change them, and it names one change: a key
@@ -263,17 +262,17 @@ is admitted, names no event, says whether something waits and says whether the v
 were those now handed (RFC 0007): the place of the latest event holds none, no events are
 exchanged, nothing of a log is sent, and the mailbox closes the channel. The payload is padded
 to one length whoever sends it, a device, an operator or a device with a claim to make, so the
-handshake does not tell the path one from another. A gateway and a co-signer are paired by a
-person and hold none of that person's data keys. The log names only devices that hold them, so a
-gateway and a co-signer are admitted by the pairing of the person who paired them, at that
-person's devices and nowhere else, by the key and with no identity in their payload, and reach
-no drive. A contact's door runs this handshake under the keys the pair derives for the hour, the
-initiator's and the responder's both, with no identity in its payload. A responder knows the
-door by the key the first message opened under, and admits there the key the pair derives for
-the initiator and no other. Neither end shows the other a device's key, and a mailbox that keeps
-the door for its person answers there under the hour's key that person's device gave it, as a
-device would: at the label made to be handed to a mailbox, where the key admitted is the one the
-pair made for that door (RFC 0007).
+handshake does not tell the path one from another. A gateway is paired by a person and holds
+none of that person's data keys. The log names only devices that hold them, so a gateway is
+admitted by the pairing of the person who paired it, at that person's devices and nowhere else,
+by the key and with no identity in its payload, and reaches no drive. A contact's door runs this
+handshake under the keys the pair derives for the hour, the initiator's and the responder's
+both, with no identity in its payload. A responder knows the door by the key the first message
+opened under, and admits there the key the pair derives for the initiator and no other. Neither
+end shows the other a device's key, and a mailbox that keeps the door for its person answers
+there under the hour's key that person's device gave it, as a device would: at the label made to
+be handed to a mailbox, where the key admitted is the one the pair made for that door (RFC
+0007).
 
 **A request of a kind a side does not know is answered, and the channel stays.** Inside a
 channel this handshake makes, once the responder has admitted the initiator, the responder's
@@ -508,8 +507,8 @@ made there by a device that holds the withdrawal.
   timing, which the threat model names as not covered; whether a responder should remember first
   messages so a recording tells nothing; a witness or a standing that expires, should the wait
   above prove too long; who besides the first device may sign for the identity, each by a key a
-  holder can check from what an event's digest covers; how the pairing of a gateway or a
-  co-signer, and its end, reach the person's other devices; a version for the pairing payload,
+  holder can check from what an event's digest covers; how the pairing of a gateway, and its
+  end, reach the person's other devices; a version for the pairing payload,
   which #12 asked of this page and which is pairing's to state; and a log for each holder, with
   what a device gives a contact of the log, whether a key is ever shown to a holder under a
   root, and whether a root should hide the count from one who is shown a path.
@@ -532,8 +531,8 @@ made there by a device that holds the withdrawal.
   RFC.
 - `kotton`: the handshake over QUIC and over a circuit, in place of mutual TLS as the bearer of
   identity, answered in the user daemon with `kquicd` carrying its frames; an operator admitted
-  by the operator set of the program it operates, a gateway and a co-signer by pairing and named
-  in no log, a contact's door under the pair's keys for the hour, and pairing's socket under a
+  by the operator set of the program it operates, a gateway by pairing and named in no log, a
+  contact's door under the pair's keys for the hour, and pairing's socket under a
   certificate made for the connection; a device key for each person on a device; the log's
   device event, the inception and the recovery rotations naming keys under a device root their
   digests cover, with the salt and the keys beside it in a whole copy, which is checked against
