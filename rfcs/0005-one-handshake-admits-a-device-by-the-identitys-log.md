@@ -217,10 +217,10 @@ kind this page adds and which changes the counts and nothing else, and an intera
 changes nothing. The counts an event's digest covers are those in force for the events after it.
 In this version a count is one or two, and the counts for a device event, for an event that adds
 authorities and for a count event are one number: each of the three lets a device add a signer
-or change what the others need, so the lowest of them would be the count for all. A holder
-refuses an event that carries any other value, zero among them, or in which those three differ;
-an interaction's count is its own. The four bytes stay in the form, so a later version can widen
-either rule.
+or change what the others need, so the lowest of them would be the count for all. An
+interaction's count is one. A holder refuses an event that carries any other value, zero among
+them, in which those three differ, or whose count for an interaction is not one. The four bytes
+stay in the form, so a later version can widen any of these.
 
 An event that is neither an inception nor a recovery rotation is valid when it carries the
 signatures of as many signers as the count in force for its kind, which is the count the event
@@ -256,21 +256,23 @@ event, the keys that signed it, each with its blind and its path, and no other k
 **The counts a device writes.** An inception writes every count as one. The event after which a
 log first holds two devices and commits a recovery authority of any kind writes two for a device
 event, for an event that adds authorities and for a count event, and leaves an interaction at
-one: that is the device event that admits a second device where an authority is committed, or
-the event that adds the first authority where two devices stand. A device event that leaves one
-device writes them back to one. A recovery rotation writes one where it names one device and two
-where it names more, so a person who had lowered a count and recovers with two devices is at two
-again, and is told so. A device writes no count that no set of signers its log then names could
-meet. No other event changes a count but a count event, which a person asks for. So the first
-device admits the second alone, since there is no other; and from then on a device is admitted
-or withdrawn, an authority added and a count changed by two of the person's devices, or by one
-and a recovery authority, whose phrase is typed at that device, signs in memory and is kept
-nowhere. A device that signs second is shown, in words, the act it is asked to sign, and signs
-nothing else. No device falls back to one signer where the second cannot be reached.
+one, where it stays: that is the device event that admits a second device where an authority is
+committed, or the event that adds the first authority where two devices stand. A device event
+that leaves one device writes them back to one. A recovery rotation writes one where it names
+one device and two where it names more, so a person who had lowered a count and recovers with
+two devices is at two again, and is told so. A device writes no count that no set of signers its
+log then names could meet. No other event changes a count but a count event, which a person asks
+for. So the first device admits the second alone, since there is no other; and from then on a
+device is admitted or withdrawn, an authority added and a count changed by two of the person's
+devices, or by one and a recovery authority, whose phrase is typed at that device, signs in
+memory and is kept nowhere. A device that signs second is shown, in words, the act it is asked
+to sign, and signs nothing else. No device falls back to one signer where the second cannot be
+reached.
 
 A person may lower a count. That they did is read from the log and from no setting: more than
 one device, an authority committed, and a count of one. So a later admission does not raise it
-again. What a person is told: `status` says the counts in force; a count of one where two
+again. What a person is told: `status` says the count in force for the acts that change the
+identity, one or two, and an interaction's is one and is no setting; a count of one where two
 devices stand is said to be the weaker choice, there and where it is set, with what it gives up,
 which is that one device in another's hands removes the rest; and with two devices and no
 recovery authority the counts stay at one, the admission of the second device says so and offers
@@ -610,12 +612,13 @@ made there by a device that holds the withdrawal.
   removes it from the other with the phrase. One who loses both recovers by a rotation, as
   before. A person with two devices and no recovery authority is at a count of one and is told
   so; had the count stood at two, the loss of one device would have left no way to remove it.
-- A holder of the log reads the counts and the event at which each changed, and so that the
-  person had more than one device and a recovery authority when a count went to two, and
-  whether they have lowered it since. Each host that holds the log is shown that, alike at
-  every host; a log made for one host, where a page builds one, carries the same counts by the
-  same rule, or one device would change at a host what two must change in the identity's log.
-  It is conceded, as is a contact's holding the keys that signed.
+- A holder of the log reads one value of the counts in this version, whether the acts that
+  change the identity need one device or two, and the event at which it changed, and so that the
+  person had more than one device and a recovery authority when it went to two, and whether they
+  have lowered it since. Each host that holds the log is shown that, alike at every host; a log
+  made for one host, where a page builds one, carries the same counts by the same rule, or one
+  device would change at a host what two must change in the identity's log. It is conceded, as
+  is a contact's holding the keys that signed.
 - A signature made before a change of the devices and checked after it is refused, whoever made
   it, since a holder of the roots alone cannot tell a key that still stands from one withdrawn.
   Its signer makes it again. That is so of every device event, an admission as much as a
