@@ -1120,6 +1120,53 @@ credential of one and connects to none.
 - *Not built.* The bit in an invite and in a listing, and the telling. The reference's storage
   rests on a disk or on an S3-shaped store by a setting of its host's.
 
+**A mailbox and a storage write down the least that serving needs.** What the rule above is to
+the reference's relay, this is to its mailbox and its storage. Each keeps what this page says it
+holds for a tenant, the log it admits by, its landlord's name for the tenant and its operators'
+acts, and writes down nothing else of a tenant: no address a device connected from, in any
+spelling, and nothing made from one; no line and no row for a connection, a handshake, a refusal
+or a request; nothing that says which of a tenant's devices did a thing; and in what it logs, no
+tenant's name and no key, label or digest. A storage keeps no time of a tenant's: none in a row,
+and where it rests on a disk it sets the time of each file it writes for a tenant to one value,
+the same for all; the end of a lease it holds is kept to the hour and goes with the lease. A
+mailbox keeps, of each thing that waits, the hour it arrived, since the week it may wait is
+counted from that, and of a try it must make again after a restart the time of the next, which
+goes with its row; no other time of a tenant's. An operator's act is kept with its day. A count
+is kept for all tenants together and by the day, and the meter holds what a tenant keeps now and
+no earlier value. When a tenant is dropped, everything of theirs goes at once, their name in the
+record of acts with it, which keeps that a drop was made and its day; and a row deleted is
+overwritten, and stays in no free page and no journal. A mailbox drops a tenant who has handed
+it no hour for thirty days, since what it held for them is still with its senders and no door of
+theirs is held past the week already handed; a storage drops nobody unasked, since that would be
+a loss. Nor is a storage left on one device's word where leaving would be a loss: a device
+refuses to leave a storage that holds the only whole copy of one of its person's drives, and
+offers the move first. The person may override the refusal by an act that names what will be
+destroyed, signed at the count an act that changes the identity takes, which is two of their
+devices, or one device and a recovery authority; one device alone cannot. What is to hold this
+is a conformance run over each program, after it has enrolled two tenants, admitted and removed
+a device, carried in both directions, answered a listing at an unlock, kept a recovery copy and
+answered a claim, answered an operator's read and set, refused a stranger and dropped one
+tenant: its state directory, its database with its journals, the times of its files and
+everything it wrote at the most talkative level it ships with, read whole afterwards, hold no
+address a device of the run connected from; no 32-byte value the run made in any line, as hex,
+as base64 or as a `did:key`; no column that is not on the list the run carries, and no time
+finer than that list gives its column; and nothing the dropped tenant's state held, in any row,
+page, journal, file or name, while the other tenant's is whole. The same run made with twice the
+connections writes the same number of lines. Principle VII stays labelled, held by review.
+
+What this rule holds, and what it does not. As the relay's, it is a rule for the reference's
+programs: it says what a program writes, as that run configured it, and not what the machine it
+runs on keeps, nor the party its host rents from, at whose store the times of objects are that
+party's. A host that runs other software, turns on a record of its own, or copies its disk,
+keeps what it chooses, so no row and no claim of this page rests on this rule, and the
+concessions page's last row stands of every host. What a reference program still holds that
+composes at that one host: the order in which its tenants were enrolled; at a storage, how many
+packs a tenant keeps and that the number rose, though not when; at a mailbox, the hour of each
+arrival for as long as it waits; and an operator's acts by day. None of it is common to two
+hosts. Not built: the rule, in either program, and the run; the refusal to leave a storage and
+its override, which wait on the count the identity's log is to hold for such an act and RFC 0005
+does not yet state.
+
 **A mailbox and a storage are each reached at the relay they stand at, and by no other path.**
 Each stands at the relay its operator told it, and its line names that relay by key and
 addresses. A mailbox holds a door there for each key to ask that a tenant's device handed it,
@@ -1598,7 +1645,9 @@ and tells only what the lines show.
 Of every relay a person rents, and of every mailbox and storage, they are told, at adding or
 enrolling it, that whoever runs it may keep whatever it is shown for as long as they choose,
 that nothing it sends says what it kept, and that leaving it takes back nothing it was shown;
-and again when they leave one.
+and again when they leave one. Of a mailbox they are told too, at enrolling it, after how many
+days with no hour handed it a reference mailbox drops them, and that what they lose then is
+their place there and nothing that was sent to them.
 
 Of any mailbox a person is told, at enrolling it, that its host is shown when each of their
 devices comes on and, within the hour, when it goes off, and when something arrives for them,
@@ -1622,12 +1671,14 @@ Before the last drive leaves a storage, before a drive is set device-only and be
 is left, what ends with it: that the devices then hold the only copies and meet only while two
 of them are on, unlocked and on one network; that a phrase then recovers nothing, where no
 storage keeps the recovery copy; and which device, by name, keeps each such drive whole (RFC
-0002). At pairing, where an hour already handed has no spare place left for the new contact,
-each of the two is told by their own device that what the contact sends while every device of
-the person's is off will wait with the contact, and until when. A member of a channel who was
-never paired with has no pairing to be told at: one who joins a channel is told the same at
-joining, by their own device, of the members they never paired with, and `status` says of each
-channel until when its copies from such members are not held at the mailbox.
+0002). Where the storage to be left holds the only whole copy of a drive, they are told that the
+device refuses, that the move is offered first, and what an override takes and will destroy. At
+pairing, where an hour already handed has no spare place left for the new contact, each of the
+two is told by their own device that what the contact sends while every device of the person's
+is off will wait with the contact, and until when. A member of a channel who was never paired
+with has no pairing to be told at: one who joins a channel is told the same at joining, by their
+own device, of the members they never paired with, and `status` says of each channel until when
+its copies from such members are not held at the mailbox.
 
 What they can do is named with the command that does it. Asking no one: stand at a relay someone
 other than the mailbox's operator runs, and remove this one; run a relay and stand at it; put a
@@ -2150,7 +2201,8 @@ reached when this page was written, the entry says so and asserts nothing.
   storage's line read only inside an unlock; a drive's change told by a note at the person's own
   door, tried again until the mailbox has it, and the listing read at each storage at each
   coming to stand inside an unlock and at each unlock; what a host says of its disks told at
-  `drive enrol` and in `status`; the warning before the last drive leaves a storage; the relays
+  `drive enrol` and in `status`; the warning before the last drive leaves a storage, and the
+  refusal to leave one that holds the only whole copy of a drive, with its override; the relays
   a device stands at handed to a mailbox that stands elsewhere; nothing unsent handed to a
   mailbox or a storage, and a message no device has handed on shown as waiting; what the person
   is told. Done when it includes a run at a relay that records everything it is shown and is
@@ -2199,7 +2251,8 @@ reached when this page was written, the entry says so and asserts nothing.
   each relay its tenant handed it; its tenants' doors held as a set for each hour, with no order
   and nothing kept between hours; nothing of a tenant's delivered, and no device dialled. The
   storage: a door for each device of a tenant's; no label of a tenant's, no key to ask and no
-  relay handed it; no open made, and no relay asked to carry.
+  relay handed it; no open made, and no relay asked to carry. Each writes down the least that
+  serving needs, by its rule above. Done when the conformance run over each passes.
 - `kotton-cli`: `host relay add|remove`, a line that prints each address of a relay, `contact
   pair` shows the relay beside the code, `contact join --relay`, `device direct`, and `status`
   names each relay, what is held there, which relay said what of which far relay and since when,
