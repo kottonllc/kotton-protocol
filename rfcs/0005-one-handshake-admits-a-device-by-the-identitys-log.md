@@ -254,10 +254,11 @@ event, which changes the counts and nothing else. A form event, below, is held t
 event's count. The counts an event's digest covers are those in force for the events after it.
 In this form a count is one or two, and the three are one number: each lets a device add a
 signer or change what the others need, so the lowest of them would be the count for all. A
-holder refuses an event that carries any other value, zero among them, or in which the three
-differ, an inception as any other. The three bytes stay, and a later form can widen any of them.
-This form has no kind of event that changes nothing and that one device signs where the others
-take two; a later form adds one, with its count, if it is wanted.
+holder refuses an event of form 1 that carries any other value, zero among them, or whose three
+counts differ, an inception as any other, and a vector holds an event with unequal counts,
+refused. The three bytes stay, and a later form can widen any of them. This form has no kind of
+event that changes nothing and that one device signs where the others take two; a later form
+adds one, with its count, if it is wanted.
 
 An event that is neither an inception nor a recovery rotation is valid when it carries the
 signatures of as many signers as the count in force for its kind, which is the count the event
@@ -330,19 +331,23 @@ on. No device raises a count on the strength of words not yet saved or discarded
 person does not hold them.
 
 A person may lower a count, by a count event, which at two takes two devices or one and the
-phrase, and nothing raises it again but the person. What a person is told: `status` says the
-count in force, one or two; a count of one after the words were saved is said to be the weaker
-choice, there and where it is set, with what it gives up, which is that one device in another's
-hands acts for the identity in everything; where the words are not yet saved or were discarded
-the counts are at one, and `status` says so with what that state is; and where the counts are at
-two and one device stands, `status` says what that device does not do without the phrase: admit
-or withdraw a device, add or replace a recovery method, change a count or raise the form. A
-person at two who has one device and has lost their words changes nothing of their identity
-again, and is told so before they save: what is left to them is the device they have, for as
-long as they have it, and a new identity after. These are what a device writes and tells, and
-not what a holder checks: a holder checks the count in force, and cannot tell how many devices
-stand. The numbers a device writes are this version's defaults and change with a new version.
-The values a holder takes, and which kinds are counted alike, change with a later form.
+phrase, and nothing raises it again but the person. Going back to two is done by a recovery
+rotation and not by a count event: an event written while the count stood at one can be parted
+from by the key that signed it until a rotation lies above it, so a device raises the count by
+the rotation that also retires those events, from the phrase as typed, and the person is told
+why. What a person is told: `status` says the count in force, one or two; a count of one after
+the words were saved is said to be the weaker choice, there and where it is set, with what it
+gives up, which is that one device in another's hands acts for the identity in everything; where
+the words are not yet saved or were discarded the counts are at one, and `status` says so with
+what that state is; and where the counts are at two and one device stands, `status` says what
+that device does not do without the phrase: admit or withdraw a device, add or replace a
+recovery method, change a count or raise the form. A person at two who has one device and has
+lost their words changes nothing of their identity again, and is told so before they save: what
+is left to them is the device they have, for as long as they have it, and a new identity after.
+These are what a device writes and tells, and not what a holder checks: a holder checks the
+count in force, and cannot tell how many devices stand. The numbers a device writes are this
+version's defaults and change with a new version. The values a holder takes, and which kinds are
+counted alike, change with a later form.
 
 **An inception commits a phrase's authority, always.** That is the form's rule and no default: a
 device that makes an identity makes the words of its recovery phrase with it and commits their
@@ -362,10 +367,13 @@ signed from the words as typed, after the deletion, and from nothing the device 
 signed then is the recovery rotation that saving makes, above: it commits the phrase's next
 rung, names the devices that stand and writes the counts as two, and it stands over every event
 one key signed before it, the inception's first device among them. Every holder reads a recovery
-at that event, and so that the words were saved by then. Where a person has set no passphrase on
-the device there is nothing to seal them under: the words are shown at once and are not kept.
-The recovery copy a drive keeps never holds them, and where several people use one device each
-person's words are in their own copy.
+at that event, and so that the words were saved by then. Saving is complete when that rotation
+is written, and not before. A device that has deleted the words and has not yet written the
+rotation is in neither state: it says so, asks for the words again, signs from them as typed,
+and raises no count and calls nothing saved until the rotation is written. Where a person has
+set no passphrase on the device there is nothing to seal them under: the words are shown at once
+and are not kept. The recovery copy a drive keeps never holds them, and where several people use
+one device each person's words are in their own copy.
 
 While the words rest on a device, that device, unlocked, is the identity. Whoever holds it so
 holds an authority that lies beneath every parting, and nothing later takes that from them: not
@@ -475,11 +483,16 @@ before it is designed.
 **What the first release needs of the pair.** Three things, written here so that none is
 assumed: an implementation of SLH-DSA-SHA2-256s that has been audited; the standard's own test
 vectors passing in the reference; and review of this page's use of it from outside, before the
-tag. If any of the three is not met by the tag, this page is amended before the tag and says so:
-the first release then names, in place of kind 1, a phrase's authority whose kept key is an
-Ed25519 key alone, an inception commits that, and the pair arrives with a later version as a
-kind a person moves to by replacing their words, above. Such an identity's first authority stays
-what it was for a parting beneath that rotation, and its person is told so.
+tag. If any of the three is not met when the tag is due, nothing follows of itself: the
+maintainer decides then between two things, and this page is amended before the tag to say
+which. One is to hold the tag until all three are met. The other is to change the kind: kind 1
+is then a phrase's authority whose kept key is an Ed25519 key alone, so that an inception still
+commits kind 1, and the pair takes a later number and arrives with a later version as a kind a
+person moves to by replacing their words, above. What that second choice costs is for good, and
+is the one thing here that no later version repairs: for an identity made so, a holder that has
+never held its log has no anchor that rests on the hash from that identity's first rotation on,
+since that rotation shows an Ed25519 kept key beneath everything after, and moving to the pair
+later does not give such a holder one. Its person is told so.
 
 A phrase makes its keys by one rule, which is its kind's for good. A phrase is 24 words by
 BIP-39, which carry 256 bits, and no shorter phrase is one. It gives 32 bytes, the first 32 of
@@ -489,14 +502,14 @@ rung, four bytes, most significant first, the first rung being 0: under `kotton-
 32 bytes that are the seed of the shown Ed25519 key; under `kotton-phrase-kept-ed25519`, 32
 bytes that are the seed of the kept pair's Ed25519 key; under `kotton-phrase-kept-slh-dsa`, 96
 bytes that are, in order, the three 32-byte values FIPS 205's key generation takes, the secret
-seed, the secret PRF key and the public seed; that these three are its whole input is to be
-confirmed against the standard when the vectors are made. So no key a phrase has shown, and no
-key it kept and has used, yields another or the phrase, and the vectors hold a phrase to its
-keys and its leaf. An authority beside a device is carried with its kind, the key it shows, the
-digest of the key it keeps and the path that shows its leaf under the commitment of the event
-before. An authority of any kind counts as the one signer that is no device. An authority that a
-host holds for a person is no kind here; a page that adds one shows it to the person as the
-weaker choice and names the host as a party to their identity.
+seed, the secret PRF key and the public seed, which are the whole of what it takes; the vectors
+hold it. So no key a phrase has shown, and no key it kept and has used, yields another or the
+phrase, and the vectors hold a phrase to its keys and its leaf. An authority beside a device is
+carried with its kind, the key it shows, the digest of the key it keeps and the path that shows
+its leaf under the commitment of the event before. An authority of any kind counts as the one
+signer that is no device. An authority that a host holds for a person is no kind here; a page
+that adds one shows it to the person as the weaker choice and names the host as a party to their
+identity.
 
 **The kinds of key, of authority and of event, and the ways a signer is shown, are open lists.**
 Each is one byte, with 255 kept back as it is for a form, and a number once given is given to
@@ -1018,10 +1031,12 @@ made there by a device that holds the withdrawal.
   it, for an act most people make once or twice. A guardians' authority has no kind until their
   page names one.
 - A holder that is shown two chains keeps both and tells its person, a drive through the devices
-  it admits, and goes no further. That is all the first release has in place of a witness: it
-  shows a person a second chain only at a holder their own devices reach, and two holders that
-  are never shown each other's chain do not learn that they differ. A device that holds only a
-  phrase still takes one drive's word for the event its rotation extends.
+  it admits, and goes no further. Where two rotations of the same standing are held by two
+  people, a drive tells the devices of the chain it took, and the other person learns of it by
+  being refused. That is all the first release has in place of a witness: it shows a person a
+  second chain only at a holder their own devices reach, and two holders that are never shown
+  each other's chain do not learn that they differ. A device that holds only a phrase still
+  takes one drive's word for the event its rotation extends.
 - A writer can carry a signers' root that the devices do not make. Every holder still reads the
   same signers from it, and a drive or a device reads no device from the event until a recovery
   rotation names the devices anew; a later device event does not restore it, since its own root
