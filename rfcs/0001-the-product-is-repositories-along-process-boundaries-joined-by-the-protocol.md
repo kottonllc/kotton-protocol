@@ -11,9 +11,10 @@ The system that makes that true is several processes, each holding exactly the a
 on, talking over channels. A daemon holds a person's keys and store. A compositor owns the
 display and draws the prompts an app must never draw. A sandbox host runs apps and holds no
 keys. A storage keeps sealed packs it cannot open. A mailbox holds what is sent to a person,
-sealed, until a device of theirs collects it, and keeps nothing else. A relay carries circuits
-and holds no inbox. A gateway is the door the network knocks on and can reach no local-tier
-verb. Each is a trust level, and the boundaries between them are where the design lives.
+sealed, until a device of theirs collects it, keeps no drive and is handed nothing of one. A
+relay carries circuits and holds no inbox. A gateway is the door the network knocks on and can
+reach no local-tier verb. Each is a trust level, and the boundaries between them are where the
+design lives.
 
 A boundary between processes is a contract: what one may ask of another, what crosses with the
 request, what each side must verify, and what the answer means. That contract is the protocol,
@@ -57,14 +58,14 @@ crates that are the system's insides, not the contract, and stay in one workspac
 binary held to the crates it may link.
 
 A repository is cut from the tree that holds its code. `kotton` holds the code of the contract's
-crates, the client library, the CLI, the relay, the mailbox and the storage, with the system's;
-there the mailbox and the storage are one program today, `kvaultd`, and the two programs are not
-built; in which the sandbox host is not yet a process of its own; `kotton-dist` holds the
-distribution's; the reference tree, `kotton-ahead`, holds the rest. Until a part is cut,
-`kotton`'s tree is laid out as the table above: a top-level directory for each part that is cut,
-and the system's directories, each named in the table's row it belongs to, and a check in
-`kotton`'s gate that holds each directory to what that part may link. An edge the table does not
-allow is on that directory's owed list, by name, or the check fails. Each list is printed on
+crates, the client library, the CLI, the relay, the mailbox and the storage, with the system's,
+in which the sandbox host is not yet a process of its own; `kotton-dist` holds the
+distribution's; the reference tree, `kotton-ahead`, holds the rest. In `kotton` the mailbox and
+the storage are one program today, `kvaultd`, and the two programs are not built. Until a part
+is cut, `kotton`'s tree is laid out as the table above: a top-level directory for each part that
+is cut, and the system's directories, each named in the table's row it belongs to, and a check
+in `kotton`'s gate that holds each directory to what that part may link. An edge the table does
+not allow is on that directory's owed list, by name, or the check fails. Each list is printed on
 every run, and the check refuses a list that grew, but for one that grew because an RFC narrowed
 its row.
 
