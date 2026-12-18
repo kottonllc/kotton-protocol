@@ -355,12 +355,13 @@ because one device alone never changes an identity whose counts stand at two, in
 hands or in another's, and a rule that one device could lift would hold nothing against a device
 that was taken. Two things stand before it.
 
-A warning. This page's rule throughout is that a choice weaker than the default is shown to its
-person as weaker, and saving the words while one device stands is such a moment, since it is
-then that a single loss becomes one nothing undoes. So before the rotation that saving makes is
-written for an identity with one device, the device shows a warning, and writes nothing until
-its person has acknowledged it; a device that cannot show it does not save. It is shown each
-time, and no setting turns it off. What it says is fixed in meaning and not in words; suggested:
+A warning. It is owed because the act opens a state that nothing undoes, and not because the act
+is a weaker choice: saving the words is the stronger one. It is shown wherever one device comes
+to stand at counts of two, which is three acts: saving the words while one device stands, a
+withdrawal that leaves one device, and a recovery onto one. Before the event that does any of
+these is written, the device shows the warning and writes nothing until its person has
+acknowledged it; a device that cannot show it does not write the event. It is shown each time,
+and no setting turns it off. What it says is fixed in meaning and not in words; suggested:
 "After this, any change to your identity takes this device and these words together. If you lose
 the words while this is your only device, you will never be able to add a device or set new
 words. Add a second device, or check your words now and then with `identity recovery check`."
@@ -370,18 +371,23 @@ are the words the log commits, and it answers match or no match and nothing else
 is wrong, not how near, and not which rung. The device makes the keys the typed words give, by
 the rule below, for each rung up to one past the number of recovery rotations its log holds,
 makes the leaf of each, and looks for it under the commitment of the latest event it holds. It
+makes every rung before it answers, whichever matched, so how long it took says nothing. It
 writes no event and no state, sends nothing off the device, keeps no count of tries, and holds
 the words and what it made from them no longer than the call. It runs only while its person's
 unlock is open. It tells its person nothing that a holder of their log could not work out
 without it, since the leaf, the key an authority shows and the digest of the key it keeps are in
-the log every holder has, and what stands between a guess and a match is the 256 bits of a
-phrase, with or without this verb. A match says the paper is right today; it does not bring back
-words that are lost.
+the log every holder has, and what stands between a guess and a match, with or without this
+verb, is the 256 bits of a phrase for one who has seen none of its words, and for one who has
+seen part of them the part they lack, here as against any copy of the log. A match says the
+paper is right today; it does not bring back words that are lost.
 
-A rescue by waiting, in which one device's request stands unless it is answered within a period,
-is not designed and is left to a later version. That saving writes two whatever stands is what a
-device does in this version and changes with a new version; a person already in this state stays
-in it.
+Two things are kept apart here. That saving writes two whatever stands is what a device does in
+this version, and it changes with a new version. A rescue by waiting, in which one device's
+request stands unless it is answered within a period, is another matter and is not designed: it
+would have every holder take, after a period, an event one device signed where the counts ask
+two, which is a rule holders apply alike and puts a duration into what a holder checks, where
+this form holds none. So it arrives with a later form, if it is designed, and not with a
+version. A person already in this state stays in it either way.
 
 **An inception commits a phrase's authority, always.** That is the form's rule and no default: a
 device that makes an identity makes the words of its recovery phrase with it and commits their
@@ -1197,7 +1203,8 @@ made there by a device that holds the withdrawal.
   each means, and a second chain where one was shown; the making of an identity says what words
   not yet saved are, `device rm` says what a withdrawal does not retire where the words were
   discarded, `identity recovery replace` replaces the words either way and says what each
-  leaves, `identity recovery check` says whether typed words match and keeps nothing, saving the
-  words on a single device shows its warning and waits for it to be acknowledged, and each verb
-  that two must sign says who must sign before it asks.
+  leaves, `identity recovery check` says whether typed words match and keeps nothing, an act
+  that leaves one device at counts of two, saving the words there, a withdrawal or a recovery,
+  shows its warning and waits for it to be acknowledged, and each verb that two must sign says
+  who must sign before it asks.
 - `kotton-relay`, `kotton-gateway`, `kotton-portal`, `kotton-dist`: nothing.

@@ -73,18 +73,19 @@ phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · 
 back; until they are and they match, the device keeps the words sealed and says the phrase is
 not yet saved, which is the weaker state, and from then it keeps none and never shows them
 again; or discard them unseen, for good; typing them back writes a recovery rotation, after
-which a change to the identity takes two devices or one and the phrase, and where one device
-stands a warning of what losing the words then means is shown and acknowledged first; an earlier
-phrase stays able to recover until a rotation retires it) · `recovery replace` (new words in
-place of the old: with the old words, by one rotation; without them, by as many devices as the
-identity's count asks, which leaves the old words able to recover in whoever's hands they are,
-RFC 0005) · `recovery check` (type the words and learn whether they are the ones the log
-commits: match or no match and nothing more, with nothing written, nothing sent off the device
-and the words not kept past the call, RFC 0005) · `rotate` (new keys under the same identity,
-from a phrase; the other phrases are retired by it, but for one committed before the phrase it
-is from, which still stands against it in its holder's hands, RFC 0005) · `recover` (take an
-identity back on a new machine) · `session list|end` (the sessions the daemon holds for this
-identity, and ending one; follows the first release) · `rm` · `whoami`. `id` is the short form.
+which a change to the identity takes two devices or one and the phrase, and where that leaves
+one device needing the phrase, as a withdrawal or a recovery onto one device also does, a
+warning of what losing the words then means is shown and acknowledged first; an earlier phrase
+stays able to recover until a rotation retires it) · `recovery replace` (new words in place of
+the old: with the old words, by one rotation; without them, by as many devices as the identity's
+count asks, which leaves the old words able to recover in whoever's hands they are, RFC 0005) ·
+`recovery check` (type the words and learn whether they are the ones the log commits: match or
+no match and nothing more, with nothing written, nothing sent off the device and the words not
+kept past the call, RFC 0005) · `rotate` (new keys under the same identity, from a phrase; the
+other phrases are retired by it, but for one committed before the phrase it is from, which still
+stands against it in its holder's hands, RFC 0005) · `recover` (take an identity back on a new
+machine) · `session list|end` (the sessions the daemon holds for this identity, and ending one;
+follows the first release) · `rm` · `whoami`. `id` is the short form.
 
 **Devices.** `device add` (pair another device by the six digits) · `join <name> <code>` (the
 other side) · `list` (with last seen and the drives each keeps whole) · `show` · `rename` · `rm
