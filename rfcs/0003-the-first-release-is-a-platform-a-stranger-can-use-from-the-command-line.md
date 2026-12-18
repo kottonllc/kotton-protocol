@@ -364,8 +364,8 @@ meaning this RFC gives it, and each line of the Decision that names one says so 
   it; the keychain and the access log as record schemas.
 - `kotton-dist`: the nine lines and the guide, rewritten to the tree; the PowerShell installer;
   `v0.1.0` itself.
-- `kotton-vault` and `kotton-relay` when cut, and the Cloudflare adapter when written; the
-  adapter waits on the RFC that RFC 0001 reserves for what a storage needs to know, since "a
-  storage is its verbs over a transport and a store" is that RFC's to settle, and stated here as
-  the rule the adapter is held to.
+- `kotton-mailbox`, `kotton-storage` and `kotton-relay` when cut, and the Cloudflare adapter
+  when written; the adapter waits on the RFC that RFC 0001 reserves for what a storage needs to
+  know, since "a storage is its verbs over a transport and a store" is that RFC's to settle, and
+  stated here as the rule the adapter is held to.
 - RFC 0002, edited in place (no tag exists): the per-device choice is set with `pin`.

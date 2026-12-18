@@ -174,7 +174,7 @@ here the keeper of record is the person's own device, not the service. Two more 
 are not exits: a drive may be exported whole, sealed, to another drive or a disk, which needs
 the landlord to be serving; and a person may have several drives, which are as full as something
 filled them. The first release has the default, the telling and the collecting verb; the export
-is the drive's verbs' when `kotton-vault` is cut.
+is the drive's verbs' when `kotton-storage` is cut.
 
 **The types.** A claim is one record per device and drive, in that drive: the device, by the
 identifier of the key it presents, and the drive it is about, and nothing else; that it exists
@@ -192,8 +192,8 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   with no reachable drive has those and nothing else, as every drive a person has used behaves.
 - A drive orders what it receives; devices that hold the key resolve what the order means. A
   drive that cannot read a pack cannot merge it. What a drive retains of older versions is the
-  drive's verbs' question, when `kotton-vault` is cut, and with it whether a storage lets go of
-  older versions on one device's asking or by the rule RFC 0007 gives a removal.
+  drive's verbs' question, when `kotton-storage` is cut, and with it whether a storage lets go
+  of older versions on one device's asking or by the rule RFC 0007 gives a removal.
 - A second device joins by being paired; it sees every drive on demand, and is told which to
   keep whole. The first-release page's line for a second device says that, and `enrol` stops
   asking whether to keep things on a storage: a storage is where things are kept.
@@ -262,6 +262,6 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   check, or in a patch after it, since each is a new request.
 - `kotton-compositor`: the transfer's prompt, where a device has one. `kotton-desktop`: the
   pin settings and the collecting verb as a surface, one desktop among any.
-- `kotton-relay` and `kotton-vault` when cut.
+- `kotton-relay`, `kotton-storage` and `kotton-mailbox` when cut.
 - `design/processes.md` and `design/threat-model.md` here describe the system as it is and are
   corrected in the pull request that changes it.
