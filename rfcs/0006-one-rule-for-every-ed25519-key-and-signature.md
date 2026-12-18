@@ -169,13 +169,13 @@ can part them.
   certificate holding a device's durable key, and a signature under that key over the
   handshake's transcript, go from the listener to whoever connects and from the one who dials to
   the listener it accepted, inside TLS's encryption, so one on the path between sees neither.
-  The rows of `design/threat-model.md` this touches are a vault's landlord's, which already
-  holds the keys of the devices it was told of and is the side such a signature is shown to, and
-  a relay's operator's, which carries such a handshake with its certificates encrypted and
-  learns no durable identity from it; both read as they did. That model has no row for one who
-  connects to a listener, and this repository owes it. RFC 0005's handshake, which signs nothing
-  and shows no key to one who does not hold the responder's, is what ends this, and nothing here
-  delays it.
+  The rows of `design/threat-model.md` this touches are those of a mailbox's landlord and a
+  storage's, each of which already holds the keys of the devices it was told of and is the side
+  such a signature is shown to, and a relay's operator's, which carries such a handshake with
+  its certificates encrypted and learns no durable identity from it; both read as they did. That
+  model has no row for one who connects to a listener, and this repository owes it. RFC 0005's
+  handshake, which signs nothing and shows no key to one who does not hold the responder's, is
+  what ends this, and nothing here delays it.
 - RFC 0005's exchange is untouched: a side still closes on an exchange that yields all zeros.
 - Left open: whether a later suite replaces Ed25519, which this page neither helps nor hinders.
 
