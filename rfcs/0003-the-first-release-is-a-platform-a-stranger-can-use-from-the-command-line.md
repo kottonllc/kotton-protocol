@@ -72,23 +72,27 @@ phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · 
 `mailbox [--to <mailbox>]` (where what is sent to this person waits while their devices sleep,
 and moving it to another, which needs nothing from the host that is left and says until when
 that host can still answer for this person; RFC 0007) · `recovery` (show the recovery phrase, 24
-words, with the storage's line, which may be that of a storage kept for the recovery copy alone,
-and ask for the words typed back; until they are and they match, the device keeps the words
-sealed and says the phrase is not yet saved, which is the weaker state, and from then it keeps
-none and never shows them again; or discard them unseen, for good; typing them back writes a
-recovery rotation, after which a change to the identity takes two devices or one and the phrase,
-and where that leaves one device needing the phrase, as a withdrawal or a recovery onto one
-device also does, a warning of what losing the words then means is shown and acknowledged first;
-an earlier phrase stays able to recover until a rotation retires it) · `recovery replace` (new
-words in place of the old: with the old words, by one rotation; without them, by as many devices
-as the identity's count asks, which leaves the old words able to recover in whoever's hands they
-are, RFC 0005) · `recovery check` (type the words and learn whether they are the ones the log
-commits: match or no match and nothing more, with nothing written, nothing sent off the device
-and the words not kept past the call, RFC 0005) · `rotate` (new keys under the same identity,
-from a phrase; the other phrases are retired by it, but for one committed before the phrase it
-is from, which still stands against it in its holder's hands, RFC 0005) · `recover` (take an
-identity back on a new machine) · `session list|end` (the sessions the daemon holds for this
-identity, and ending one; follows the first release) · `rm` · `whoami`. `id` is the short form.
+words, and ask for the words typed back; with the words it prints the line of each storage that
+keeps the recovery copy, which may be one kept for that copy alone, and where none keeps it, no
+line, saying that the words then recover nothing of the person's things and still count as a
+signer once saved; when the storage that keeps the copy changes, by a move or by leaving, the
+person is told that the line beside their words is no longer the one to keep; until they are and
+they match, the device keeps the words sealed and says the phrase is not yet saved, which is the
+weaker state, and from then it keeps none and never shows them again; or discard them unseen,
+for good; typing them back writes a recovery rotation, after which a change to the identity
+takes two devices or one and the phrase, and where that leaves one device needing the phrase, as
+a withdrawal or a recovery onto one device also does, a warning of what losing the words then
+means is shown and acknowledged first; an earlier phrase stays able to recover until a rotation
+retires it) · `recovery replace` (new words in place of the old: with the old words, by one
+rotation; without them, by as many devices as the identity's count asks, which leaves the old
+words able to recover in whoever's hands they are, RFC 0005) · `recovery check` (type the words
+and learn whether they are the ones the log commits: match or no match and nothing more, with
+nothing written, nothing sent off the device and the words not kept past the call, RFC 0005) ·
+`rotate` (new keys under the same identity, from a phrase; the other phrases are retired by it,
+but for one committed before the phrase it is from, which still stands against it in its
+holder's hands, RFC 0005) · `recover` (take an identity back on a new machine) · `session
+list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
+release) · `rm` · `whoami`. `id` is the short form.
 
 **Devices.** `device add` (pair another device by the six digits) · `join <name> <code>` (the
 other side) · `list` (with last seen and the drives each keeps whole) · `show` · `rename` · `rm

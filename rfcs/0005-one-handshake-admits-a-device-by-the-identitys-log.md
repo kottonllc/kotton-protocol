@@ -737,9 +737,10 @@ there once a device the drive admits has connected. A drive keeps no row for a d
 never told of one by another. A mailbox (RFC 0007) is a second kind of responder beside a drive:
 it holds what is sent to a person until a device of theirs collects it, keeps no drive, and
 admits a device by the log as a drive does, by this paragraph and by nothing else. A mailbox
-keeps no row for a device either. What it keeps from a device is the key to ask that device
-hands it for itself, which is in no log and admits to one channel, which says whether something
-waits and closes, below.
+keeps no row for a device either. It answers no recovery claim: it closes on an answer of kind 2
+as on any kind it does not serve, and so says to no one it has not admitted whether it holds an
+identity. What it keeps from a device is the key to ask that device hands it for itself, which
+is in no log and admits to one channel, which says whether something waits and closes, below.
 
 A responder is checked by what the initiator already holds for it. A drive is the key the device
 enrolled its storage under, or the key on the line printed beside a recovery phrase, which is

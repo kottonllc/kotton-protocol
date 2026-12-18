@@ -1055,16 +1055,19 @@ has no sealed copy anywhere, and so nothing a phrase recovers from (RFC 0005), u
 a storage for the recovery copy alone (RFC 0002): a new device of theirs learns the mailbox from
 another of their devices, and where none is left and no copy is kept the person enrols a mailbox
 again. Each of the two admits a device by the identity's log, as RFC 0005 has it, so each holds
-the identity's keys and the same list of the person's devices, and no other value in common with
-the other. Where a person puts the two with two hosts, those hosts can tell that they serve one
-person; that is conceded, in the row for a host. An identity of its own at each host is decided
-for the first release and is not on this page: it multiplies the keys a device holds and the
-steps to add, remove and recover a device, and what it is waits on RFC 0005's words. Until
-they land, this page is written for a host that admits by the one identity.
-A mailbox or a storage uses the identity it admits by, and the log under it,
-to admit a device, to make the doors this page names and, a storage, to answer a claim (RFC
-0005), and for nothing else: it looks nothing up by either and hands neither to any other party.
-So an identity made for one host is admitted there as any is, with no change at the host.
+what a holder of the log holds: the identity's identifier, each device's key, the counts, the
+form and the key each recovery authority shows. The two hold no other value in common. Where a
+person puts the two with two hosts, those hosts can tell that they serve one person; that is
+conceded, in the row for a host. An identity of its own at each host is decided for the first
+release and is designed on no page: it multiplies the keys a device holds and the steps to add,
+remove and recover a device, and it is owed by a page of its own. RFC 0005 states the one rule
+such a log must keep, that it carries the same counts by the same rule as the identity's. Until
+that page is written, this page is written for a host that admits by the one identity. A mailbox
+or a storage uses the identity it admits by, and the log under it, to admit a device, to make
+the doors this page names and, a storage, to answer a claim (RFC 0005), and for nothing else: it
+looks nothing up by either and hands neither to any other party. So an identity made for one
+host is admitted there as any is, with no change at the host, and a host enrolled today is not
+left behind by it.
 
 - *Why three.* It is the standard shape: a front door that holds connections and passes small
   frames, a mailbox behind it that holds what arrived for a device that was away, and storage
@@ -1142,20 +1145,27 @@ a loss. Nor is a storage left on one device's word where leaving would be a loss
 refuses to leave a storage that holds the only whole copy of one of its person's drives, and
 offers the move first. The person may override the refusal by an act that names what will be
 destroyed, signed by as many as the count in force in their log asks of an act that changes the
-identity (RFC 0005). Where the counts stand at two, that is two of their devices, or one device
-and the phrase, and one device alone cannot; a device that signs second is shown, in words, what
-will be destroyed. Where the counts stand at one, one device acts for the identity in this as in
-everything, and the person is told so before it does. What is to hold this is a conformance run
-over each program, after it has enrolled two tenants, admitted and removed a device, carried in
-both directions, answered a listing at an unlock, kept a recovery copy and answered a claim,
-answered an operator's read and set, refused a stranger and dropped one tenant: its state
-directory, its database with its journals, the times of its files and everything it wrote at the
-most talkative level it ships with, read whole afterwards, hold no address a device of the run
-connected from; no 32-byte value the run made in any line, as hex, as base64 or as a `did:key`;
-no column that is not on the list the run carries, and no time finer than that list gives its
-column; and nothing the dropped tenant's state held, in any row, page, journal, file or name,
-while the other tenant's is whole. The same run made with twice the connections writes the same
-number of lines. Principle VII stays labelled, held by review.
+identity (RFC 0005). The storage is the party that holds this. At a tenant's asking it removes a
+drive of theirs, or the tenant, only on such an act, which it checks against the count in force
+in the log it already holds; the check hands it no key and shows it nothing it was not shown,
+and an ask that carries too few signatures is refused by the storage, whatever device made it.
+The act is no event of the log. It is a signature under a tag of its own (RFC 0010) by keys the
+log admits, shown to the one storage it is addressed to and to the person's own devices, so no
+other holder of the log is shown that a drive was destroyed, and it adds nothing to what the
+first release fixes (`design/fixed.md`). Where the counts stand at two, that is two of their
+devices, or one device and the phrase, and one device alone cannot; a device that signs second
+is shown, in words, what will be destroyed. Where the counts stand at one, one device acts for
+the identity in this as in everything, and the person is told so before it does. What is to hold
+this is a conformance run over each program, after it has enrolled two tenants, admitted and
+removed a device, carried in both directions, answered a listing at an unlock, kept a recovery
+copy and answered a claim, answered an operator's read and set, refused a stranger and dropped
+one tenant: its state directory, its database with its journals, the times of its files and
+everything it wrote at the most talkative level it ships with, read whole afterwards, hold no
+address a device of the run connected from; no 32-byte value the run made in any line, as hex,
+as base64 or as a `did:key`; no column that is not on the list the run carries, and no time
+finer than that list gives its column; and nothing the dropped tenant's state held, in any row,
+page, journal, file or name, while the other tenant's is whole. The same run made with twice the
+connections writes the same number of lines. Principle VII stays labelled, held by review.
 
 What this rule holds, and what it does not. As the relay's, it is a rule for the reference's
 programs: it says what a program writes, as that run configured it, and not what the machine it
@@ -1168,8 +1178,8 @@ packs a tenant keeps and that the number rose, though not when; at a mailbox, th
 arrival for as long as it waits; and an operator's acts by day. None of it is common to two
 hosts. Not built: the rule, in either program, and the run; the refusal to leave a storage and
 its override, which wait on the counts RFC 0005 gives the identity's log, themselves not built.
-Not designed: the form the override's act takes, and whether it is an event of the log; if it
-is, the change that makes it so adds it to what the first release fixes (`design/fixed.md`).
+Not designed: the bytes the act covers and its tag, which RFC 0010 gains in the change that
+builds it. Not built: the storage's check of the act.
 
 **A mailbox and a storage are each reached at the relay they stand at, and by no other path.**
 Each stands at the relay its operator told it, and its line names that relay by key and
@@ -1676,13 +1686,15 @@ is left, what ends with it: that the devices then hold the only copies and meet 
 of them are on, unlocked and on one network; that a phrase then recovers nothing, where no
 storage keeps the recovery copy; and which device, by name, keeps each such drive whole (RFC
 0002). Where the storage to be left holds the only whole copy of a drive, they are told that the
-device refuses, that the move is offered first, and what an override takes and will destroy. At
-pairing, where an hour already handed has no spare place left for the new contact, each of the
-two is told by their own device that what the contact sends while every device of the person's
-is off will wait with the contact, and until when. A member of a channel who was never paired
-with has no pairing to be told at: one who joins a channel is told the same at joining, by their
-own device, of the members they never paired with, and `status` says of each channel until when
-its copies from such members are not held at the mailbox.
+device refuses, that the move is offered first, and what an override takes and will destroy.
+Where the storage left or moved from kept the recovery copy, they are told that the line beside
+their words is no longer the one to keep, and which is, or that none is (RFC 0003). At pairing,
+where an hour already handed has no spare place left for the new contact, each of the two is
+told by their own device that what the contact sends while every device of the person's is off
+will wait with the contact, and until when. A member of a channel who was never paired with has
+no pairing to be told at: one who joins a channel is told the same at joining, by their own
+device, of the members they never paired with, and `status` says of each channel until when its
+copies from such members are not held at the mailbox.
 
 What they can do is named with the command that does it. Asking no one: stand at a relay someone
 other than the mailbox's operator runs, and remove this one; run a relay and stand at it; put a
@@ -1999,27 +2011,27 @@ answer this page gives is a relay a few people share, run by one of them.
   relay that keeps no row for a caller has nothing to count by; a key to ask that is made again
   at each carry, and a mailbox that says how often one asked; an identity of its own at each
   host, so that two hosts could not tell they serve one person, which is decided for the first
-  release and waits on RFC 0005's words; a person with more than one mailbox beyond a move;
-  whether the label a device waits under
-  takes a place among a device's reservations once they keep one shape; how often a device
-  confirms its label, which is 3600 seconds here and is a value beside the golden encodings; how
-  long one channel of RFC 0005's may be kept; whether the caller's label of every open is made
-  for that open; padding and timing across relays, which the threat model names as not covered;
-  whether every ask is one length, so that a frame's length does not show the network an ask's
-  kind, an operator's among them; a label for the door for the hour that only its holder can
-  stand under; a mailbox or a storage standing at more than one relay; a reservation that
-  carries many labels on one connection; whether the tag at an open guards anything the door's
-  label does not; how a holder shows it still stands on a channel that is idle, on which a
-  device's wake rests, with the wait for an idle leg; a person's relay for each person on a
-  machine two people share; how a device that passes on a key to open is told that key was
-  replaced alone, since no stand is refused by it; whether a device moves to the later of two
-  keys a relay both reads before the earlier is refused, which wants something carried beside a
-  key and is not taken here; the resolver a carrying relay asks for a far relay's name, a party
-  that has no row yet; the bytes of the asks and answers, which the golden encodings fix;
-  whether a relay says, inside a channel's answer, the address it announces, which the signed
-  answer carried; a token of admission that cannot be linked, in place of a key shared by those
-  admitted; the same token at a mailbox and at a storage, so that what a host is paid for is not
-  set beside whose it is.
+  release, is designed on no page and is owed by a page of its own, under the one rule RFC 0005
+  states for such a log, that it carries the identity's counts; a person with more than one
+  mailbox beyond a move; whether the label a device waits under takes a place among a device's
+  reservations once they keep one shape; how often a device confirms its label, which is 3600
+  seconds here and is a value beside the golden encodings; how long one channel of RFC 0005's
+  may be kept; whether the caller's label of every open is made for that open; padding and
+  timing across relays, which the threat model names as not covered; whether every ask is one
+  length, so that a frame's length does not show the network an ask's kind, an operator's among
+  them; a label for the door for the hour that only its holder can stand under; a mailbox or a
+  storage standing at more than one relay; a reservation that carries many labels on one
+  connection; whether the tag at an open guards anything the door's label does not; how a holder
+  shows it still stands on a channel that is idle, on which a device's wake rests, with the wait
+  for an idle leg; a person's relay for each person on a machine two people share; how a device
+  that passes on a key to open is told that key was replaced alone, since no stand is refused by
+  it; whether a device moves to the later of two keys a relay both reads before the earlier is
+  refused, which wants something carried beside a key and is not taken here; the resolver a
+  carrying relay asks for a far relay's name, a party that has no row yet; the bytes of the asks
+  and answers, which the golden encodings fix; whether a relay says, inside a channel's answer,
+  the address it announces, which the signed answer carried; a token of admission that cannot be
+  linked, in place of a key shared by those admitted; the same token at a mailbox and at a
+  storage, so that what a host is paid for is not set beside whose it is.
 
 ## Prior art
 
