@@ -192,7 +192,8 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   with no reachable drive has those and nothing else, as every drive a person has used behaves.
 - A drive orders what it receives; devices that hold the key resolve what the order means. A
   drive that cannot read a pack cannot merge it. What a drive retains of older versions is the
-  drive's verbs' question, when `kotton-vault` is cut.
+  drive's verbs' question, when `kotton-vault` is cut, and with it whether a storage lets go of
+  older versions on one device's asking or by the rule RFC 0007 gives a removal.
 - A second device joins by being paired; it sees every drive on demand, and is told which to
   keep whole. The first-release page's line for a second device says that, and `enrol` stops
   asking whether to keep things on a storage: a storage is where things are kept.

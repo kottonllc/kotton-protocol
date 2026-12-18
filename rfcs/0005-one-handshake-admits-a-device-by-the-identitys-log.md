@@ -349,11 +349,13 @@ new version. The values a holder takes, and which kinds are counted alike, chang
 form.
 
 **One device, counts of two, and the words lost.** That person can no longer change their
-identity: they admit no device, replace no words, lower no count and raise no form. What is left
-to them is the device they have, for as long as they have it, and a new identity after. It is so
-because one device alone never changes an identity whose counts stand at two, in its person's
-hands or in another's, and a rule that one device could lift would hold nothing against a device
-that was taken. Two things stand before it.
+identity: they admit no device, replace no words, lower no count and raise no form. Nor do they
+remove anything from a storage again, since a storage removes at counts of two on two signers
+(RFC 0007): no drive is deleted there, no storage is left, and the tree a move leaves behind
+stays. What is left to them is the device they have, for as long as they have it, and a new
+identity after. It is so because one device alone never changes an identity whose counts stand
+at two, in its person's hands or in another's, and a rule that one device could lift would hold
+nothing against a device that was taken. Two things stand before it.
 
 A warning. It is owed because the act opens a state that nothing undoes, and not because the act
 is a weaker choice: saving the words is the stronger one. It is shown wherever one device comes
@@ -363,8 +365,9 @@ these is written, the device shows the warning and writes nothing until its pers
 acknowledged it; a device that cannot show it does not write the event. It is shown each time,
 and no setting turns it off. What it says is fixed in meaning and not in words; suggested:
 "After this, any change to your identity takes this device and these words together. If you lose
-the words while this is your only device, you will never be able to add a device or set new
-words. Add a second device, or check your words now and then with `identity recovery check`."
+the words while this is your only device, you will never be able to add a device, set new words,
+or remove a drive from a host that keeps it. Add a second device, or check your words now and
+then with `identity recovery check`."
 
 A check. `identity recovery check` (RFC 0003) takes words a person types and says whether they
 are the words the log commits, and it answers match or no match and nothing else: not which word

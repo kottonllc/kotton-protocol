@@ -1162,41 +1162,50 @@ person has been told at that device what will be destroyed; and what it asks tak
 after a wait, in which it can be cancelled. The storage holds the wait. On an act one signer
 made, where the count in force is one, it removes nothing for 72 hours from the hour it took the
 act: the drive stays whole, is read and written as before, and nothing of it goes until the wait
-ends, when the storage removes what the act named. The length is the storage's rule and is in no
-ask: an act carries no period, no device and no setting of an operator's shortens it, since a
-wait the asking device could shorten would be no wait, and a second act for the same thing does
-not start it again or end it sooner. It is 72 hours because that is long enough for a person who
-did not mean it, or whose device was in another's hands, to come back to a device over a
-weekend, and short enough that leaving a host is not held for the week this page uses elsewhere.
-Any device the log admits cancels, the one that asked among them, by one signature under a tag
-of its own, which like the act is no event of the log and is shown to that storage alone; a
-cancel takes one signer because it destroys nothing. A storage that holds a wait says so, with
-the hour it ends, in the listing each of the tenant's devices reads there at each coming to
-stand inside an unlock and at each unlock, so each device tells its person at its next read,
-with what will be destroyed, until when, and how to cancel, and `status` says it until the wait
-ends or is cancelled. The telling rests on the storage's listing and not on a note from the
-device that asked. A device that is off for the whole wait is not told, and a person with one
-device is told at the asking and in `status` alone. Where the counts stand at two there is no
-wait: the second signer, who is shown in words what will be destroyed, is the second look that a
-wait gives one device, and one device alone starts nothing there. The wait holds at every
-removal a tenant asks of a storage at counts of one, the tree a move leaves behind among them,
-since a storage cannot tell one from another; there it costs nothing but the old tree kept for
-72 hours more. What the wait rests on is the storage. It is trusted to keep the delay and to
-heed a cancel, and nothing a device does can make it; it is handed no key and no value by either
-but the hour the wait ends, and it could at any time remove what it keeps, so the wait gives it
-no power it did not have. The wait does not keep out one who holds a device at counts of one for
-longer than the person can cancel and ask again: that is what counts of one give up, and saving
-the words ends it. What is to hold this is a conformance run over each program, after it has
-enrolled two tenants, admitted and removed a device, carried in both directions, answered a
-listing at an unlock, kept a recovery copy and answered a claim, answered an operator's read and
-set, refused a stranger and dropped one tenant: its state directory, its database with its
-journals, the times of its files and everything it wrote at the most talkative level it ships
-with, read whole afterwards, hold no address a device of the run connected from; no 32-byte
-value the run made in any line, as hex, as base64 or as a `did:key`; no column that is not on
-the list the run carries, and no time finer than that list gives its column; and nothing the
-dropped tenant's state held, in any row, page, journal, file or name, while the other tenant's
-is whole. The same run made with twice the connections writes the same number of lines.
-Principle VII stays labelled, held by review.
+ends, when the storage removes what the act named, and only if the act still meets the log it
+then holds: its signer still admitted and the count in force still one. Otherwise the act lapses
+as if cancelled, so withdrawing the device that asked ends what it asked, and so does saving the
+words. The length is the storage's rule and is in no ask: an act carries no period, no device
+and no setting of an operator's shortens it, since a wait the asking device could shorten would
+be no wait, and a second act for the same thing does not start it again or end it sooner. It is
+72 hours because that is long enough for a person who did not mean it, or whose device was in
+another's hands, to come back to a device over a weekend, and short enough that leaving a host
+is not held for the week this page uses elsewhere. Any device the log admits cancels, the one
+that asked among them, by one signature under a tag of its own, which like the act is no event
+of the log and is shown to that storage alone; a cancel takes one signer because it destroys
+nothing. A storage that holds a wait says so, with the hour it ends, in the listing each of the
+tenant's devices reads there at each coming to stand inside an unlock and at each unlock, so
+each device tells its person at its next read, with what will be destroyed, until when, and how
+to cancel, and `status` says it until the wait ends or is cancelled. The telling rests on the
+storage's listing and not on a note from the device that asked. A device that is off for the
+whole wait is not told, and a person with one device is told at the asking and in `status`
+alone. Where the counts stand at two there is no wait: the second signer, who is shown in words
+what will be destroyed, is the second look that a wait gives one device, and one device alone
+starts nothing there. So a person at counts of two who has one device and has lost their words
+(RFC 0005) removes nothing from any storage again: no drive is deleted there, no storage is
+left, and the tree a move leaves behind stays; they are told so in the warning RFC 0005 gives
+before that state can be entered. The wait holds at every removal a tenant asks of a storage at
+counts of one, the tree a move leaves behind among them, since a storage cannot tell one from
+another; there it costs nothing but the old tree kept for 72 hours more. The rule is of a drive
+removed and a tenant dropped, and of nothing less: whether a storage letting go of a drive's
+older versions at one device's asking comes under it is left open, to the page that decides what
+a drive retains (RFC 0002). What the wait rests on is the storage. It is trusted to keep the
+delay and to heed a cancel, and nothing a device does can make it; it is handed no key and no
+value by either but the hour the wait ends, and it could at any time remove what it keeps, so
+the wait gives it no power it did not have. The wait does not keep out one who holds a device at
+counts of one for longer than the person can cancel and ask again: that is what counts of one
+give up, and saving the words ends it, for an act already waiting as for any after. What is to
+hold this is a conformance run over each program, after it has enrolled two tenants, admitted
+and removed a device, carried in both directions, answered a listing at an unlock, kept a
+recovery copy and answered a claim, answered an operator's read and set, refused a stranger and
+dropped one tenant: its state directory, its database with its journals, the times of its files
+and everything it wrote at the most talkative level it ships with, read whole afterwards, hold
+no address a device of the run connected from; no 32-byte value the run made in any line, as
+hex, as base64 or as a `did:key`; no column that is not on the list the run carries, which holds
+the hour a wait ends, and no time finer than that list gives its column; and nothing the dropped
+tenant's state held, in any row, page, journal, file or name, while the other tenant's is whole.
+The same run made with twice the connections writes the same number of lines. Principle VII
+stays labelled, held by review.
 
 What this rule holds, and what it does not. As the relay's, it is a rule for the reference's
 programs: it says what a program writes, as that run configured it, and not what the machine it
@@ -2194,15 +2203,17 @@ reached when this page was written, the entry says so and asserts nothing.
   which says whether something waits and whether the values held were those handed, each way, at
   its one length; the byte by which a line says that it is a mailbox's or a storage's, and a
   host's one line that holds three; the bit by which an invite and a listing say that a host
-  rents its disks; and a person's own door for an hour, its label and the key it admits. In this
-  pull request: the threat model's rows for a mailbox's host and a storage's, a relay's
-  operator, one landlord running both, a contact and what the model does not cover, with rows
-  for the network a device is on and a listener between two relays; `design/concessions.md`,
-  with its rows; RFC 0003, RFC 0005, RFC 0002 and RFC 0001 as Consequences says, and RFC 0005's
-  sentences for a key to ask, for the key a held door admits and for a mailbox as a responder.
-  RFC 0006 is not changed: a relay's key, a label and the signature of an open are a key and a
-  signature by its rule. The processes page's rows for the relay and for the reference's
-  `kvaultd` change when the system does. It ships in the minor version that names this RFC.
+  rents its disks; and a person's own door for an hour, its label and the key it admits. Owed,
+  in a change of its own: the threat model's passage on an unlocked device says what such a
+  device can ask of a storage at each count, and what ends it. In this pull request: the threat
+  model's rows for a mailbox's host and a storage's, a relay's operator, one landlord running
+  both, a contact and what the model does not cover, with rows for the network a device is on
+  and a listener between two relays; `design/concessions.md`, with its rows; RFC 0003, RFC 0005,
+  RFC 0002 and RFC 0001 as Consequences says, and RFC 0005's sentences for a key to ask, for the
+  key a held door admits and for a mailbox as a responder. RFC 0006 is not changed: a relay's
+  key, a label and the signature of an open are a key and a signature by its rule. The processes
+  page's rows for the relay and for the reference's `kvaultd` change when the system does. It
+  ships in the minor version that names this RFC.
 - `kotton-relay`: the relay's channel on one route for every ask, a reservation and a holder's
   coming among them, and a key that signs nothing; the byte it answers a version with, the
   highest version it speaks in its second message, and not admitted to an ask of a kind it does

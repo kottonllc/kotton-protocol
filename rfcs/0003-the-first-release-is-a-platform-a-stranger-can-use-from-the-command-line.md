@@ -209,21 +209,22 @@ devices stand at the relay, and with it the key their own contacts open doors th
 there, of what is waiting which relay said what of which far relay and since when, and of a
 delivery which path was signed for, whether this device dials directly, which host holds this
 person's mailbox and which keeps each drive, which drives are device-only and which device keeps
-each whole, where a storage's host says it rents its disks, how many times a mailbox held a
-value for this device's wake label other than the one it handed, a mailbox this person is
-leaving and until when it can still answer for them, whether one operator runs any of them and
-the relay this device stands at, as far as the lines show, whether this device is told as things
-arrive or asks its mailbox on the clock, what is waiting to be sent, that it waits on this
-person's own devices and which relay it waits on, what is syncing, and what arrived: a message,
-a share and, after the first release, a transfer offer, delivered to the daemon without polling
-and shown here and by `message inbox`; while every device of the person's is asleep a message or
-a share waits sealed at their mailbox until a device of theirs takes it) · `log` (what this
-device's daemon was asked: which device or app read or wrote what, when, from where; kept as
-sealed records on this device, shown per device, and replicated to a drive only if the person
-pins it there, so no host learns a person's rhythm from it; it does not see reads of ciphertext
-at a host nor what happens to a copy handed out) · `doctor` (follows the first release: the
-machine's fitness, and `doctor logs` for the daemon's own event log, which is about the daemon
-and not about the person) · `repl`.
+each whole, a tree that still stands at a storage a drive was moved from or removed at and what
+it waits for, a second signer or the end of a wait and until when (RFC 0007), where a storage's
+host says it rents its disks, how many times a mailbox held a value for this device's wake label
+other than the one it handed, a mailbox this person is leaving and until when it can still
+answer for them, whether one operator runs any of them and the relay this device stands at, as
+far as the lines show, whether this device is told as things arrive or asks its mailbox on the
+clock, what is waiting to be sent, that it waits on this person's own devices and which relay it
+waits on, what is syncing, and what arrived: a message, a share and, after the first release, a
+transfer offer, delivered to the daemon without polling and shown here and by `message inbox`;
+while every device of the person's is asleep a message or a share waits sealed at their mailbox
+until a device of theirs takes it) · `log` (what this device's daemon was asked: which device or
+app read or wrote what, when, from where; kept as sealed records on this device, shown per
+device, and replicated to a drive only if the person pins it there, so no host learns a person's
+rhythm from it; it does not see reads of ciphertext at a host nor what happens to a copy handed
+out) · `doctor` (follows the first release: the machine's fitness, and `doctor logs` for the
+daemon's own event log, which is about the daemon and not about the person) · `repl`.
 
 ### The test of the release
 
