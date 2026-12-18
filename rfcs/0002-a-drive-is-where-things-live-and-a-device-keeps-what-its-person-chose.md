@@ -68,17 +68,17 @@ the person; the person names one `personal`, and the other is resealed by that d
 fresh random id and a name the person gives it, as a drive like any other. A verb that merges
 two drives is left open.
 
-**A person may keep a drive on their devices and at no storage.** Such a drive is a
-device-only folder. Nothing of it is held at a storage, sealed or not: its tree is kept by the
-devices of the person's that keep it whole, and a device that fetches on demand fetches from one
-of those. The choice is made of a drive, when it is made or by a move, and holds for everything
-in it: a folder is kept where its drive is kept, and a verb that would set a folder otherwise is
-refused and names the drive. A storage is the default, and a drive is device-only only where its
-person said so; where a person has enrolled no storage, `personal` is device-only, made by their
-first device, and a device admitted later takes it from the device that admits it. A person's
-devices pass a device-only folder's changes to each other directly, each admitting the other by
-the identity's log (RFC 0005) and answering it what a storage answers a device for a drive, for
-a device-only folder and for nothing else. The device that changed it sends the person's own
+**A person may keep a drive on their devices and at no storage.** Such a drive is a device-only
+folder. Nothing of it is held at a storage, sealed or not: its tree is kept by the devices of
+the person's that keep it whole, and a device that fetches on demand fetches from one of those.
+The choice is made of a drive, when it is made or by a move, and holds for everything in it: a
+folder is kept where its drive is kept, and a verb that would set a folder otherwise is refused
+and names the drive. A storage is the default, and a drive is device-only only where its person
+said so; where a person has enrolled no storage, `personal` is device-only, made by their first
+device, and a device admitted later takes it from the device that admits it. A person's devices
+pass a device-only folder's changes to each other directly, each admitting the other by the
+identity's log (RFC 0005) and answering it what a storage answers a device for a drive, for a
+device-only folder and for nothing else. The device that changed it sends the person's own
 mailbox a sealed note, as for any drive (RFC 0007), and a device passes when a note arrives,
 when it comes to stand inside an unlock and at each unlock. Nobody orders the changes: every
 device that holds the key resolves the same history to the same state, as it does for a drive a
@@ -94,7 +94,9 @@ alone keeps the identity's log and the sealed copy recovery needs, and no drive:
 person's identity and keys back to a new device, and nothing of a device-only folder. The
 setting is changed either way by a move, from a device that keeps the drive whole: to a storage,
 which then keeps it as it keeps any drive, or from one, whose tree is retired once that device
-holds all of it.
+holds all of it. The storage removes a retired tree as it removes anything a tenant asks it to:
+on an act signed as the count in force in the person's log asks, and at counts of one after a
+wait in which it can be cancelled (RFC 0007).
 
 **A device keeps what its person chose.** For each drive and each folder, the person says
 whether this device keeps a local copy or fetches on demand; the pin settings are that choice,

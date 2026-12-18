@@ -1083,13 +1083,14 @@ left behind by it.
   who the tenant is: the sum of the concessions page's rows for a host and for one operator, and
   nothing those rows do not say. Most people will rent all three from one host, so nothing below
   rests on the three being run apart, and the person is told, below.
-- *Leaving.* A storage is left by a move, which needs the first host to serve while it runs. A
-  mailbox is left without its help, and not at once. Nothing is needed from it: what it held is
-  still in its senders' outboxes, since a delivery leaves an outbox only when a device of the
-  recipient's signs for it, and a sender's device tries again what was carried and not signed
-  for. What it costs is time: for the hours already handed, at most a week, the host that is
-  left can still answer at the person's doors, is shown what arrives there and whatever else a
-  mailbox's host is shown, since each device still asks it, and may hold what arrives, so what
+- *Leaving.* A storage is left by a move, which needs the first host to serve while it runs; the
+  tree left behind is removed by that storage as any removal a tenant asks is, by the rule
+  below. A mailbox is left without its help, and not at once. Nothing is needed from it: what it
+  held is still in its senders' outboxes, since a delivery leaves an outbox only when a device
+  of the recipient's signs for it, and a sender's device tries again what was carried and not
+  signed for. What it costs is time: for the hours already handed, at most a week, the host that
+  is left can still answer at the person's doors, is shown what arrives there and whatever else
+  a mailbox's host is shown, since each device still asks it, and may hold what arrives, so what
   is sent while every device of the person's is off can wait with its sender until one is on.
   The person is told so at the move, with the hour it ends, and `status` says it until then.
 - *Not built.* The two roles. The reference has one program, `kvaultd`, that plays both under
@@ -1131,41 +1132,71 @@ spelling, and nothing made from one; no line and no row for a connection, a hand
 or a request; nothing that says which of a tenant's devices did a thing; and in what it logs, no
 tenant's name and no key, label or digest. A storage keeps no time of a tenant's: none in a row,
 and where it rests on a disk it sets the time of each file it writes for a tenant to one value,
-the same for all; the end of a lease it holds is kept to the hour and goes with the lease. A
-mailbox keeps, of each thing that waits, the hour it arrived, since the week it may wait is
-counted from that, and of a try it must make again after a restart the time of the next, which
-goes with its row; no other time of a tenant's. An operator's act is kept with its day. A count
-is kept for all tenants together and by the day, and the meter holds what a tenant keeps now and
-no earlier value. When a tenant is dropped, everything of theirs goes at once, their name in the
-record of acts with it, which keeps that a drop was made and its day; and a row deleted is
-overwritten, and stays in no free page and no journal. A mailbox drops a tenant who has handed
-it no hour for thirty days, since what it held for them is still with its senders and no door of
-theirs is held past the week already handed; a storage drops nobody unasked, since that would be
-a loss. Nor is a storage left on one device's word where leaving would be a loss: a device
-refuses to leave a storage that holds the only whole copy of one of its person's drives, and
-offers the move first. The person may override the refusal by an act that names what will be
-destroyed, signed by as many as the count in force in their log asks of an act that changes the
-identity (RFC 0005). The storage is the party that holds this. At a tenant's asking it removes a
-drive of theirs, or the tenant, only on such an act, which it checks against the count in force
-in the log it already holds; the check hands it no key and shows it nothing it was not shown,
-and an ask that carries too few signatures is refused by the storage, whatever device made it.
-The act is no event of the log. It is a signature under a tag of its own (RFC 0010) by keys the
-log admits, shown to the one storage it is addressed to and to the person's own devices, so no
-other holder of the log is shown that a drive was destroyed, and it adds nothing to what the
-first release fixes (`design/fixed.md`). Where the counts stand at two, that is two of their
-devices, or one device and the phrase, and one device alone cannot; a device that signs second
-is shown, in words, what will be destroyed. Where the counts stand at one, one device acts for
-the identity in this as in everything, and the person is told so before it does. What is to hold
-this is a conformance run over each program, after it has enrolled two tenants, admitted and
-removed a device, carried in both directions, answered a listing at an unlock, kept a recovery
-copy and answered a claim, answered an operator's read and set, refused a stranger and dropped
-one tenant: its state directory, its database with its journals, the times of its files and
-everything it wrote at the most talkative level it ships with, read whole afterwards, hold no
-address a device of the run connected from; no 32-byte value the run made in any line, as hex,
-as base64 or as a `did:key`; no column that is not on the list the run carries, and no time
-finer than that list gives its column; and nothing the dropped tenant's state held, in any row,
-page, journal, file or name, while the other tenant's is whole. The same run made with twice the
-connections writes the same number of lines. Principle VII stays labelled, held by review.
+the same for all; the end of a lease it holds is kept to the hour and goes with the lease, and
+so is the end of a wait before a removal, below, which goes when the removal is made or
+cancelled. A mailbox keeps, of each thing that waits, the hour it arrived, since the week it may
+wait is counted from that, and of a try it must make again after a restart the time of the next,
+which goes with its row; no other time of a tenant's. An operator's act is kept with its day. A
+count is kept for all tenants together and by the day, and the meter holds what a tenant keeps
+now and no earlier value. When a tenant is dropped, everything of theirs goes at once, their
+name in the record of acts with it, which keeps that a drop was made and its day; and a row
+deleted is overwritten, and stays in no free page and no journal. A mailbox drops a tenant who
+has handed it no hour for thirty days, since what it held for them is still with its senders and
+no door of theirs is held past the week already handed; a storage drops nobody unasked, since
+that would be a loss. Nor is a storage left on one device's word where leaving would be a loss:
+a device refuses to leave a storage that holds the only whole copy of one of its person's
+drives, and offers the move first. The person may override the refusal by an act that names what
+will be destroyed, signed by as many as the count in force in their log asks of an act that
+changes the identity (RFC 0005). The storage is the party that holds this. At a tenant's asking
+it removes a drive of theirs, or the tenant, only on such an act, which it checks against the
+count in force in the log it already holds; the check hands it no key and shows it nothing it
+was not shown, and an ask that carries too few signatures is refused by the storage, whatever
+device made it. The act is no event of the log. It is a signature under a tag of its own (RFC
+0010) by keys the log admits, shown to the one storage it is addressed to and to the person's
+own devices, so no other holder of the log is shown that a drive was destroyed, and it adds
+nothing to what the first release fixes (`design/fixed.md`). Where the counts stand at two, that
+is two of their devices, or one device and the phrase, and one device alone cannot; a device
+that signs second is shown, in words, what will be destroyed. Where the counts stand at one, one
+device acts for the identity in this as in everything, and may make the act alone, once the
+person has been told at that device what will be destroyed; and what it asks takes effect only
+after a wait, in which it can be cancelled. The storage holds the wait. On an act one signer
+made, where the count in force is one, it removes nothing for 72 hours from the hour it took the
+act: the drive stays whole, is read and written as before, and nothing of it goes until the wait
+ends, when the storage removes what the act named. The length is the storage's rule and is in no
+ask: an act carries no period, no device and no setting of an operator's shortens it, since a
+wait the asking device could shorten would be no wait, and a second act for the same thing does
+not start it again or end it sooner. It is 72 hours because that is long enough for a person who
+did not mean it, or whose device was in another's hands, to come back to a device over a
+weekend, and short enough that leaving a host is not held for the week this page uses elsewhere.
+Any device the log admits cancels, the one that asked among them, by one signature under a tag
+of its own, which like the act is no event of the log and is shown to that storage alone; a
+cancel takes one signer because it destroys nothing. A storage that holds a wait says so, with
+the hour it ends, in the listing each of the tenant's devices reads there at each coming to
+stand inside an unlock and at each unlock, so each device tells its person at its next read,
+with what will be destroyed, until when, and how to cancel, and `status` says it until the wait
+ends or is cancelled. The telling rests on the storage's listing and not on a note from the
+device that asked. A device that is off for the whole wait is not told, and a person with one
+device is told at the asking and in `status` alone. Where the counts stand at two there is no
+wait: the second signer, who is shown in words what will be destroyed, is the second look that a
+wait gives one device, and one device alone starts nothing there. The wait holds at every
+removal a tenant asks of a storage at counts of one, the tree a move leaves behind among them,
+since a storage cannot tell one from another; there it costs nothing but the old tree kept for
+72 hours more. What the wait rests on is the storage. It is trusted to keep the delay and to
+heed a cancel, and nothing a device does can make it; it is handed no key and no value by either
+but the hour the wait ends, and it could at any time remove what it keeps, so the wait gives it
+no power it did not have. The wait does not keep out one who holds a device at counts of one for
+longer than the person can cancel and ask again: that is what counts of one give up, and saving
+the words ends it. What is to hold this is a conformance run over each program, after it has
+enrolled two tenants, admitted and removed a device, carried in both directions, answered a
+listing at an unlock, kept a recovery copy and answered a claim, answered an operator's read and
+set, refused a stranger and dropped one tenant: its state directory, its database with its
+journals, the times of its files and everything it wrote at the most talkative level it ships
+with, read whole afterwards, hold no address a device of the run connected from; no 32-byte
+value the run made in any line, as hex, as base64 or as a `did:key`; no column that is not on
+the list the run carries, and no time finer than that list gives its column; and nothing the
+dropped tenant's state held, in any row, page, journal, file or name, while the other tenant's
+is whole. The same run made with twice the connections writes the same number of lines.
+Principle VII stays labelled, held by review.
 
 What this rule holds, and what it does not. As the relay's, it is a rule for the reference's
 programs: it says what a program writes, as that run configured it, and not what the machine it
@@ -1178,8 +1209,10 @@ packs a tenant keeps and that the number rose, though not when; at a mailbox, th
 arrival for as long as it waits; and an operator's acts by day. None of it is common to two
 hosts. Not built: the rule, in either program, and the run; the refusal to leave a storage and
 its override, which wait on the counts RFC 0005 gives the identity's log, themselves not built.
-Not designed: the bytes the act covers and its tag, which RFC 0010 gains in the change that
-builds it. Not built: the storage's check of the act.
+Not designed: the bytes the act and the cancel cover and their tags, which RFC 0010 gains in the
+change that builds them; how a listing carries a wait; and the verbs, since RFC 0003 names none
+for destroying a drive at a storage or for cancelling. Not built: the storage's check of the
+act, the wait and the cancel.
 
 **A mailbox and a storage are each reached at the relay they stand at, and by no other path.**
 Each stands at the relay its operator told it, and its line names that relay by key and
@@ -1686,15 +1719,16 @@ is left, what ends with it: that the devices then hold the only copies and meet 
 of them are on, unlocked and on one network; that a phrase then recovers nothing, where no
 storage keeps the recovery copy; and which device, by name, keeps each such drive whole (RFC
 0002). Where the storage to be left holds the only whole copy of a drive, they are told that the
-device refuses, that the move is offered first, and what an override takes and will destroy.
-Where the storage left or moved from kept the recovery copy, they are told that the line beside
-their words is no longer the one to keep, and which is, or that none is (RFC 0003). At pairing,
-where an hour already handed has no spare place left for the new contact, each of the two is
-told by their own device that what the contact sends while every device of the person's is off
-will wait with the contact, and until when. A member of a channel who was never paired with has
-no pairing to be told at: one who joins a channel is told the same at joining, by their own
-device, of the members they never paired with, and `status` says of each channel until when its
-copies from such members are not held at the mailbox.
+device refuses, that the move is offered first, and what an override takes and will destroy; and
+at counts of one, that nothing is removed for 72 hours and that any of their devices can cancel
+until then. Where the storage left or moved from kept the recovery copy, they are told that the
+line beside their words is no longer the one to keep, and which is, or that none is (RFC 0003).
+At pairing, where an hour already handed has no spare place left for the new contact, each of
+the two is told by their own device that what the contact sends while every device of the
+person's is off will wait with the contact, and until when. A member of a channel who was never
+paired with has no pairing to be told at: one who joins a channel is told the same at joining,
+by their own device, of the members they never paired with, and `status` says of each channel
+until when its copies from such members are not held at the mailbox.
 
 What they can do is named with the command that does it. Asking no one: stand at a relay someone
 other than the mailbox's operator runs, and remove this one; run a relay and stand at it; put a

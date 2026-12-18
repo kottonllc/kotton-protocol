@@ -115,7 +115,9 @@ arrive, RFC 0007; said back at every `status`) · `reset` (start this device fre
 
 **Drives.** `drive create <name> [--on <storage> | --device-only]` · `list` (where each lives,
 at which storage or on which of this person's devices, its size, which devices pin it whole) ·
-`show` · `move <drive> --to <storage>` (under the same key; every device follows) · `move
+`show` · `move <drive> --to <storage>` (under the same key; every device follows; the tree at
+the storage left is removed there by the rule RFC 0007 gives a storage, which at counts of two
+asks a second device or the phrase and at counts of one holds it for 72 hours more) · `move
 <drive> --device-only` (keep it on this person's devices and at no storage; it says first what
 that gives up, names the device that keeps it whole, and is refused where none does; RFC 0002) ·
 `export <drive> <path>` (the whole drive, sealed, to a disk) · `enrol <line> [--recovery-only]`
