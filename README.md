@@ -18,7 +18,8 @@ implementations exist to prove it, not to be mandatory.
 - [`schemas/`](schemas/README.md): the record schemas of Kotton's core set, one file each.
 - [`VERSIONING.md`](VERSIONING.md): how this repository is versioned and depended on.
 - [`design/`](design/): the pages that describe the whole as it is — [the principles](design/principles.md),
-  [the threat model](design/threat-model.md), [processes and crates](design/processes.md).
+  [the threat model](design/threat-model.md), [processes and crates](design/processes.md),
+  [what the first release fixes](design/fixed.md).
 - [`papers/`](papers/): what the platform is for ([the ownership thesis](papers/ownership-thesis.md))
   and how it is achieved ([the confinement thesis](papers/confinement-thesis.md)).
 
