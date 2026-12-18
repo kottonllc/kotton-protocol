@@ -1141,18 +1141,21 @@ theirs is held past the week already handed; a storage drops nobody unasked, sin
 a loss. Nor is a storage left on one device's word where leaving would be a loss: a device
 refuses to leave a storage that holds the only whole copy of one of its person's drives, and
 offers the move first. The person may override the refusal by an act that names what will be
-destroyed, signed at the count an act that changes the identity takes, which is two of their
-devices, or one device and a recovery authority; one device alone cannot. What is to hold this
-is a conformance run over each program, after it has enrolled two tenants, admitted and removed
-a device, carried in both directions, answered a listing at an unlock, kept a recovery copy and
-answered a claim, answered an operator's read and set, refused a stranger and dropped one
-tenant: its state directory, its database with its journals, the times of its files and
-everything it wrote at the most talkative level it ships with, read whole afterwards, hold no
-address a device of the run connected from; no 32-byte value the run made in any line, as hex,
-as base64 or as a `did:key`; no column that is not on the list the run carries, and no time
-finer than that list gives its column; and nothing the dropped tenant's state held, in any row,
-page, journal, file or name, while the other tenant's is whole. The same run made with twice the
-connections writes the same number of lines. Principle VII stays labelled, held by review.
+destroyed, signed by as many as the count in force in their log asks of an act that changes the
+identity (RFC 0005). Where the counts stand at two, that is two of their devices, or one device
+and the phrase, and one device alone cannot; a device that signs second is shown, in words, what
+will be destroyed. Where the counts stand at one, one device acts for the identity in this as in
+everything, and the person is told so before it does. What is to hold this is a conformance run
+over each program, after it has enrolled two tenants, admitted and removed a device, carried in
+both directions, answered a listing at an unlock, kept a recovery copy and answered a claim,
+answered an operator's read and set, refused a stranger and dropped one tenant: its state
+directory, its database with its journals, the times of its files and everything it wrote at the
+most talkative level it ships with, read whole afterwards, hold no address a device of the run
+connected from; no 32-byte value the run made in any line, as hex, as base64 or as a `did:key`;
+no column that is not on the list the run carries, and no time finer than that list gives its
+column; and nothing the dropped tenant's state held, in any row, page, journal, file or name,
+while the other tenant's is whole. The same run made with twice the connections writes the same
+number of lines. Principle VII stays labelled, held by review.
 
 What this rule holds, and what it does not. As the relay's, it is a rule for the reference's
 programs: it says what a program writes, as that run configured it, and not what the machine it
@@ -1164,8 +1167,9 @@ composes at that one host: the order in which its tenants were enrolled; at a st
 packs a tenant keeps and that the number rose, though not when; at a mailbox, the hour of each
 arrival for as long as it waits; and an operator's acts by day. None of it is common to two
 hosts. Not built: the rule, in either program, and the run; the refusal to leave a storage and
-its override, which wait on the count the identity's log is to hold for such an act and RFC 0005
-does not yet state.
+its override, which wait on the counts RFC 0005 gives the identity's log, themselves not built.
+Not designed: the form the override's act takes, and whether it is an event of the log; if it
+is, the change that makes it so adds it to what the first release fixes (`design/fixed.md`).
 
 **A mailbox and a storage are each reached at the relay they stand at, and by no other path.**
 Each stands at the relay its operator told it, and its line names that relay by key and
