@@ -98,8 +98,8 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   their own devices reach, their reservations and the dials that prove it stand only then and
   are withdrawn when it closes. A device that joined an identity seals the same way, under the
   passphrase its person chooses for it at the join, before anything is dialled: where the join
-  handed it the data keys, its copy lists them, its share of the identity's threshold key and
-  the group's public package, with the device key. Where it handed none of the person's keys
+  handed it the data keys, its copy lists them with the device key, and nothing else: a join
+  hands no part of the identity's key. Where it handed none of the person's keys
   and no copy of theirs stands there, it seals the device key and whatever the device's
   platform store held of that person, the device key alone where it held nothing. A join that
   seals writes none of what it seals to the platform store, so that user stands there only
@@ -108,10 +108,11 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   then hands none of their keys keeps the copy as it was and writes no key. A device that joined
   under an earlier build keeps its keys there until its person sets a passphrase there, or joins
   it again handing it the data keys or none of their keys, either of which seals them and
-  deletes those entries. A join handed a share and no data keys, a co-signer's, seals nothing:
-  it keeps its share and the group's package there as before, and a device key the join made,
-  and says the passphrase was not used. `kuserd` builds `device` for its users and `kvaultd` for
-  its pools, through the same module. Separating the two is on the [not-built list](not-yet.md).
+  deletes those entries. What an earlier build wrote there for a share of the identity's key,
+  the group's public package, and the key made for a join with its delegation is deleted when
+  that person is loaded, at an unlock and at their removal, and nothing reads it. `kuserd`
+  builds `device` for its users and `kvaultd` for its pools, through the same module. Separating
+  the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.

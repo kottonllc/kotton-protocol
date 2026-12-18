@@ -15,8 +15,10 @@ drive is made at, so that storage learns of a making it may otherwise never see:
 the tenant is making a drive, and when, with no name and no place. Cannot learn: a filename, a
 file's size, how many files there are, which chunks belong together, or the shape of a drive's
 folders. Cannot be compelled to produce plaintext, because it holds none and has no verb that
-returns any. A warrant yields a byte count. Volume and access pattern are the known leaks; fixed
-allocation and oblivious access are the known answers and are not built. By design (RFC 0007)
+returns any. A warrant yields no plaintext. It yields the sealed bytes, who the tenant is and
+which devices are theirs, and whatever of the above the landlord kept. Volume and access pattern
+are the known leaks; fixed allocation and oblivious access are the known answers and are not
+built. By design (RFC 0007)
 there are two programs, a mailbox that holds what is sent to a tenant until a device of theirs
 collects it and a storage that keeps their drives, each with its own key and line and neither
 handed where the other is; what is above is the storage's. Each is reached at the relay it
@@ -29,14 +31,14 @@ holds its tenant's doors as a set for each hour, at a count from a fixed ladder 
 so it learns at which door of which hour something arrived, when and how much, and neither how
 many people its tenant knows nor which door of one hour is which of the next. It knocks at its
 tenant's relay when something comes to wait and dials no device, so it learns when each device
-is on, to the hour, by an ask each time the device comes to wait, once an hour while it waits
-and at each unlock; and, when it knocks, whether a device was waiting. A mailbox its tenant has
+is on, to the hour, by an ask each time the device comes to wait and once an hour while it
+waits; and, when it knocks, whether a device was waiting. A mailbox its tenant has
 left learns, for the hours already handed it, at most a week, what arrives at the doors it still
 answers and all else that a mailbox learns, since each device still asks it. Where it stands at
 a relay its tenant does not, it is handed which relay its tenant stands at. A storage knocks
 nowhere, dials nothing and is handed no relay. A person's keys are used toward either only when
-something is carried, so a mailbox learns the moment its tenant takes what waited and, of an
-unlock in which nothing waited, an ask like any other. A storage learns when its tenant's bytes
+something is carried, so a mailbox learns the moment its tenant takes what waited and nothing
+of an unlock in which nothing waited. A storage learns when its tenant's bytes
 move and when its tenant unlocks, since each device reads its listing then. Where a storage's
 landlord rents its disks, the party it rents from holds the sealed trees and learns how much
 there is and when it moves, and nothing that says whose; it can be asked for them without the
@@ -185,8 +187,8 @@ Locked: holds cached ciphertext, mutable pointers, and the session token file, w
 disk in plaintext today and should not be. Unlocked: is you, until you rotate the keys that
 device held, which the identity log records and your contacts follow. A device whose join
 sealed what it was handed is one in this respect too: that is sealed under the passphrase you
-chose for it there and read only while it is unlocked. One that joined under an earlier build,
-or as a co-signer, keeps its keys in the platform keychain, a [concession](concessions.md).
+chose for it there and read only while it is unlocked. One that joined under an earlier build
+keeps its keys in the platform keychain, a [concession](concessions.md).
 
 ## Someone with your phrase
 

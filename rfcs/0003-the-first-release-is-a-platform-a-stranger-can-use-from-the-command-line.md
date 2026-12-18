@@ -67,18 +67,32 @@ the shell's own do the same over `kotton cat` and `kotton cp -`.
 
 ### What a person can do
 
-**Identity.** `identity create <name>` (a passphrase, once) · `list` · `use` · `show` · `lock` ·
-`unlock` · `set-passphrase` · `mailbox [--to <mailbox>]` (where what is sent to this person
-waits while their devices sleep, and moving it to another, which needs nothing from the host
-that is left and says until when that host can still answer for this person; RFC 0007) ·
-`recovery` (add a recovery phrase and print it with the storage's line, so it needs a storage,
-which may be one kept for the recovery copy alone; a phrase is stored nowhere and is never shown
-again; an earlier phrase stays able to recover until a rotation retires it) · `rotate` (new keys
-under the same identity, from a phrase, with the contest window the identity page describes; the
-other phrases are retired by it, but for one committed before the phrase it is from, which still
-stands against it in its holder's hands, RFC 0005) · `recover` (take an identity back on a new
-machine) · `session list|end` (the sessions the daemon holds for this identity, and ending one;
-follows the first release) · `rm` · `whoami`. `id` is the short form.
+**Identity.** `identity create <name>` (a passphrase, once; it makes the identity's recovery
+phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · `set-passphrase` ·
+`mailbox [--to <mailbox>]` (where what is sent to this person waits while their devices sleep,
+and moving it to another, which needs nothing from the host that is left and says until when
+that host can still answer for this person; RFC 0007) · `recovery` (show the recovery phrase, 24
+words, and ask for the words typed back; with the words it prints the line of each storage that
+keeps the recovery copy, which may be one kept for that copy alone, and where none keeps it, no
+line, saying that the words then recover nothing of the person's things and still count as a
+signer once saved; when the storage that keeps the copy changes, by a move or by leaving, the
+person is told that the line beside their words is no longer the one to keep; until they are and
+they match, the device keeps the words sealed and says the phrase is not yet saved, which is the
+weaker state, and from then it keeps none and never shows them again; or discard them unseen,
+for good; typing them back writes a recovery rotation, after which a change to the identity
+takes two devices or one and the phrase, and where that leaves one device needing the phrase, as
+a withdrawal or a recovery onto one device also does, a warning of what losing the words then
+means is shown and acknowledged first; an earlier phrase stays able to recover until a rotation
+retires it) · `recovery replace` (new words in place of the old: with the old words, by one
+rotation; without them, by as many devices as the identity's count asks, which leaves the old
+words able to recover in whoever's hands they are, RFC 0005) · `recovery check` (type the words
+and learn whether they are the ones the log commits: match or no match and nothing more, with
+nothing written, nothing sent off the device and the words not kept past the call, RFC 0005) ·
+`rotate` (new keys under the same identity, from a phrase; the other phrases are retired by it,
+but for one committed before the phrase it is from, which still stands against it in its
+holder's hands, RFC 0005) · `recover` (take an identity back on a new machine) · `session
+list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
+release) · `rm` · `whoami`. `id` is the short form.
 
 **Devices.** `device add` (pair another device by the six digits) · `join <name> <code>` (the
 other side) · `list` (with last seen and the drives each keeps whole) · `show` · `rename` · `rm
@@ -101,7 +115,9 @@ arrive, RFC 0007; said back at every `status`) · `reset` (start this device fre
 
 **Drives.** `drive create <name> [--on <storage> | --device-only]` · `list` (where each lives,
 at which storage or on which of this person's devices, its size, which devices pin it whole) ·
-`show` · `move <drive> --to <storage>` (under the same key; every device follows) · `move
+`show` · `move <drive> --to <storage>` (under the same key; every device follows; the tree at
+the storage left is removed there by the rule RFC 0007 gives a storage, which at counts of two
+asks a second device or the phrase and at counts of one holds it for 72 hours more) · `move
 <drive> --device-only` (keep it on this person's devices and at no storage; it says first what
 that gives up, names the device that keeps it whole, and is refused where none does; RFC 0002) ·
 `export <drive> <path>` (the whole drive, sealed, to a disk) · `enrol <line> [--recovery-only]`
@@ -193,21 +209,22 @@ devices stand at the relay, and with it the key their own contacts open doors th
 there, of what is waiting which relay said what of which far relay and since when, and of a
 delivery which path was signed for, whether this device dials directly, which host holds this
 person's mailbox and which keeps each drive, which drives are device-only and which device keeps
-each whole, where a storage's host says it rents its disks, how many times a mailbox held a
-value for this device's wake label other than the one it handed, a mailbox this person is
-leaving and until when it can still answer for them, whether one operator runs any of them and
-the relay this device stands at, as far as the lines show, whether this device is told as things
-arrive or asks its mailbox on the clock, what is waiting to be sent, that it waits on this
-person's own devices and which relay it waits on, what is syncing, and what arrived: a message,
-a share and, after the first release, a transfer offer, delivered to the daemon without polling
-and shown here and by `message inbox`; while every device of the person's is asleep a message or
-a share waits sealed at their mailbox until a device of theirs takes it) · `log` (what this
-device's daemon was asked: which device or app read or wrote what, when, from where; kept as
-sealed records on this device, shown per device, and replicated to a drive only if the person
-pins it there, so no host learns a person's rhythm from it; it does not see reads of ciphertext
-at a host nor what happens to a copy handed out) · `doctor` (follows the first release: the
-machine's fitness, and `doctor logs` for the daemon's own event log, which is about the daemon
-and not about the person) · `repl`.
+each whole, a tree that still stands at a storage a drive was moved from or removed at and what
+it waits for, a second signer or the end of a wait and until when (RFC 0007), where a storage's
+host says it rents its disks, how many times a mailbox held a value for this device's wake label
+other than the one it handed, a mailbox this person is leaving and until when it can still
+answer for them, whether one operator runs any of them and the relay this device stands at, as
+far as the lines show, whether this device is told as things arrive or asks its mailbox on the
+clock, what is waiting to be sent, that it waits on this person's own devices and which relay it
+waits on, what is syncing, and what arrived: a message, a share and, after the first release, a
+transfer offer, delivered to the daemon without polling and shown here and by `message inbox`;
+while every device of the person's is asleep a message or a share waits sealed at their mailbox
+until a device of theirs takes it) · `log` (what this device's daemon was asked: which device or
+app read or wrote what, when, from where; kept as sealed records on this device, shown per
+device, and replicated to a drive only if the person pins it there, so no host learns a person's
+rhythm from it; it does not see reads of ciphertext at a host nor what happens to a copy handed
+out) · `doctor` (follows the first release: the machine's fitness, and `doctor logs` for the
+daemon's own event log, which is about the daemon and not about the person) · `repl`.
 
 ### The test of the release
 

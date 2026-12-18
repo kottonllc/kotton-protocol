@@ -60,22 +60,27 @@ added by a pull request to this page; after it, by an RFC that says so.
 | Tag | What follows the zero byte | Who signs | Who checks |
 |---|---|---|---|
 | `kotton-schema-v1` | the definition's 32-byte digest (RFC 0004) | the schema's publisher | whoever registers or reads the schema |
-| `kotton-kel-event-v1` | the 216 bytes an event's digest covers, which the golden encodings fix (RFC 0005) | the identity's key; for a recovery rotation, the authority its digest names | every holder of the log |
+| `kotton-kel-event-v1` | the 207 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority whose leaf its digest covers, alone, under the key it kept (RFC 0005) | every holder of the log |
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
 
-*Not built.* The device daemon's row, and a log event's row for a log in the form held today. The
-log that names devices (RFC 0005) is signed under its row: the reference builds that form, refuses a
-signature over its bare 216 bytes, and commits its vectors, each the 216 bytes, the digest and a
-signature. No daemon writes or reads that form yet. Every log held today is in the earlier form,
-which is signed without that tag until the change that makes the log name devices reaches the
-daemons. The device daemon's login signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge,
-and reads its person beside the signature, until its own change.
+*Not built.* The device daemon's row, and a log event's row for a log in the form held today.
+The log that names devices (RFC 0005) is signed under its row: the reference builds a form of
+it, refuses a signature over its bare bytes, and commits its vectors, each the covered bytes,
+the digest and a signature. No daemon writes or reads that form yet, and the form the reference
+builds is not yet the row's: it covers 216 bytes, an identity's key and a contest window among
+them and no signers' root, count or form, and is signed under that key, not yet by a device's as
+the row says. Every log held today is in the earlier form, which is signed without that tag
+until the change that makes the log name devices reaches the daemons. The device daemon's login
+signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge, and reads its person beside the
+signature, until its own change.
 
 **A log event's digest is over what is signed.** An event's signed message is the 19 bytes of
-its tag, the zero byte and the 216 bytes, 236 bytes in that order, and the event's digest is
-the SHA-256 of the same 236 bytes. So an identity's identifier, which is its inception's
-digest, is a digest of a message that says it is a log event.
+its tag, the zero byte and the 207 bytes, 227 bytes in that order, and the event's digest is the
+SHA-256 of the same 227 bytes. So an identity's identifier, which is its inception's digest, is
+a digest of a message that says it is a log event. The number in the tag is the log's form (RFC
+0005): an event of a later form is signed under a later tag, which lands as a row here with the
+RFC that states the form, and form 1's row stays for as long as a log holds an event of form 1.
 
 **The device daemon's login names its person inside what is signed.** Its socket is local to
 one repository, and its row is here all the same, so that no two repositories register one
@@ -100,13 +105,12 @@ one from after do not verify each other's signatures of that kind.
 - This page adds no message, no field and no value in the clear, and no signature is made that
   was not made before. It decides what the signed bytes begin with. No handshake, key exchange
   or admission is named by it, and no row of `design/threat-model.md` changes.
-- The kinds signed today without a row each gain one by their own change: a grant, a delegation
-  to a warm key, the notes to a rendezvous and to a relay, a guest's token, an enrolment, the
-  two pairings' records, the browser door's signatures, a delivery's acknowledgement, a reach
-  note and a message's sender signature. RFC 0007's three are among them: what a door's label
-  signs to stand, what a caller's label signs to open, and what an operator signs to ask. They
-  begin with ASCII bytes that carry no number and no zero byte, and RFC 0007's sentences are
-  corrected by the change that moves each.
+- The kinds signed today without a row each gain one by their own change: a grant, the notes to
+  a rendezvous and to a relay, a guest's token, the two pairings' records, the browser door's
+  signatures, a delivery's acknowledgement, a reach note and a message's sender signature. RFC
+  0007's three are among them: what a door's label signs to stand, what a caller's label signs
+  to open, and what an operator signs to ask. They begin with ASCII bytes that carry no number
+  and no zero byte, and RFC 0007's sentences are corrected by the change that moves each.
 - No release of this repository is tagged while a kind is signed without a row, or with a row
   not built. After the first release a row is added by an RFC that says so. Until every kind
   has moved, a holder of two kinds of signature under one key relies, for the kinds not yet
@@ -123,9 +127,8 @@ one from after do not verify each other's signatures of that kind.
 - `kotton`: one change for each signed kind, each with a vector and a test that a signature
   over the untagged bytes is refused, and a check that no signing site builds a message outside
   a registered builder. The log's event comes first, with the change that makes the log name
-  devices (RFC 0005); then a grant, a delegation to a warm key or the device event that
-  replaces it, the notes to a rendezvous and to a relay, the device daemon's login, a guest's
-  token, and the kinds whose tags are respelled.
+  devices (RFC 0005); then a grant, the notes to a rendezvous and to a relay, the device
+  daemon's login, a guest's token, and the kinds whose tags are respelled.
 - `kotton-relay`: its three signed kinds, with `kotton`'s change for each.
 - `kotton-protocol`: this page. RFC 0004's sentence stands, and its tag is the first row.
   Before the first release a row is added here by a pull request, before or with its kind's
