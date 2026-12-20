@@ -60,7 +60,7 @@ added by a pull request to this page; after it, by an RFC that says so.
 | Tag | What follows the zero byte | Who signs | Who checks |
 |---|---|---|---|
 | `kotton-schema-v1` | the definition's 32-byte digest (RFC 0004) | the schema's publisher | whoever registers or reads the schema |
-| `kotton-kel-event-v1` | the 208 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority whose leaf its digest covers, alone, under the key it kept (RFC 0005) | every holder of the log |
+| `kotton-kel-event-v1` | the 208 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority whose leaf its digest covers, under the key it kept, and beside it a device of the person's where the digest says so (RFC 0005) | every holder of the log |
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
 

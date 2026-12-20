@@ -628,8 +628,10 @@ The holder then holds the log as far as the event before, as it holds a form eve
 does not know and nothing after. An event that carries fewer such signers is not valid there,
 whatever else it carries: it has no place in the chain, puts no holder behind and stops no
 device writing. So it takes as many to put a holder behind as it takes to change the identity,
-and one device does not do what the counts say takes two. Where all that such an event lacks is
-signers that are shown under the root in a kind or a way the holder does not know, the holder
+and one device does not do what the counts say takes two. At a rotation under an authority of a
+kind it does not know, what puts it behind is the kept key that makes a committed leaf; the page
+that adds a kind says who holds that key before its rotation. Where all that such an event lacks
+is signers that are shown under the root in a kind or a way the holder does not know, the holder
 notes that the log may have gone on in a way a later version reads, and says so where it shows
 the log; the note changes nothing it holds or takes.
 
@@ -724,9 +726,10 @@ order, each change of the devices, though not which way, each addition of a reco
 each recovery, and each change of the counts and of the form; and the keys that signed, as
 above. Every holder reads the counts and the form, how many recovery methods a log commits and
 the kind of each, and for each the key it shows and the digest of the key it keeps, which are
-the same wherever that method is committed; and from a recovery on, the key it was made by. Each
-of these is on the concessions page, and a later form that would show a holder more says so
-there before it is written.
+the same wherever that method is committed; and from a recovery on, the key it was made by and
+how it was made, which is which kinds of backer stood beside it and never who. Each of these is
+on the concessions page, and a later form, or a version that gives a way of making a rotation
+its number, that would show a holder more says so there before it is written.
 
 **One chain, and how two are settled.** A chain that extends another replaces it. Two chains of
 which neither extends the other part at the first event they do not share. On each, one recovery
@@ -755,7 +758,9 @@ only toward a backing, above, that it honours. And it prefers by nothing a write
 larger at will. This page does not yet give the first release's rule: the change that builds the
 settling states it here, before the tag, and until then no rule for two such chains is the first
 release's, a side keeping the chain it holds among them. A side that holds the chain that does
-not stand replaces it, from the parting on, when it is shown the one that does.
+not stand replaces it, from the parting on, once it is shown the one that does. The order is
+this form's; how soon a side acts on what it is shown is its version's, and no version ends on a
+chain the order stands another it was shown over.
 
 A parting is settled by the rule of the form in force at the last event the two chains share,
 and a later form says how each of its kinds is weighed under the rules before it. A form event
@@ -1028,11 +1033,13 @@ made there by a device that holds the withdrawal.
   the person's first. Two that do not count are two authorities each added after the parting. A
   side never ends on a chain that another it was shown stands over, so where two sides differ it
   is between chains the rule leaves to their holders, and nothing a version reads decides more
-  than that. A contest window could decide between two of the same standing. Form 1 carries
-  none, and one arrives with a form and its rule, if it is designed.
+  than that. A window the log carried, which every holder would apply alike, could decide
+  between two of the same standing; form 1 carries none, and one arrives with a form and its
+  rule, if it is designed.
 - Whoever holds a recovery authority can shut every device out of every drive at once, by a
-  recovery rotation that names only their own. A holder acts on a recovery rotation as soon as
-  it is shown one, and form 1 carries no contest window. This is a power that holder did not
+  recovery rotation that names only their own. Nothing in form 1 makes a holder wait before it
+  acts on a recovery rotation: the form carries no contest window, and whether a side waits is
+  its version's rule, which this page does not yet give. This is a power that holder did not
   have at a drive before: the threat model says a recovery unpairs no device at a node, and that
   paragraph changes when this is built. It is also what taking an identity back from a thief
   requires, and where the person's rotation counts and the thief's does not it takes it back
