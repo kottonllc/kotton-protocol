@@ -338,6 +338,39 @@ a holder of whole copies does, on every event. A contact's copy therefore carrie
 event, the keys that signed it, each with its kind, its blind and its path, and no other
 device's key.
 
+**What is carried beside the digest is laid out once, and every holder reads it alike.** An
+event of form 1 is its 208 bytes and then three groups, in this order: the signatures, the
+authorities and the devices. Nothing follows them, and bytes after the last are no event. A
+length is four bytes, as above, and every count is one byte. The signatures are a count, at most
+eight, and then each of them: one byte for the way its signer is shown, the length of what shows
+the signer and those bytes, and the length of the signature and its bytes. What shows a signer
+has a length of its own so that a holder steps over a way it does not know: it keeps those bytes
+as they came and reads the next signature. In way 1 what shows the signer is one byte for the
+key's kind, the key's length and the key, the key's blind, 32 bytes, one byte for how many
+values are beside its path, at most six, which is how many a path under a signers' root holds,
+and the values, 32 bytes each. In way 2 it is one byte for the authority's kind, the shown key's
+length and the key, one byte that is 0 or 1, then the kept key's digest, 32 bytes, where that
+byte is 0, or the kept key's length and the key where it is 1, then one byte for how many values
+are beside its path, at most eight, and the values. That byte is 1 where a recovery rotation
+carries the key its authority kept, beside the signature under it, and nowhere else: an event of
+a kind this page names that is no recovery rotation and carries a kept key is no event. In
+either way, another value in a byte this paragraph gives its values, or bytes left over within
+what shows the signer, are no event. The authorities are a count and then each of them: one byte
+for its kind, the shown key's length and the key, and the 32 bytes that are the kept key's
+digest, or zeros for a kind that keeps none. They are carried in ascending order of their
+leaves, as bytes, and none twice. An inception, a recovery rotation and an event that adds
+authorities carry at least one. A device event, a count event and a form event carry none, and
+the count is zero. An event of a kind a holder does not know carries as many as it came with,
+which may be none. The devices are one byte, 0 where the copy carries the roots alone and 1
+where it is whole, and any other value is no event. A whole copy then carries the salt, 32
+bytes, one byte for the change, which is 1 on an inception and on a recovery rotation and 1 or 2
+on a device event, a count of keys, from 1 to 64 and 1 on a device event, and each key as one
+byte for its kind, its length and its bytes. The keys are carried ascending by kind and then by
+their bytes, and none twice. Only an inception, a recovery rotation and a device event are
+carried whole, and on every other kind the byte is 0. This is what a holder reads before it
+checks anything. Whether the authorities carried make the commitment, the keys the roots, and
+each signature checks under the signer shown, is as the rest of this page says.
+
 **The counts a device writes.** An inception writes every count as one. The counts go to two
 when the person saves their words, and by that act: once the words are typed back and match,
 below, the device writes a recovery rotation from them, which names the devices that stand and
@@ -1292,36 +1325,43 @@ made there by a device that holds the withdrawal.
   any kind and a commitment at most 255, that committing a kind not known leaves no holder
   behind, that a length is four bytes, and that two rotations of the same standing are left to a
   version's rule held to four things, with RFC 0010's row and `design/fixed.md` corrected for
-  each; RFC 0007 says what is signed, what a message is sealed to and the three forms the first
-  release fixes beside the log, which `design/fixed.md` lists; and the concessions page gains a
-  row for the note a contact is sent, a row for the seed a person's devices share and a row for
-  the implementation the pair rests on. The threat model's line for a contact changes when this
-  is built. RFC 0003's lines for `identity create`, `recovery` and `rotate` are corrected for
-  words kept until saved and for a form with no contest window. The vectors, which RFC 0006
-  holds for events and which are made again in this form, carry: each kind of event in its 208
-  bytes with the list of its fields, the digest and the signatures; each root from its leaves,
-  one leaf, an odd row and a filled row among them, and an empty commitment, refused; a phrase
-  to its three keys and its leaf; a rotation whose kept key does not make the leaf, one that
-  commits its own leaf, and an event that drops a leaf, each refused; an inception that commits
-  two authorities, one that commits 255, and one that commits 256, refused; an inception that
-  commits an authority of a kind not known, held and not behind, with its leaf from the bytes
-  carried, and a leaf of a kind that keeps no key; a rotation under an authority of a kind not
-  known, held behind; a rotation made beside a device, with that device's signature, and the
-  same without it, refused; a rotation that says 255 and one that says a value not known, each
-  held behind and ranked no better than one made alone; an event of another kind with a value
-  there, refused; a key and a signature each with a length of four bytes; an identifier with a
-  first byte not known, and two alike but for that byte, unequal; an event of a kind not known
-  with enough signers, held behind, and one with too few, refused; a kind not known against a
-  count event at a parting; a form event against an equal event, and one that names a lower
-  form, refused; a pair with one half failing; an event longer than a frame; counts of zero, of
-  three and unequal, refused; a rotation that saving makes, and the two ways of replacing the
-  words; and FIPS 205's own vectors for SLH-DSA-SHA2-256s, passing, with a signature of each of
-  two implementations verified by the other. The threat model changes when this is built: that
-  removing a device does not retire its key against a parting beneath and a rotation does; that
-  words not yet saved on a device are the identity; what the log holds against a break of the
-  way devices sign, and what follows a first recovery; what a contact and a host read of a log;
-  and that a device with only a phrase takes one drive's word for the event it extends. It ships
-  in the minor version that names this RFC.
+  each; by amendment, for what an event carries: this page says the order and the bytes of what
+  is carried beside a digest, and `design/fixed.md` lists it; RFC 0007 says what is signed, what
+  a message is sealed to and the three forms the first release fixes beside the log, which
+  `design/fixed.md` lists; and the concessions page gains a row for the note a contact is sent,
+  a row for the seed a person's devices share and a row for the implementation the pair rests
+  on. The threat model's line for a contact changes when this is built. RFC 0003's lines for
+  `identity create`, `recovery` and `rotate` are corrected for words kept until saved and for a
+  form with no contest window. The vectors, which RFC 0006 holds for events and which are made
+  again in this form, carry: each kind of event in its 208 bytes with the list of its fields,
+  the digest and the signatures; an event signed by a device, shown in way 1, and one signed by
+  an authority beside a device, shown in way 2, each as a whole copy and with the roots alone,
+  with the list of what is carried beside the digest; a recovery rotation with the key its
+  authority kept; a signature in a way not known, stepped over by its length; a kept key carried
+  by an event that is no recovery rotation, bytes after the devices, and authorities or keys out
+  of order or twice, each refused; each root from its leaves, one leaf, an odd row and a filled
+  row among them, and an empty commitment, refused; a phrase to its three keys and its leaf; a
+  rotation whose kept key does not make the leaf, one that commits its own leaf, and an event
+  that drops a leaf, each refused; an inception that commits two authorities, one that commits
+  255, and one that commits 256, refused; an inception that commits an authority of a kind not
+  known, held and not behind, with its leaf from the bytes carried, and a leaf of a kind that
+  keeps no key; a rotation under an authority of a kind not known, held behind; a rotation made
+  beside a device, with that device's signature, and the same without it, refused; a rotation
+  that says 255 and one that says a value not known, each held behind and ranked no better than
+  one made alone; an event of another kind with a value there, refused; a key and a signature
+  each with a length of four bytes; an identifier with a first byte not known, and two alike but
+  for that byte, unequal; an event of a kind not known with enough signers, held behind, and one
+  with too few, refused; a kind not known against a count event at a parting; a form event
+  against an equal event, and one that names a lower form, refused; a pair with one half
+  failing; an event longer than a frame; counts of zero, of three and unequal, refused; a
+  rotation that saving makes, and the two ways of replacing the words; and FIPS 205's own
+  vectors for SLH-DSA-SHA2-256s, passing, with a signature of each of two implementations
+  verified by the other. The threat model changes when this is built: that removing a device
+  does not retire its key against a parting beneath and a rotation does; that words not yet
+  saved on a device are the identity; what the log holds against a break of the way devices
+  sign, and what follows a first recovery; what a contact and a host read of a log; and that a
+  device with only a phrase takes one drive's word for the event it extends. It ships in the
+  minor version that names this RFC.
 - `kotton`: the handshake over QUIC and over a circuit, in place of mutual TLS as the bearer of
   identity, answered in the user daemon with `kquicd` carrying its frames; an operator admitted
   by the operator set of the program it operates, a gateway by pairing and named in no log, a
