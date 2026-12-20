@@ -132,9 +132,15 @@ identity key only beside the master secret and the content key; any other list i
 a key is derived. A later seal of a person's copy lists at least what the copy it replaces
 lists, but for one entry: the words of a recovery phrase not yet saved, below, which a later
 version of the copy lists, sealed under a secret of their own, and which goes when their person
-types them back or discards them. At a contact's door it presents the pair's key for the hour
-and no key of its own. The machine's key is not presented to a drive or to another device. Two
-people who share a machine share no key a mailbox or a storage sees.
+types them back or discards them. No key stands for the identity, below, so the version of the
+copy that is written once the log is signed by devices lists no identity key: it lists the
+master secret, the content key and the device key as before, and with the first two the seed a
+person's receiving keys are made from (RFC 0007), which is held as the data keys are, read only
+while the unlock is open, given to a device that joins as they are, and never a key that signs.
+The recovery copy a drive keeps holds no such seed: a recovery makes a new one. At a contact's
+door it presents the pair's key for the hour and no key of its own. The machine's key is not
+presented to a drive or to another device. Two people who share a machine share no key a mailbox
+or a storage sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It is
 signed by the person's devices, as below, and it names one change: a key admitted, or a key
@@ -523,19 +529,19 @@ guardians' authority is spoken of on this page and is given no number here: its 
 and their algorithms are for the page that builds guardians, so that nothing of theirs is fixed
 before it is designed.
 
-**What the first release needs of the pair.** Three things, written here so that none is
-assumed: an implementation of SLH-DSA-SHA2-256s that has been audited; the standard's own test
-vectors passing in the reference; and review of this page's use of it from outside, before the
-tag. If any of the three is not met when the tag is due, nothing follows of itself: the
-maintainer decides then between two things, and this page is amended before the tag to say
-which. One is to hold the tag until all three are met. The other is to change the kind: kind 1
-is then a phrase's authority whose kept key is an Ed25519 key alone, so that an inception still
-commits kind 1, and the pair takes a later number and arrives with a later version as a kind a
-person moves to by replacing their words, above. What that second choice costs is for good, and
-is the one thing here that no later version repairs: for an identity made so, a holder that has
-never held its log has no anchor that rests on the hash from that identity's first rotation on,
-since that rotation shows an Ed25519 kept key beneath everything after, and moving to the pair
-later does not give such a holder one. Its person is told so.
+**What the first release rests the pair on.** No implementation of SLH-DSA-SHA2-256s that has
+been independently audited was found (2026-12-20). The first release carries the pair all the
+same, on an implementation that has not been audited, and says so plainly, where it says what it
+rests on and where a person's recovery is spoken of. Both signatures must check, so a rotation
+under the pair is never easier to make without the phrase than one under an Ed25519 key alone,
+whatever is found in that implementation. Two things stand in the audit's place, and neither is
+an audit: the standard's own test vectors for key generation, signing and verification pass in
+the reference; and the reference's implementation agrees with a second, written apart from it,
+each verifying what the other signs. The implementation is replaced by another, an audited one
+when there is one, with nothing written changed: a key, a signature and the making of both are
+the standard's, so every holder checks an event already written as it did, and no log, no words
+and no identifier moves. Review of this page's use of the pair from outside is still wanted
+before the tag, and where none is had the release says that the design is unreviewed.
 
 A phrase makes its keys by one rule, which is its kind's for good. A phrase is 24 words by
 BIP-39, which carry 256 bits, and no shorter phrase is one. It gives 32 bytes, the first 32 of
@@ -613,10 +619,26 @@ device event carries a new one, so a withdrawn device's signature is refused by 
 the withdrawal, and a device that still stands signs again under the root that replaced it. The
 rule is applied when a holder first takes a signature, and one taken stays taken: a later change
 of the devices does not undo what a holder checked while the signer stood. A holder that lacks
-the event named cannot check until it holds the log that far. What a device signs for its person
-outside the log, what each such signature covers, and who is given the log to check it by, are
-for the page that says what a device signs and opens outside the log; this page settles how one
-is checked, and nothing here says what a message to a person is sealed to.
+the event named cannot check until it holds the log that far.
+
+What such a signature carries is one form, whatever is signed. The message signed is the tag of
+its kind (RFC 0010), a zero byte, the digest of the event named, 32 bytes, and then the kind's
+own bytes: so a signature says which root it was made under, and is carried under no other.
+Beside the signature go the byte for the way its signer is shown and what that way carries, as
+an event's signature has them: in way 1 the key with its kind and its length, the key's blind
+and the six values beside its path. The event named is the latest its signer holds. One device
+signs, and for an everyday act that is enough whatever the counts say. The counts are of events,
+and of an act outside the log only where a page holds that act to them by name, as RFC 0007
+holds the act that asks a storage to remove: such an act carries as many signatures in this form
+as the count asks, of which one, and no more than one, may be an authority's, shown in way 2. An
+authority signs nothing else outside the log. What a device signs for its person outside the
+log, who is shown its key by it, and what a message to a person is sealed to, are RFC 0007's.
+
+Of this, what is fixed once released is what the log fixes and no more: the two ways, by their
+numbers, and how a path is checked against an event of form 1. What changes with a new version:
+the bytes a signature and what shows its signer are carried in outside the log, which are a
+request's and change as a request does (VERSIONING.md); what a kind signs after the digest,
+which changes by that kind's next tag (RFC 0010); and a way of showing a signer, added as above.
 
 A signer's key is shown this way to a contact and to no app. A contact then holds the key of
 each device that signed an event of the log it holds or a signature sent to it, and of no other
@@ -628,6 +650,26 @@ digest, so a way that shows a contact a key made for it alone, or that enough si
 which, arrives as a kind, with a form where it needs another root, in the log the person already
 has. At a contact's door the handshake is as it was, the pair's key for the hour and no
 device's: a signer's key crosses inside the channel, with what it signed.
+
+**A log made for one host is signed as the identity's is, and carries the same counts.** Where a
+page builds a log of a person's for one host, a name, so that two hosts of theirs hold no key
+and no identifier in common, that log is held to this page as the identity's log is, and three
+rules are stated here so that no page builds one otherwise. No key stands for a name. Its events
+are signed by the person's devices, each by a key that is that device's for that name and is on
+that device alone, shown under that log's own signers' root; nothing is signed, opened or made
+under a key that is the name's and no device's, and every device the identity's log admits signs
+for each name. It carries the same counts by the same rule: an event that writes counts in the
+identity's log is written, with those counts, to each name's log, so what two must change in the
+identity's log one device does not change at a host. And an act that takes two signers takes two
+at each name: the device that signs second signs one event for each name, and is shown them, in
+words, as one act with each program named. A recovery rotation of a name's log is under an
+authority the person's recovery method makes for that name, alone and under no count, as it is
+in the identity's. A name's log says its form as any log does, and its form is raised as the
+identity's is. So each host is shown whether its tenant's acts that change their identity take
+one device or two, and the form, each alike at every host of that person: that is conceded, in
+the row for the counts and the form. How a device's key for a name is made, what a host is
+handed in place of the identity, and how a recovery reaches every name, are for the page that
+builds names.
 
 **What the log shows of time and of devices is settled here.** Of time, nothing: no event covers
 or carries a clock, a date, a duration or a time zone, and events are ordered by their sequence
@@ -958,7 +1000,11 @@ made there by a device that holds the withdrawal.
   the device cannot tell that from a drive that names the wrong event, an earlier one to drop
   what was written since or a later one where its rotation is left to the side that holds the
   log. A guardian's claim is answered with a sealed copy no guardian opens, since the copy is
-  sealed under a phrase. And a device the log admits can replace the sealed copy a drive keeps.
+  sealed under a phrase. And a device the log admits can replace the sealed copy a drive keeps:
+  replacing it is an everyday act, one device's, since the copy is replaced at every change of
+  keys and one device has to be able to keep it current. The person is told so where the copy is
+  spoken of; what would keep an admitted device from replacing it is left open, below, and the
+  stronger rule is not given up.
 - A landlord learns the whole history of the person's devices, each key and the order in which
   it was admitted and withdrawn, from the first. Before, it learned the devices introduced to
   it. Two landlords of one person hold the same log and the same device keys, and can tell they
@@ -1024,9 +1070,9 @@ made there by a device that holds the withdrawal.
   Its signer makes it again. That is so of every device event, an admission as much as a
   removal: what a person's devices signed and had not yet delivered, a reach note among them, is
   refused by a holder of the event until it is shown again under the new root, and one already
-  taken is kept. What that asks of a thing signed, sent and collected later, and of a contact
-  who holds no note it can take until the next arrives, is for the page that says what a device
-  signs outside the log to weigh.
+  taken is kept. A thing signed, sent and collected later is asked for again by the answer that
+  asks a sender to seal again, and a contact goes on sealing to the receiving keys of the note
+  it took until the next arrives (RFC 0007).
 - A holder that does not know the form a log has moved to, or a kind of event, of key or of
   authority in it, holds that log as far as the event before, and goes on admitting what that
   much of the log admits, a device withdrawn since among them, until it runs a version that
@@ -1125,9 +1171,8 @@ made there by a device that holds the withdrawal.
   the event and is not behind; a holder keeps nothing of a chain it did not take and reports
   none; one frame holds an initiator's events; the vectors hold the form built and not this one;
   and nothing asks a second device to sign. A sealed copy still lists an entry it calls the
-  identity key, above: once this is built that entry signs no event and stands for no identity,
-  and whether the list keeps it, and for what, is for the page that says what a device signs and
-  opens outside the log.
+  identity key, above: the copy written once this is built lists none, and lists the seed of the
+  receiving keys, which no copy holds today (RFC 0007).
 - Left open, each a follow-up and not a reason to wait: whether a contest window, should one be
   designed, is to decide between two rotations of the same standing; whether a drive should
   name, and `identity rotate` write over, the last event before any authority was added after
@@ -1175,25 +1220,33 @@ made there by a device that holds the withdrawal.
   concessions page gains a row for the keys a contact holds, a row for the counts and the form a
   holder reads, and a row for what a holder of whole copies reads of devices and recovery
   methods; and `design/fixed.md` lists what the first release fixes, each with why, beside what
-  changes with a version and what with a form. RFC 0003's lines for `identity create`,
-  `recovery` and `rotate` are corrected for words kept until saved and for a form with no
-  contest window. The vectors, which RFC 0006 holds for events and which are made again in this
-  form, carry: each kind of event in its 207 bytes with the list of its fields, the digest and
-  the signatures; each root from its leaves, one leaf, an odd row and a filled row among them,
-  and an empty commitment, refused; a phrase to its three keys and its leaf; a rotation whose
-  kept key does not make the leaf, one that commits its own leaf, and an event that drops a
-  leaf, each refused; an identifier with a first byte not known, and two alike but for that
-  byte, unequal; an event of a kind not known with enough signers, held behind, and one with too
-  few, refused; a kind not known against a count event at a parting; a form event against an
-  equal event, and one that names a lower form, refused; a pair with one half failing; an event
-  longer than a frame; counts of zero, of three and unequal, refused; a rotation that saving
-  makes, and the two ways of replacing the words; and FIPS 205's own vectors for
-  SLH-DSA-SHA2-256s, passing. The threat model changes when this is built: that removing a
-  device does not retire its key against a parting beneath and a rotation does; that words not
-  yet saved on a device are the identity; what the log holds against a break of the way devices
-  sign, and what follows a first recovery; what a contact and a host read of a log; and that a
-  device with only a phrase takes one drive's word for the event it extends. It ships in the
-  minor version that names this RFC.
+  changes with a version and what with a form. By amendment, for what a device signs and opens
+  outside the log: this page says what a signature outside the log carries, that a log made for
+  one host is signed by devices and carries the same counts, that the sealed copy lists no
+  identity key, and what the first release rests the pair on, an implementation that is not
+  audited; RFC 0007 says what is signed, what a message is sealed to and the four forms the
+  first release fixes beside the log, which `design/fixed.md` lists; and the concessions page
+  gains a row for the note a contact is sent, a row for the seed a person's devices share and a
+  row for the implementation the pair rests on. The threat model's line for a contact changes
+  when this is built. RFC 0003's lines for `identity create`, `recovery` and `rotate` are
+  corrected for words kept until saved and for a form with no contest window. The vectors, which
+  RFC 0006 holds for events and which are made again in this form, carry: each kind of event in
+  its 207 bytes with the list of its fields, the digest and the signatures; each root from its
+  leaves, one leaf, an odd row and a filled row among them, and an empty commitment, refused; a
+  phrase to its three keys and its leaf; a rotation whose kept key does not make the leaf, one
+  that commits its own leaf, and an event that drops a leaf, each refused; an identifier with a
+  first byte not known, and two alike but for that byte, unequal; an event of a kind not known
+  with enough signers, held behind, and one with too few, refused; a kind not known against a
+  count event at a parting; a form event against an equal event, and one that names a lower
+  form, refused; a pair with one half failing; an event longer than a frame; counts of zero, of
+  three and unequal, refused; a rotation that saving makes, and the two ways of replacing the
+  words; and FIPS 205's own vectors for SLH-DSA-SHA2-256s, passing, with a signature of each of
+  two implementations verified by the other. The threat model changes when this is built: that
+  removing a device does not retire its key against a parting beneath and a rotation does; that
+  words not yet saved on a device are the identity; what the log holds against a break of the
+  way devices sign, and what follows a first recovery; what a contact and a host read of a log;
+  and that a device with only a phrase takes one drive's word for the event it extends. It ships
+  in the minor version that names this RFC.
 - `kotton`: the handshake over QUIC and over a circuit, in place of mutual TLS as the bearer of
   identity, answered in the user daemon with `kquicd` carrying its frames; an operator admitted
   by the operator set of the program it operates, a gateway by pairing and named in no log, a
