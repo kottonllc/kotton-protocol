@@ -110,7 +110,10 @@ one from after do not verify each other's signatures of that kind.
   signatures, a delivery's acknowledgement, a reach note and a message's sender signature. RFC
   0007's three are among them: what a door's label signs to stand, what a caller's label signs
   to open, and what an operator signs to ask. They begin with ASCII bytes that carry no number
-  and no zero byte, and RFC 0007's sentences are corrected by the change that moves each.
+  and no zero byte, and RFC 0007's sentences are corrected by the change that moves each. Two
+  kinds RFC 0007 names are signed by nothing today and are owed a row with the change that
+  builds each: the answer that asks a sender to seal again, and a new seed for a person's
+  devices.
 - No release of this repository is tagged while a kind is signed without a row, or with a row
   not built. After the first release a row is added by an RFC that says so. Until every kind
   has moved, a holder of two kinds of signature under one key relies, for the kinds not yet

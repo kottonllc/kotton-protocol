@@ -137,10 +137,11 @@ copy that is written once the log is signed by devices lists no identity key: it
 master secret, the content key and the device key as before, and with the first two the seed a
 person's receiving keys are made from (RFC 0007), which is held as the data keys are, read only
 while the unlock is open, given to a device that joins as they are, and never a key that signs.
-The recovery copy a drive keeps holds no such seed: a recovery makes a new one. At a contact's
-door it presents the pair's key for the hour and no key of its own. The machine's key is not
-presented to a drive or to another device. Two people who share a machine share no key a mailbox
-or a storage sees.
+The recovery copy a drive keeps holds no such seed: a recovery makes a new one. Both copies hold
+the secret a person's door keys are made from (RFC 0007), which signs nothing and is given to a
+device that joins as the data keys are. At a contact's door it presents the pair's key for the
+hour and no key of its own. The machine's key is not presented to a drive or to another device.
+Two people who share a machine share no key a mailbox or a storage sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It is
 signed by the person's devices, as below, and it names one change: a key admitted, or a key
@@ -533,15 +534,17 @@ before it is designed.
 been independently audited was found (2026-12-20). The first release carries the pair all the
 same, on an implementation that has not been audited, and says so plainly, where it says what it
 rests on and where a person's recovery is spoken of. Both signatures must check, so a rotation
-under the pair is never easier to make without the phrase than one under an Ed25519 key alone,
-whatever is found in that implementation. Two things stand in the audit's place, and neither is
-an audit: the standard's own test vectors for key generation, signing and verification pass in
-the reference; and the reference's implementation agrees with a second, written apart from it,
-each verifying what the other signs. The implementation is replaced by another, an audited one
-when there is one, with nothing written changed: a key, a signature and the making of both are
-the standard's, so every holder checks an event already written as it did, and no log, no words
-and no identifier moves. Review of this page's use of the pair from outside is still wanted
-before the tag, and where none is had the release says that the design is unreviewed.
+under the pair is never easier to make without the phrase than one under an Ed25519 key alone.
+Two things stand in the audit's place, and neither is an audit: the standard's own test vectors
+for key generation, signing and verification pass in the reference; and the reference's
+implementation agrees with a second, by other authors, each verifying what the other signs and
+both making the same key from the same seed. The implementation is replaced by another, an
+audited one when there is one, with nothing written changed, provided this one makes what the
+standard says, for which the vectors and the second implementation are evidence and not proof: a
+key, a signature and the making of both are the standard's, so every holder checks an event
+already written as it did, and no log, no words and no identifier moves. Review of this page's
+use of the pair from outside is still wanted before the tag, and where none is had the release
+says that the design is unreviewed.
 
 A phrase makes its keys by one rule, which is its kind's for good. A phrase is 24 words by
 BIP-39, which carry 256 bits, and no shorter phrase is one. It gives 32 bytes, the first 32 of
@@ -1070,9 +1073,9 @@ made there by a device that holds the withdrawal.
   Its signer makes it again. That is so of every device event, an admission as much as a
   removal: what a person's devices signed and had not yet delivered, a reach note among them, is
   refused by a holder of the event until it is shown again under the new root, and one already
-  taken is kept. A thing signed, sent and collected later is asked for again by the answer that
-  asks a sender to seal again, and a contact goes on sealing to the receiving keys of the note
-  it took until the next arrives (RFC 0007).
+  taken is kept. A contact goes on sealing to the receiving keys of the note it took until the
+  next arrives (RFC 0007); what this asks of a message sent and collected later is with how a
+  message shows its sender, which RFC 0007 leaves open.
 - A holder that does not know the form a log has moved to, or a kind of event, of key or of
   authority in it, holds that log as far as the event before, and goes on admitting what that
   much of the log admits, a device withdrawn since among them, until it runs a version that
@@ -1224,7 +1227,7 @@ made there by a device that holds the withdrawal.
   outside the log: this page says what a signature outside the log carries, that a log made for
   one host is signed by devices and carries the same counts, that the sealed copy lists no
   identity key, and what the first release rests the pair on, an implementation that is not
-  audited; RFC 0007 says what is signed, what a message is sealed to and the four forms the
+  audited; RFC 0007 says what is signed, what a message is sealed to and the three forms the
   first release fixes beside the log, which `design/fixed.md` lists; and the concessions page
   gains a row for the note a contact is sent, a row for the seed a person's devices share and a
   row for the implementation the pair rests on. The threat model's line for a contact changes

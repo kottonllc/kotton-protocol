@@ -5,7 +5,7 @@ purpose and none is found out later.
 
 What is fixed is narrow, and it is two things. The first is the events already written in an
 identity's log, and how each is checked (RFC 0005). An event that is written stays written and
-is read by the rules it was written under. The second is four forms beside the log, which the
+is read by the rules it was written under. The second is three forms beside the log, which the
 build of another person, or a person's own store, reads (RFC 0007): they are listed after the
 log's rows, each with what of it is fixed and what is not. Nothing else of a person's is fixed
 by this page: not a document, not what a message or a record says, not what they will file next,
@@ -40,7 +40,7 @@ end.
 | RFC 0006's rule for which bytes are an Ed25519 key and which a signature under one, for the kinds form 1 names | two holders that differed on one signature would differ on which chain stands | move to another kind of key when a version names one | keys of that kind are read by that rule. A changed rule is a new kind |
 | What a holder has been shown, it holds: the keys of the devices that signed toward a contact, the kind of every event, the whole log and when each event arrived at a host, the counts, the form, the key a recovery method shows and, from a recovery on, the key it was made by | a copy cannot be called back | withdraw a device and admit it again under a new key; replace the recovery words, which commits new keys; leave a host. None takes back what was held | it is why what the log shows each holder is decided in form 1 and written on the [concessions](concessions.md) page |
 
-## Fixed: four forms beside the log
+## Fixed: three forms beside the log
 
 Each of these is read by a contact's build, which a person cannot change, or by a person's own
 store for as long as they keep what is in it. What is fixed of each is its numbers and what
@@ -48,12 +48,14 @@ each number means: a number once given is given to nothing else, and a reader th
 does not know refuses it and never reads it as another. So each is extended by a new number,
 with a new version, and never by changing what an old one means.
 
+A fourth form is owed before the first tag and is not on this list yet: the filed record's, with
+what a filed message keeps of who sent it (RFC 0007, left open).
+
 | What is fixed | Why it must be | What a person can do | What would have to be true to change it |
 | --- | --- | --- | --- |
-| A reach note's list of receiving keys: an entry is a kind in one byte, a length, a key and a span of hours; kind 1 is an X25519 key, with how a seal is made to it; an entry of a kind a reader does not know is refused and never read as another; a span is at most 168 hours; a contact drops the keys made under an earlier set of a person's devices when it takes a note made under a later; and a sender with no key in span does not send (RFC 0007) | a contact's build reads the list and seals by it, and a key that one build read as one kind and another as a second would be sealed to by a rule its holder does not open by | nothing is asked of them. Their devices choose how the keys are made, how long each lasts within the bound and how often a note goes, and move to another kind by listing it beside the old for as long as a contact of theirs does not know it | kind 1 means what it means for as long as a note lists it. Another algorithm, or a key for each device, is another kind, added with a version. A longer span than the bound is a later form of the note, under its next tag |
-| The answer that asks a sender to seal again: that it is a kind of thing handed, names a seal by the envelope's own key and by nothing inside it, carries a note, and is signed and sealed as anything handed is; and that a sender acts on it only for a message still waiting in its outbox, and seals only to a key of a note it has taken (RFC 0007) | both ends are other people's builds to each other: one makes the answer and one acts on it. An answer a sender read more widely would let whoever makes one choose what a sender seals to | nothing is asked of them. A message that is not taken after the bound stays in their outbox and goes again when they say | the kind's meaning stays. How many times a sender seals again, when a device answers and what a person is shown change with a version |
-| A message's id: that it is made by the sender, is inside the seal and under the sender's signature and nowhere outside, is kept through every seal of the message, and is what an acknowledgement names (RFC 0007) | a message sealed twice must be filed once, by a recipient on any version, and an id outside the seal would let a host join the two seals | nothing is asked of them | an id that exists stays as made. Where an id sits is the signed message's form, which changes by its next tag for messages signed afterwards |
-| The filed record's form 1: its form in one byte, what it is, the other person's identifier, the message's id, the signed message as signed, and the signature with what showed its signer; sealed under the data keys as every record is, with no transport seal and no receiving secret kept (RFC 0007) | what a person filed is theirs for as long as they keep it, so a version that could no longer read it would take it from them | keep, export or delete what they filed, as any record. Nothing of it is opened by a receiving key, so replacing those takes nothing from their history | a record filed in form 1 is read as form 1. A later form takes the next number and is written beside it, never in place of a record already filed |
+| A reach note's list of receiving keys: an entry is a kind in one byte, a length, a key and a span of hours; kind 1 is an X25519 key, with how a seal is made to it; an entry of a kind a reader does not know is refused and never read as another; kind 255 carries two more bytes of its number before its length; a span is at most 168 hours; a note names no hour more than 90 days ahead; a reader takes any count and holds at most 32; a note carries the person's door key for that contact, of kind 1 an X25519 key, from which the pair's doors are made; a note, and nothing else, is also taken in a channel at the pair's door, sealed to no receiving key; a contact drops the keys made under an earlier set of a person's devices when it takes a note made under a later; and a sender with no key in span does not send (RFC 0007) | a contact's build reads the list and seals by it, and a key that one build read as one kind and another as a second would be sealed to by a rule its holder does not open by | nothing is asked of them. Their devices choose how the keys are made, how long each lasts within the bound and how often a note goes, and move to another kind by listing it beside the old for as long as a contact of theirs does not know it | kind 1 means what it means for as long as a note lists it. Another algorithm, or a key for each device, is another kind, added with a version. A longer span than the bound is a later form of the note, under its next tag |
+| The answer that asks a sender to seal again: that it is a kind of thing handed, names a seal by the envelope's own key and by nothing inside it, carries a note, and is signed and sealed as anything handed is; and that a sender acts on it only for a message still waiting in its outbox, and seals only to a key of a note it has taken; and that an acknowledgement and an answer are neither acknowledged nor answered (RFC 0007) | both ends are other people's builds to each other: one makes the answer and one acts on it. An answer a sender read more widely would let whoever makes one choose what a sender seals to | nothing is asked of them. A message that is not taken after the bound stays in their outbox and goes again when they say | the kind's meaning stays. How many times a sender seals again, when a device answers and what a person is shown change with a version |
+| A message's id: that it is made by the sender, is inside the seal and nowhere outside, is kept through every seal of the message, and is what an acknowledgement names (RFC 0007) | a message sealed twice must be filed once, by a recipient on any version, and an id outside the seal would let a host join the two seals | nothing is asked of them | an id that exists stays as made. Where an id sits inside the seal changes with a version, for messages made afterwards |
 
 ## Changeable only for identities made later
 
@@ -88,17 +90,17 @@ the change by running the version, and nothing is asked of their log.
 - When a device offers its person a form event.
 - A kind of receiving key, a key for each device among them, and what is sealed to it by; how a
   person's devices make their receiving keys, share what they are made from and replace it; how
-  long a key lasts within the bound, how many days are handed ahead and how often a note is sent
-  (RFC 0007).
-- How many times a sender seals again, and a later form of the filed record, written beside the
-  first.
+  a person's devices make a door key, keep its secret and replace it; how long a key lasts
+  within the bound, how many days are handed ahead and how often a note is sent (RFC 0007).
+- How many times a sender seals again, and how many answers a device gives in a day.
 - What a holder keeps of a chain it did not take, and how it tells its person.
 - The handshake, its frames and its bounds, by its own version byte (RFC 0005), and every
   request inside a channel.
 - What a device gives a contact of the log, and when.
 - The implementation that signs and checks SLH-DSA-SHA2-256s. What is written is the standard's,
-  so another implementation, an audited one among them, takes its place with no event, no words
-  and no identifier changed.
+  provided this implementation makes what the standard says, for which the vectors and a second
+  implementation are evidence and not proof; so another implementation, an audited one among
+  them, takes its place with no event, no words and no identifier changed.
 
 ## Changeable with a later form
 
