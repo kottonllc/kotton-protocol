@@ -162,10 +162,10 @@ log's own rule, below.
 
 **An event's digest covers the keys it names through a root.** An event that names device keys,
 which is an inception, a recovery rotation or a device event, carries a device root of 32 bytes
-in what its digest covers. The keys it names, the change where it is a device event, and a salt
-are carried beside the root, and the digest does not cover them. So the identity's identifier,
-which is its inception's digest, covers its first device's key, and an event has one digest
-whether or not a copy of it carries the keys.
+in what its digest covers. The keys it names, the change, which is a key admitted on an
+inception and on a recovery rotation, and a salt are carried beside the root, and the digest
+does not cover them. So the identity's identifier, which is its inception's digest, covers its
+first device's key, and an event has one digest whether or not a copy of it carries the keys.
 
 The root is made with SHA-256. The salt is 32 random bytes, made for the one event by the device
 that writes it. Each key the event names gives a leaf. The key's blind is HMAC-SHA256, keyed
@@ -347,17 +347,20 @@ the signer and those bytes, and the length of the signature and its bytes. What 
 has a length of its own so that a holder steps over a way it does not know: it keeps those bytes
 as they came and reads the next signature. In way 1 what shows the signer is one byte for the
 key's kind, the key's length and the key, the key's blind, 32 bytes, one byte for how many
-values are beside its path, at most six, which is how many a path under a signers' root holds,
-and the values, 32 bytes each. In way 2 it is one byte for the authority's kind, the shown key's
-length and the key, one byte that is 0 or 1, then the kept key's digest, 32 bytes, where that
-byte is 0, or the kept key's length and the key where it is 1, then one byte for how many values
-are beside its path, at most eight, and the values. That byte is 1 where a recovery rotation
-carries the key its authority kept, beside the signature under it, and nowhere else: an event of
-a kind this page names that is no recovery rotation and carries a kept key is no event. In
-either way, another value in a byte this paragraph gives its values, or bytes left over within
-what shows the signer, are no event. The authorities are a count and then each of them: one byte
-for its kind, the shown key's length and the key, and the 32 bytes that are the kept key's
-digest, or zeros for a kind that keeps none. They are carried in ascending order of their
+values are beside its path, at most six, and the values, 32 bytes each. A copy that says more
+than six is no event. A path under a signers' root holds six, so a signer shown with fewer is
+shown under no root: its signature counts for nothing and spoils nothing, and the event is read.
+In way 2 it is one byte for the authority's kind, the shown key's length and the key, one byte
+that is 0 or 1, then the kept key's digest, 32 bytes, where that byte is 0, or the kept key's
+length and the key where it is 1, then one byte for how many values are beside its path, at most
+eight, and the values. That byte is 1 where a recovery rotation carries the key its authority
+kept, beside the signature under it, and on no other kind this page names: an inception, an
+event that adds authorities, a device event, a count event or a form event that carries a kept
+key is no event. On an event of a kind a holder does not know the byte is read as it came, 0 or
+1. In either way, another value in a byte this paragraph gives its values, or bytes left over
+within what shows the signer, are no event. The authorities are a count and then each of them:
+one byte for its kind, the shown key's length and the key, and the 32 bytes that are the kept
+key's digest, or zeros for a kind that keeps none. They are carried in ascending order of their
 leaves, as bytes, and none twice. An inception, a recovery rotation and an event that adds
 authorities carry at least one. A device event, a count event and a form event carry none, and
 the count is zero. An event of a kind a holder does not know carries as many as it came with,
@@ -365,8 +368,9 @@ which may be none. The devices are one byte, 0 where the copy carries the roots 
 where it is whole, and any other value is no event. A whole copy then carries the salt, 32
 bytes, one byte for the change, which is 1 on an inception and on a recovery rotation and 1 or 2
 on a device event, a count of keys, from 1 to 64 and 1 on a device event, and each key as one
-byte for its kind, its length and its bytes. The keys are carried ascending by kind and then by
-their bytes, and none twice. Only an inception, a recovery rotation and a device event are
+byte for its kind, its length and its bytes. The keys are carried ascending by kind, and within
+a kind by their bytes compared from the first byte on, a key that is the beginning of a longer
+one before it, and none twice. Only an inception, a recovery rotation and a device event are
 carried whole, and on every other kind the byte is 0. This is what a holder reads before it
 checks anything. Whether the authorities carried make the commitment, the keys the roots, and
 each signature checks under the signer shown, is as the rest of this page says.
