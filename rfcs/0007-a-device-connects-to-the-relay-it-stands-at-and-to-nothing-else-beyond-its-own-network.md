@@ -42,7 +42,7 @@ channel, under the operator's key, and the relay reads no header and no clock fo
 A reach note names a list of relays, and a mailbox stands at a set of them. A device stands at
 one, which its person sets and may replace. A delivery is made on every path to the person at
 once, each relay in their note and the sender's own, with the same sealed bytes on each; the
-first acknowledgement a device of theirs signs is the answer, and the recipient keeps one copy,
+first acknowledgement from a device of theirs is the answer, and the recipient keeps one copy,
 known by the envelope's own key, which is fresh for each envelope.
 
 A person's things on a host are in two places. A mailbox holds what is sent to them while their
@@ -920,17 +920,17 @@ key the note hands for that relay. A device makes a delivery on every such path 
 each relay it stands at to each relay the note names, with the same sealed bytes on each. On
 each path it opens the label the recipient's devices stand under, and where the answer is that
 nobody holds that door, the label made for their mailbox, below. A join is not a delivery: where
-what answers a door is the recipient's mailbox, the delivery is carried and not yet signed for.
-A delivery leaves the outbox when an acknowledgement comes back that a device of the recipient's
-signed, checked by the recipient's log (RFC 0005), and the first that holds is the answer. Until
-then the sender's device tries it again, whether or not a mailbox carried it, so a delivery a
-mailbox holds is also still with its sender. An envelope's own key, a public value made fresh
-for each seal, names that one seal: a mailbox, and a device that has not yet opened it, know a
-copy of a seal by that key and take no second. A message is known by its id, which is inside the
-seal and is kept through every seal of it, below: a recipient that has filed a message under
-that id files no second, and signs for it again. A channel copy goes the same way to each
-member. An open for a circuit, to a mailbox or a storage or at first contact, is asked of each
-relay the device stands at, at once; the first that joins is kept and the others are closed.
+what answers a door is the recipient's mailbox, the delivery is carried and not yet
+acknowledged. A delivery leaves the outbox when an acknowledgement comes back under a seal that
+opens as the recipient's, below, and the first that holds is the answer. Until then the sender's
+device tries it again, whether or not a mailbox carried it, so a delivery a mailbox holds is
+also still with its sender. An envelope's own key, a public value made fresh for each seal,
+names that one seal: a mailbox, and a device that has not yet opened it, know a copy of a seal
+by that key and take no second. A message is known by its id, which is inside the seal and is
+kept through every seal of it, below: a recipient that has filed a message under that id files
+no second, and acknowledges it again. A channel copy goes the same way to each member. An open
+for a circuit, to a mailbox or a storage or at first contact, is asked of each relay the device
+stands at, at once; the first that joins is kept and the others are closed.
 
 No relay's answer keeps a device from the rest of its set: each path is asked whatever another
 answered, and what one relay says of a far relay is said of that path only. What a device says
@@ -952,13 +952,13 @@ again, asking no one. Nothing falls back to a direct dial by itself.
   makes S times R paths, with the same sealed bytes on each; the reference, whose device stands
   at one relay, makes R. As the reference does it, the paths are raced: as soon as one door's
   answer settles the delivery, the paths still out are dropped, and a copy of theirs that lands
-  anyway is dropped by its id and signed for again. A range of a share is delivered as a message
-  is, so a large share sent by a person with several relays is sent on each of them until one
-  path settles each range. With one relay on each side it is one path. With several, a person
-  notices a large share taking more of their own line out, by up to as many times as the paths,
-  for as long as the race for each range lasts. What bounds it is the size of the two sets,
-  which are the two people's own, the size of a range, and that a race ends at the first answer
-  that settles.
+  anyway is dropped by its id and acknowledged again. A range of a share is delivered as a
+  message is, so a large share sent by a person with several relays is sent on each of them
+  until one path settles each range. With one relay on each side it is one path. With several, a
+  person notices a large share taking more of their own line out, by up to as many times as the
+  paths, for as long as the race for each range lasts. What bounds it is the size of the two
+  sets, which are the two people's own, the size of a range, and that a race ends at the first
+  answer that settles.
 
 **What a relay says of a far relay is its own word, in one form, and changes nothing a device
 holds.** Everything a device is told of a far relay, but for a circuit that joined and then
@@ -1026,16 +1026,21 @@ off it. Pairing by invitation onto one relay stays, for people who mean to share
 for a person (RFC 0005). Whatever is signed for one outside their log is signed by one of their
 devices, by its own key, in the form RFC 0005 gives a signature outside the log, and is checked
 by the log as an event's is. What is signed so: the record a person sends at a contact's
-pairing; a reach note; a grant, an acknowledgement and an answer that asks for a seal again,
-each handed to another person; the sealed recovery copy a storage keeps, when it is replaced;
-and the act that asks a storage to remove, with its cancel, below. Each is an everyday act,
-which one device makes alone whatever the counts in the log say, but for the one this page holds
-to the counts, the act that asks a storage to remove. So enrolling a mailbox or a storage,
-moving the mailbox and signing a reach note are each one device's: a person leaves a host from
-whichever device they have in hand, and a note one device signed is put right by a later note
-from another. Replacing the sealed recovery copy is one device's too, as RFC 0005 has it. How a
-message, a channel copy or a share shows who sent it is not on this list and is not decided
-here: it is left open, below.
+pairing; a reach note; a grant handed to another person; the sealed recovery copy a storage
+keeps, when it is replaced; and the act that asks a storage to remove, with its cancel, below.
+Each is an everyday act, which one device makes alone whatever the counts in the log say, but
+for the one this page holds to the counts, the act that asks a storage to remove. So enrolling a
+mailbox or a storage, moving the mailbox and signing a reach note are each one device's: a
+person leaves a host from whichever device they have in hand, and a note one device signed is
+put right by a later note from another. Replacing the sealed recovery copy is one device's too,
+as RFC 0005 has it. A message, a channel copy, a share, an acknowledgement and an answer that
+asks for a seal again are not on this list. None is signed: each shows who sent it by the seal
+it arrives in, to the one it is sent to and to nobody else, below. What is on the list is what
+someone other than the one it is handed to checks, or what the rest is checked by: a grant is
+checked by whoever holds what it grants, a storage acts on what it is asked, and a note carries
+the keys by which what is not signed is known. A share hands what its recipient keeps and nobody
+else checks. Where a share hands a right that a holder other than its recipient honours, that
+part is a grant and is signed.
 
 A device's key is shown, beside its signature, to the contact the signature is made toward and
 to the person's own devices, inside a seal or a channel that only they open, and to a storage
@@ -1045,9 +1050,14 @@ none: an app asks the daemon of the device it runs on, which checks for it and g
 key of a device's. A contact holds the key of each device that signed toward it and of no other,
 which RFC 0005 concedes for the log's first form.
 
-- *Chosen here.* That an app is shown no device's key and checks nothing under one. The first
-  release has no verb by which an app is handed a grant (RFC 0003), and a page that adds one
-  says who checks it.
+- *Changeable with a new version.* A thing a person signs because they chose to, a message, a
+  document or a receipt among them. Nothing on this page makes one, and none is designed. It
+  arrives with a version, as a kind of receiving key a contact lists once its build reads such a
+  thing, below, so a contact on an earlier version is sent none, nothing handed before it
+  changes, and nothing is asked of a person. - *Chosen here.* That a share goes as a message
+  does and is not signed. That an app is shown no device's key and checks nothing under one. The
+  first release has no verb by which an app is handed a grant (RFC 0003), and a page that adds
+  one says who checks it.
 - *Not built.* All of it. In the reference each of these is signed under one key that stands for
   the identity.
 
@@ -1103,11 +1113,11 @@ The receiving keys a contact holds for a person are a set, and not one key. Taki
 under the set of the notes it holds, a contact adds that note's entries to those it holds;
 taking one made under a later set, it drops every entry of an earlier set. It keeps an entry
 until its span has ended, and at most 32 for one person, those whose spans end soonest dropped
-first. To send, it seals to the entry of a kind it knows whose span holds the present hour, and
-of several the one whose span began last. A sender that holds no such entry does not send, but
-for a note, which it hands in the channel, above: what it would hand waits in its outbox, is
-shown as waiting on that person's next note, and is sealed to no key out of its span and to no
-other key.
+first; what a kind keeps longer, to open by, is that kind's to say, below. To send, it seals to
+the entry of a kind it knows whose span holds the present hour, and of several the one whose
+span began last. A sender that holds no such entry does not send, but for a note, which it hands
+in the channel, above: what it would hand waits in its outbox, is shown as waiting on that
+person's next note, and is sealed to no key out of its span and to no other key.
 
 - *Fixed once released.* The entry: a kind in one byte, a length, a key and a span, in that
   order; the numbers once given to kinds; kind 1's meaning; that an entry of a kind not known is
@@ -1136,37 +1146,55 @@ other key.
   alone, and carries no receiving key.
 
 **A message to a person is sealed to a receiving key that is one contact's alone and lasts a
-day.** Whatever one person hands another is sealed to a receiving key of the recipient's: a key
-made for the one contact who seals to it, for a span of hours. It is no device's key and no key
-that signs. It is handed to that contact by the note and to nobody else, and no two contacts are
-handed a key in common. So a receiving key says nothing of a device, of how many there are or of
-which will open, and nothing a second contact or a host holds is joined by it.
+day.** Whatever one person hands another is sealed to a receiving key of the recipient's, and by
+a sending key of the sender's: each is made for one contact, for a span of hours. Neither is a
+device's key or a key that signs. The public half of each is handed to that contact by the note
+and to nobody else, and no two contacts are handed a key in common. So neither key says anything
+of a device, of how many there are, of which sealed or of which will open, and nothing a second
+contact or a host holds is joined by it.
 
-Kind 1 is an X25519 key, 32 bytes. It is sealed to by HPKE in its base mode, which is mode 0x00,
-in one call (RFC 9180), with DHKEM(X25519, HKDF-SHA256), which is 0x0020, HKDF-SHA256, 0x0001,
-and ChaCha20-Poly1305, 0x0003, with the ASCII bytes `kotton-receive` and the kind's byte as its
-info and nothing as its associated data. The value that mode sends beside the sealed bytes is
-the envelope's own key, a public value made fresh for each seal. That mode makes its key from
-the exchange with the envelope's key and the receiving key both, so a seal opens under the key
-it was made to and under no other, and which key opened it is a fact; and a side refuses an
-exchange that yields all zeros, as that document requires. What is sealed is what is handed,
-with its id, below, and with what shows who sent it. The seal itself says nothing of its sender:
-one who holds a receiving key can seal to it. A note, a grant, an acknowledgement and an answer
-that asks for a seal again are signed by a device, above; how a message shows its sender is left
-open, below.
+Kind 1 is two X25519 keys, 32 bytes each, 64 bytes in the entry: the first is the receiving key,
+which that contact seals to, and the second is the sending key, which its person's devices seal
+by toward that contact. Both are for that entry's span. A seal is made by HPKE in the mode that
+authenticates its sender by an asymmetric key, which is mode 0x02, in one call (RFC 9180,
+section 5.1.3), with DHKEM(X25519, HKDF-SHA256), which is 0x0020, HKDF-SHA256, 0x0001, and
+ChaCha20-Poly1305, 0x0003. It is made to the receiving key of an entry of the recipient's,
+chosen as above, and by the secret half of the sending key of the sender's own entry of kind 1
+for that recipient whose span holds the present hour, of several the one whose span began last,
+in a note of the sender's that the recipient has acknowledged. A sender whose recipient has
+acknowledged no such note hands its note first, in the channel at the pair's door, above, where
+a note is sealed to no receiving key and by no sending key. A note taken at pairing or in the
+channel at the pair's door is acknowledged there, in that channel. The info is the ASCII bytes
+`kotton-receive`, the kind's byte, the sender's identifier and the recipient's, 33 bytes each
+(RFC 0005), and nothing is the associated data. The value that mode sends beside the sealed
+bytes is the envelope's own key, a public value made fresh for each seal. That mode makes its
+key from two exchanges with the receiving key, the envelope's key's and the sending key's, so a
+seal opens under the receiving key it was made to with the sending key it was made by, and under
+no other two, and which two opened it is a fact; and a side refuses an exchange that yields all
+zeros, as that document requires. A device opens a seal by trying each receiving secret it holds
+for that contact with each sending key it holds of theirs. A contact keeps the sending key of an
+entry, to open by and for nothing else, for 168 hours after its span has ended, which is the
+week a mailbox holds what arrives, and at most 32 such keys for one person. A contact drops the
+sending keys it kept with the entries of an earlier set of devices. What is sealed is what is
+handed, with its id, below, and, where what is handed is signed, the signature with what shows
+its signer.
 
 How a person's devices come by these keys is theirs alone: no contact, relay, mailbox or storage
 reads any of it, and it changes with a new version. In this version they share a seed. It is
-kept with the data keys, in each device's sealed copy (RFC 0005), read only while that person's
-unlock is open, and is in no recovery copy. From the seed a secret steps once a day by a one-way
-function, and for each contact and day a device makes that contact's key from the day's secret
-and the pair, under a name of its own, so no key yields another. A note carries the key of the
-present day and of the seven after, each with a span of 24 hours. A device deletes a day's
-secret, and the keys made from it, when the day has ended, seven days more have passed, which is
-the week a mailbox holds what arrives, and the device has since taken what waited. So on a
-device that has been on and has taken what waited, the secret half of a receiving key is gone no
-later than fifteen days after the note that first carried it: seven days handed ahead, the day
-itself, and seven days held.
+kept in each device's sealed copy as that device's own key is kept (RFC 0005), sealed under a
+key that also needs a secret the device keeps in its own store, since a person's sending keys
+are made from it as their receiving keys are. It is read only while that person's unlock is
+open, and is in no recovery copy. A seal is made by a sending key, and opened by a receiving
+secret, where a device's signature is made; neither the seed nor a secret made from it is handed
+to another process. From the seed a secret steps once a day by a one-way function, and for each
+contact and day a device makes that contact's two keys, the receiving and the sending, from the
+day's secret and the pair, each under a name of its own, so no key yields another. A note
+carries the two keys of the present day and of the seven after, each entry with a span of 24
+hours. A device deletes a day's secret, and the keys made from it, when the day has ended, seven
+days more have passed, which is the week a mailbox holds what arrives, and the device has since
+taken what waited. So on a device that has been on and has taken what waited, the secret half of
+a receiving key, and of a sending key, is gone no later than fifteen days after the note that
+first carried it: seven days handed ahead, the day itself, and seven days held.
 
 The seed is replaced at once when a device is withdrawn and at a recovery, and each week
 besides. A new seed is sealed to each device that stands, to an opening key that is that
@@ -1177,42 +1205,111 @@ far and the log admits its signer. Every seed carries the set of devices it was 
 withdrawal ends every seed made before it, whoever made it: none is handed out after, and each
 is deleted when the spans already handed, and the days they are held, have passed. A device that
 joins is given the seed in force by the join, with the data keys. A weekly replacement ends what
-a copy of the seed alone opens. It does not end what a device opens: a device opens each new
-seed for as long as the log admits it. A withdrawal reaches each contact with the next note that
-contact takes, and no later than the end of the spans it held, a week. A contact is sent a note
-about weekly, each contact on a schedule of its own, and at once after a withdrawal or a
-recovery.
+a copy of the seed alone opens and seals by once the keys already handed have passed, fifteen
+days at most. It does not end what a device opens: a device opens each new seed for as long as
+the log admits it. A withdrawal reaches each contact with the next note that contact takes, and
+no later than the end of the spans it held, a week. A contact is sent a note about weekly, each
+contact on a schedule of its own, and at once after a withdrawal or a recovery.
 
-- *Fixed once released.* Kind 1: that it is an X25519 key and how a seal is made to it. A
-  contact's build seals, so a change to either is another kind.
+- *Fixed once released.* Kind 1: that it is two X25519 keys, which is sealed to and which is
+  sealed by, the mode, the suite and the info a seal is made with. A contact's build seals and a
+  contact's build opens, so a change to any of these is another kind.
 - *Changeable with a new version.* Everything in the last two paragraphs, which only a person's
   own devices read: the seed, the step, the day, the days handed ahead and held, how often a
   seed is replaced and how it reaches the person's devices. Sealing to each device, should it be
   wanted, is a kind of receiving key and what is sealed to it, with a new version, and changes
-  no note already taken.
-- *Chosen here.* HPKE's base mode with that suite, and its info.
+  no note already taken. How long a contact keeps a sending key to open by, and how many. That a
+  seal is made by a key of a note its recipient has acknowledged, which is the sender's rule
+  alone and which no recipient checks.
+- *Chosen here.* That mode of HPKE with that suite. Two keys to an entry, one to seal to and one
+  to seal by, where one key could have done both. That the info names the two people, as RFC
+  9180 asks of this mode where a seal is bound to more than a key. That a seal is made only by a
+  key of a note already acknowledged. That a sending key is kept 168 hours to open by.
 - *Why a key for each contact and not one for each device.* A key for each device shows every
   sender how many devices a person has and which of them took a thing. A key that is one
   contact's alone shows a contact nothing of a device, and no two contacts anything in common.
   What it costs is that a person's devices share a seed, which the concessions page says with
   its way back.
-- *Read in.* *Hybrid Public Key Encryption* (RFC 9180), sections 4.1, 5.1.1, 6.1 and 7.1.4, as
-  published by the RFC Editor.
+- *Read in.* *Hybrid Public Key Encryption* (RFC 9180), sections 4.1, 5.1.3, 6.1, 7.1.4, 9.1.1
+  and 9.1.3, as published by the RFC Editor.
 - *Not built.* All of it. The reference seals to one key for all of a person's contacts, made
   from the key that stands for the identity.
 
+**Who sent a thing is shown by its seal, to the one it is sent to and to nobody else.** A
+recipient knows who sent what it is handed by the seal it arrived in. A seal of kind 1 opens
+only where it was made by one who held the secret half of the sending key or of the receiving
+key: RFC 9180, section 5.1.3, says of this mode that at most two could have made the secret a
+seal is opened by. The sending key is the sender's, listed in a note that a device of the
+sender's signed and the sender's log checked. The receiving secret is held by the recipient's
+own devices. So a recipient is sure that what opened was sealed by a device of the sender's or
+by a device of its own person's, and by nobody else. It is sure of no more: it is not shown
+which device of the sender's sealed, and a device does not tell what another device of its own
+person sealed from what the sender sealed. One who holds a receiving secret can make a seal that
+secret's devices take as the contact's, for as long as the secret is held, fifteen days at most.
+
+The recipient holds nothing by which it can show another who sent a thing. No signature is made
+over a message, a channel copy, a share, an acknowledgement or an answer that asks for a seal
+again, and the bytes of a seal are bytes the recipient's own devices could have made, from the
+receiving secret and the sender's sending key, which is public to them. RFC 9180, section 9.1.1,
+says of this mode that the sender is not authenticated toward one who holds the recipient's
+secret key, and that this "enables repudiability". This page rests on that statement and on how
+the seal is made. It knows of no published proof of the property for this mode, and claims none.
+What the page says is this much and no more: nobody is handed a proof of who said what. It does
+not say that nobody learns that two people exchanged something, which the rows for a relay and a
+mailbox say, or that a recipient cannot say what they were sent.
+
+A thing that is signed, a grant or a note, carries its signature inside the seal with what shows
+its signer (RFC 0005), and is taken only where the seal opens as its sender's and the log takes
+the signature. So a grant is proof of who made it, to its recipient and to whoever the recipient
+shows it, and a note is proof that a device of its person's listed those keys and those relays,
+for a contact it does not name.
+
+An acknowledgement and an answer that asks for a seal again are known in the same way and in no
+other: each is sealed to the contact it answers, by a sending key of the person who answers, and
+is taken where its seal opens as that contact's. Neither is signed, so nobody holds a proof that
+a person took what they were sent.
+
+A channel copy is sealed for each member, to that member's receiving key and by the sender's
+sending key for that member. Each member is sure, of the copy it was handed, what a recipient of
+a message is sure of, and holds nothing by which it can show another member, or anyone, who sent
+it. Nothing in this version shows the members of a channel that each was handed the same.
+
+What a person is told: where they pair a contact, that what they say to that contact is known to
+the contact as theirs and is proof to nobody else, and that a grant is signed and is proof of
+who made it; and of a grant they hold, that it is signed.
+
+- *Fixed once released.* That under kind 1 a message, a channel copy, a share, an
+  acknowledgement and an answer carry no signature and are taken by their seal; and that a grant
+  and a note carry one inside the seal and are not taken without it. A contact's build takes or
+  refuses by these.
+- *Changeable with a new version.* A thing its person chose to sign, and how its recipient is
+  shown that it is signed: a kind of receiving key, listed beside kind 1, under which what is
+  sealed says so. A contact that does not list the kind is sent nothing under it, and what was
+  sent under kind 1 is as it was. A kind that rests on another algorithm says how its sender is
+  shown, since RFC 9180 gives this mode only where its key encapsulation supports it (sections 4
+  and 9.1.3). A way for the members of a channel to see that each was handed the same. What a
+  person is told, and where.
+- *Chosen here.* That a recipient is told "the sender's devices or your own" and not "the
+  sender"; that nothing lets a recipient ask that a message be signed; that a channel copy goes
+  as a message does; and that what is handed is not padded to hide whether it holds a signature,
+  which the concessions page says with the rest of what a length shows.
+- *Read in.* RFC 9180, sections 5.1.3 and 9.1.1, as published by the RFC Editor.
+- *Not built.* All of it. The reference signs each message under the key that stands for the
+  identity, and its acknowledgement is signed.
+
 **A sender whose seal is not taken is asked to seal again.** A device that takes what arrived at
 a contact's door and cannot take it answers that contact, in one form, in two cases: no
-receiving secret it holds for that contact opens the seal; or the seal opens and a signature
-inside was made under a root the device's copy of the sender's log has seen replaced. The answer
-is handed as anything is handed, sealed to the sender and signed by the device. It names the
-seal it answers by the envelope's own key and by nothing inside it, and it carries the note that
-stands. A device gives it only once it has taken every seed sealed to it that its store holds
-and has tried every receiving secret it holds for that contact, and gives it once for a seal. A
-device gives at most 8 such answers to one contact in a day, and keeps the envelope keys it has
-answered until that day's receiving keys are deleted. An acknowledgement and an answer are
-neither acknowledged nor answered. What an acknowledgement or an answer signs names no person:
-the id, or the envelope's key, and nothing of who sent or who is answered.
+receiving secret it holds for that contact, with any sending key it holds of theirs, opens the
+seal; or the seal opens and a signature inside, of a grant or a note, was made under a root the
+device's copy of the sender's log has seen replaced. The answer is handed as anything is handed,
+sealed to the sender, and is not signed: it is known as the contact's by its seal, above. It
+names the seal it answers by the envelope's own key and by nothing inside it, and it carries the
+note that stands. A device gives it only once it has taken every seed sealed to it that its
+store holds and has tried every receiving secret it holds for that contact, and gives it once
+for a seal. A device gives at most 8 such answers to one contact in a day, and keeps the
+envelope keys it has answered until that day's receiving keys are deleted. An acknowledgement
+and an answer are neither acknowledged nor answered. What an acknowledgement or an answer holds
+names no person: the id, or the envelope's key, and nothing of who sent or who is answered.
 
 A sender acts on such an answer only where its outbox still holds a message whose last seal bore
 that envelope's key, which no acknowledgement has yet answered. It takes the note the answer
@@ -1223,47 +1320,70 @@ After that the message stays in the outbox, is shown as not taken with the reaso
 again when its person says.
 
 - *Fixed once released.* That the answer exists as a kind of thing handed; that it names a seal
-  by the envelope's own key and carries a note; that it is signed and sealed as anything handed
-  is; and that a sender acts on it only for what still waits in its outbox and seals only to a
-  key of a note it has taken. And that an acknowledgement and an answer are neither acknowledged
-  nor answered, and that what either signs names no person. A contact's build makes the answer
-  and a contact's build acts on it.
+  by the envelope's own key and carries a note; that it is sealed as anything handed is and is
+  not signed; and that a sender acts on it only for what still waits in its outbox and seals
+  only to a key of a note it has taken. And that an acknowledgement and an answer are neither
+  acknowledged nor answered, and that what either holds names no person. A contact's build makes
+  the answer and a contact's build acts on it.
 - *Changeable with a new version.* How many times a sender seals again, how many answers a
   device gives in a day, when a device gives the answer, and what a person is shown.
 - *Chosen here.* Three times; eight answers in a day; and that the answer is a thing handed and
   not an answer in the channel.
 - *Not built.* The reference asks a sender for nothing again.
 
-**A message has an id inside its seal, and what is filed is sealed again under the data keys.**
-A message's id is 32 bytes from the system's randomness, made by its sender for that message and
-kept through every seal of it. It is inside the seal, bound to its sender by whatever shows who
-sent the message, and nowhere outside: no envelope, no open and nothing a relay or a mailbox
+**A message has an id inside its seal, and what is filed is sealed again under the data keys,
+with a signature only where one was made.** A message's id is 32 bytes from the system's
+randomness, made by its sender for that message and kept through every seal of it. It is inside
+the seal, in the bytes the seal shows its sender by, and under the signature too where what is
+handed is signed, and nowhere outside: no envelope, no open and nothing a relay or a mailbox
 holds carries it, so no host joins two seals of one message. It is the sender's: a recipient
 knows a message by its sender and its id together. A channel copy has one id, the same toward
 every member, each of whom is handed it under a seal of their own. A recipient that has filed a
-message under that sender and id files no second, whatever seal it came in, and signs for it
-again. An acknowledgement names the message by its id, inside its own seal. A mailbox, and a
-device before it has opened a seal, know one seal by the envelope's own key and take no second
-copy of it, as above.
+message under that sender and id files no second, whatever seal it came in, and acknowledges it
+again. An acknowledgement names the message by its id, inside its own seal, and is not signed. A
+mailbox, and a device before it has opened a seal, know one seal by the envelope's own key and
+take no second copy of it, as above.
 
 What a device files of what its person was handed, it files as a record of that person's, sealed
 as every record of theirs is, under the data keys (RFC 0002), and the seal it arrived in is not
 kept: not the sealed bytes, not the envelope's key and no receiving secret. So no receiving key
 is kept to read what was filed, and what opens a person's history is what opens their records.
 That is so of a message received, of a grant received, and of the sender's own copy of what they
-handed another, each alike. What a filed message keeps of who sent it, and so the filed record's
-form, is left open, below.
+handed another, each alike.
+
+A filed record holds its form, one byte, which is 1; what it is, one byte, 1 for a thing
+received and 2 for the sender's own copy of a thing handed; the other person's identifier; the
+id; what was handed, as the bytes that were sealed; and one byte that says whether a signature
+follows, 0 or 1, with the signature and what showed its signer, as it arrived, where it is 1. A
+filed message, channel copy or share holds 0 there, and nothing in a signature's place: no seal,
+no code made under a key, and no key. A filed grant holds 1 and keeps its signature, so it can
+be checked again by the log for as long as the record is kept.
+
+A device files nothing it has not checked: a thing received is filed once its seal has opened as
+its sender's, and a grant once the log has also taken its signature. What is filed with no
+signature is held as every other record of that person's is held, on the word of the device that
+filed it. A person's other devices, and a device that recovers, read it from the drive as they
+read any record of theirs, and check nothing more of who sent it, since nothing is kept that it
+could be checked by. A record once filed is read by its form for as long as it is kept. A reader
+leaves a record whose form, whose "what it is" or whose byte for a signature it does not know
+unread and unchanged: it does not delete it, rewrite it or read it as another.
 
 - *Fixed once released.* That an id is inside the seal and nowhere outside, is its sender's, and
   is kept through every seal; that an acknowledgement names it; and that what is filed holds no
-  transport seal and no receiving secret. The filed record's form is fixed by the page that says
-  what a filed message keeps, and not by this one.
-- *Changeable with a new version.* What else a device keeps beside a record, whether it was read
-  and when it arrived among it, which is the device's.
-- *Chosen here.* An id of 32 bytes; and that a channel copy has one id toward every member, who
-  hold the copy in common already, and not one for each.
+  transport seal and no receiving secret. Of the filed record: form 1 as written here, which
+  every later version still reads, since what a person filed is theirs for as long as they keep
+  it; and that a record of a form or a value not known is left unread and unchanged.
+- *Changeable with a new version.* A later form of the filed record, under the next number,
+  written beside form 1 and never in place of a record already filed; a thing its person chose
+  to sign is filed under form 1 with its signature, or under a later form, as the version that
+  adds it says. What else a device keeps beside a record, whether it was read and when it
+  arrived among it, which is the device's.
+- *Chosen here.* An id of 32 bytes; the fields of form 1; that a filed message holds nothing in
+  a signature's place; that a filed grant keeps its signature; and that a channel copy has one
+  id toward every member, who hold the copy in common already, and not one for each.
 - *Not built.* The reference knows a message by the envelope's key, and files a received message
-  in the seal it arrived in.
+  in the seal it arrived in, with its sender's signature. The schema a filed record is
+  registered under (RFC 0004) takes its revision with the change that builds this.
 
 **A host keeps a person's things in two roles, a mailbox and a storage, and a relay is the front
 door to both.** There are three roles. A relay carries and wakes, and holds nothing. A mailbox
@@ -1333,12 +1453,12 @@ left behind by it.
   tree left behind is removed by that storage as any removal a tenant asks is, by the rule
   below. A mailbox is left without its help, and not at once. Nothing is needed from it: what it
   held is still in its senders' outboxes, since a delivery leaves an outbox only when a device
-  of the recipient's signs for it, and a sender's device tries again what was carried and not
-  signed for. What it costs is time: for the hours already handed, at most a week, the host that
-  is left can still answer at the person's doors, is shown what arrives there and whatever else
-  a mailbox's host is shown, since each device still asks it, and may hold what arrives, so what
-  is sent while every device of the person's is off can wait with its sender until one is on.
-  The person is told so at the move, with the hour it ends, and `status` says it until then.
+  of the recipient's acknowledges it, and a sender's device tries again what was carried and not
+  acknowledged. What it costs is time: for the hours already handed, at most a week, the host
+  that is left can still answer at the person's doors, is shown what arrives there and whatever
+  else a mailbox's host is shown, since each device still asks it, and may hold what arrives, so
+  what is sent while every device of the person's is off can wait with its sender until one is
+  on. The person is told so at the move, with the hour it ends, and `status` says it until then.
 - *Not built.* The two roles. The reference has one program, `kvaultd`, that plays both under
   one key and one line.
 
@@ -1588,9 +1708,9 @@ storage keeps, so a person who recovers stands at the doors their contacts alrea
 device that joins is given it as it is given the data keys. It is replaced when a device is
 withdrawn: the person's devices make a new secret, and each contact is handed the new door key
 by a note. Toward a contact, a person's devices stand under the doors made from the old key and
-from the new until that contact has signed for that note, and hand their mailbox doors made from
-the new key from the first hour not yet handed. It is not replaced on a schedule. A recovery
-finds it in the recovery copy, and then replaces it as a withdrawal does.
+from the new until that contact has acknowledged that note, and hand their mailbox doors made
+from the new key from the first hour not yet handed. It is not replaced on a schedule. A
+recovery finds it in the recovery copy, and then replaces it as a withdrawal does.
 
 - *Fixed once released.* The list of door keys in a note, its entry and its kind 1, an X25519
   key; that a pair's doors are made from the highest kind both list; and how a pair's three keys
@@ -1600,27 +1720,27 @@ finds it in the recovery copy, and then replaces it as a withdrawal does.
   door secret, and when they replace it, which no contact reads; and a kind of door key, added
   as a number.
 - *Chosen here.* That a recovery replaces the door secret after standing at the old doors; that
-  the old doors are stood under until the contact has signed for the note, with no end by the
+  the old doors are stood under until the contact has acknowledged the note, with no end by the
   clock; and that it is not replaced on a schedule.
 - *Not built.* The reference makes a pair's keys for the hour from the two keys that stand for
   the two identities.
 
 A sender opens the first label, and where the answer is that nobody holds that door, the second:
 on each path, for the hour and then for the one before. What answers the first is a device of
-the recipient's, and the delivery is signed for. What answers the second is their mailbox, under
-the key the device gave it for that door, and the delivery is carried and not yet signed for.
-The caller's label of a sender's open is one the sender's own devices stand under for that pair,
-or one made for that open, and never a label that was handed to a mailbox. A sender is not told,
-and cannot tell from the note, the label or the handshake, which machine stands under the second
-label: a sender addresses a relay and a label, and never a mailbox.
+the recipient's, and the delivery is acknowledged. What answers the second is their mailbox,
+under the key the device gave it for that door, and the delivery is carried and not yet
+acknowledged. The caller's label of a sender's open is one the sender's own devices stand under
+for that pair, or one made for that open, and never a label that was handed to a mailbox. A
+sender is not told, and cannot tell from the note, the label or the handshake, which machine
+stands under the second label: a sender addresses a relay and a label, and never a mailbox.
 
 - *Why.* A mailbox that held the label its tenant's device stands under would hold a value a
   relay is shown, and a door that admitted the contact's own label would put in one tenant's row
   a value of another's. Two labels and a key for the second door leave a mailbox holding only
   what was made for it, so nothing it holds says who a tenant's contacts are, to it or to a
-  relay. The device's label is opened first because a device that answers signs, and a mailbox
-  that answers does not. A sender already reads *delivered* apart from *sent*, so the order
-  tells a contact nothing they are not already told.
+  relay. The device's label is opened first because a device that answers acknowledges, and a
+  mailbox that answers does not. A sender already reads *delivered* apart from *sent*, so the
+  order tells a contact nothing they are not already told.
 - *What it leaves.* A relay that admits a sender's two opens, one after the other, reads both
   labels and can set them side by side, for that pair and that hour.
 - *What it costs.* One more open, on each path, on a delivery to a person whose every device
@@ -2225,7 +2345,7 @@ answer this page gives is a relay a few people share, run by one of them.
   a relay the person operates it says the record of where they reach is on their own machine. Of
   a relay they rent it says that where the device is and which relays it reaches are handed to
   it, and that no content and no identity are. Of what is waiting it says which relay said what
-  of which far relay, and since when; of a delivery, which path was signed for.
+  of which far relay, and since when; of a delivery, which path was acknowledged.
 - **A relay is the address seen at the far end,** so its operator is the party asked about what
   came from it, and is handed nothing to answer with but that it carried, and for which address.
 - **A person with one relay stops sending while it is down,** as well as being reached, and a
@@ -2313,30 +2433,35 @@ answer this page gives is a relay a few people share, run by one of them.
   relay their contacts stand at.
 - **A device signs for its person, and what is sent to a person is sealed to a key that is one
   contact's.** A device that joined does everything the first device does: it pairs a contact,
-  signs a note, sends, signs for what it takes, and leaves a host; how what it sends shows that
-  it sent it is left open, below. No sender is shown how many devices a person has or which of
-  them took a thing, and no host joins two seals of one message. A contact holds the key of each
-  device that signed toward it, which RFC 0005 concedes. What it costs: an everyday signature
-  carries a key, a blind and a path beside it, about 360 bytes; each contact is sent a note
-  about weekly; a person's devices share a seed; and a sender with no key in span waits for a
-  note. Two concessions say the second and the third, on the concessions page in this pull
-  request: the note a contact is sent, and the seed a person's devices share.
-- **Three forms are fixed by the first release beside the log:** a note's list of receiving
-  keys, the answer that asks a sender to seal again, and a message's id. Each says above what of
-  it is fixed once released and what changes with a new version, and `design/fixed.md` lists
-  them with why and with what a person can still do. A fourth, the filed record's form, is owed
-  before the first tag and is not fixed here. Everything else of this, a later move to sealing
-  for each device among it, changes with a new version.
-- **Owed before the first tag,** and not follow-ups: how a message, a channel copy or a share
-  shows who sent it, whether its recipient can show that to another, and what a filed message
-  keeps of it, with the filed record's form, which is the fourth form the first release fixes;
-  and what a member of a channel who is no contact of a person seals to, which is a receiving
-  key made for that channel alone and stepped each day, or it is not built. Until that is
-  written, a member who holds no key in span for another does not send to them, as any sender
-  does not.
+  signs a note, sends, acknowledges what it takes, and leaves a host. What it sends in
+  conversation is signed by nothing: its recipient knows it by its seal and holds no proof of
+  it, and a grant is signed. No sender is shown how many devices a person has or which of them
+  took a thing, and no host joins two seals of one message. A contact holds the key of each
+  device that signed toward it, which RFC 0005 concedes, and a message shows it none. What it
+  costs: a signature, where one is made, carries a key, a blind and a path beside it, about 360
+  bytes; a recipient is sure of a sender's devices or its own person's and not of the sender
+  alone, and a person's other devices hold a filed message on the word of the device that filed
+  it; each contact is sent a note about weekly; a person's devices share a seed; and a sender
+  with no key in span waits for a note. The concessions page says each: the note a contact is
+  sent, the seed a person's devices share, that a recipient of a message holds no proof of it,
+  that a signature is not proof that lasts through a change of its signer's devices, and what a
+  seal's length shows.
+- **Four forms are fixed by the first release beside the log:** a note's list of receiving keys,
+  the answer that asks a sender to seal again, a message's id, and the filed record's form. Each
+  says above what of it is fixed once released and what changes with a new version, and
+  `design/fixed.md` lists them with why and with what a person can still do. Everything else of
+  this, a thing its person chose to sign and a later move to sealing for each device among it,
+  changes with a new version.
+- **Owed before the first tag,** and not a follow-up: what a member of a channel who is no
+  contact of a person seals to, which is a receiving key made for that channel alone and stepped
+  each day, or it is not built. Until that is written, a member who holds no key in span for
+  another does not send to them, as any sender does not.
 - **Left open,** each a follow-up and not a reason to wait: whether a person may say which relay
   of a set carries what; whether a contact is shown a signer's key at all, which RFC 0005 leaves
-  to a later way of showing one; how a note's number for a contact is kept by devices that
+  to a later way of showing one; a thing its person chose to sign, with a signature that stays
+  proof through a change of its signer's devices, which RFC 0005's rule for taking a signature
+  does not give; a way for the members of a channel to see that each was handed the same;
+  whether what is handed is padded; how a note's number for a contact is kept by devices that
   cannot reach each other; a setting that names a proxy for the leg to a relay, and for a device
   set to dial directly; whether the far relay's answer to a carried open is sealed to the
   device, so that a relay that carries reads whether it joined and nothing else; a channel of
@@ -2492,30 +2617,32 @@ reached when this page was written, the entry says so and asserts nothing.
   and no encoding holds it. The golden encodings carry a reach note with its list of receiving
   keys, an entry of a kind not known among them, passed over and written back as the same bytes
   under a signature that verifies, and an entry of 169 hours, refused; a seal to a key of kind 1
-  with fixed values, and the same sealed bytes refused under another receiving key; a note's
-  door key and a pair's three keys for an hour made from two door keys; the answer that asks for
-  a seal again; and a message under two seals with one id. The golden encodings carry the seal
-  of an open with fixed values: a channel, an open sealed over it, and the same sealed open
-  refused under another channel's hash, another fresh value of the relay, another relay's key
-  and one bit changed. They carry the three keys of a contact's door for an hour, each under its
-  name; a set for an hour at the first step and at the second, in its one order, and a set out
-  of order, refused; what a new contact is given for a spare place; the label of the door a
-  mailbox holds for a key to ask and the wake label made from the same key and one value at two
-  relays, each under its name; the payload of an ask with no value, with one and with 8, at its
-  one length, and the frame that admits a key to ask, which says whether something waits and
-  whether the values held were those handed, each way, at its one length; the byte by which a
-  line says that it is a mailbox's or a storage's, and a host's one line that holds three; the
-  bit by which an invite and a listing say that a host rents its disks; and a person's own door
-  for an hour, its label and the key it admits. Owed, in a change of its own: the threat model's
-  passage on an unlocked device says what such a device can ask of a storage at each count, and
-  what ends it. In this pull request: the threat model's rows for a mailbox's host and a
-  storage's, a relay's operator, one landlord running both, a contact and what the model does
-  not cover, with rows for the network a device is on and a listener between two relays;
-  `design/concessions.md`, with its rows; RFC 0003, RFC 0005, RFC 0002 and RFC 0001 as
-  Consequences says, and RFC 0005's sentences for a key to ask, for the key a held door admits
-  and for a mailbox as a responder. RFC 0006 is not changed: a relay's key, a label and the
-  signature of an open are a key and a signature by its rule. The processes page's rows for the
-  relay and for the reference's `kvaultd` change when the system does. It ships in the minor
+  with fixed values, which RFC 9180's own vectors for that mode and suite check, the same sealed
+  bytes refused under another receiving key and under another sending key, and the same sealed
+  bytes made from the recipient's side; a note's door key and a pair's three keys for an hour
+  made from two door keys; the answer that asks for a seal again; a message under two seals with
+  one id; and a filed record of form 1 without a signature and with one. The golden encodings
+  carry the seal of an open with fixed values: a channel, an open sealed over it, and the same
+  sealed open refused under another channel's hash, another fresh value of the relay, another
+  relay's key and one bit changed. They carry the three keys of a contact's door for an hour,
+  each under its name; a set for an hour at the first step and at the second, in its one order,
+  and a set out of order, refused; what a new contact is given for a spare place; the label of
+  the door a mailbox holds for a key to ask and the wake label made from the same key and one
+  value at two relays, each under its name; the payload of an ask with no value, with one and
+  with 8, at its one length, and the frame that admits a key to ask, which says whether
+  something waits and whether the values held were those handed, each way, at its one length;
+  the byte by which a line says that it is a mailbox's or a storage's, and a host's one line
+  that holds three; the bit by which an invite and a listing say that a host rents its disks;
+  and a person's own door for an hour, its label and the key it admits. Owed, in a change of its
+  own: the threat model's passage on an unlocked device says what such a device can ask of a
+  storage at each count, and what ends it. In this pull request: the threat model's rows for a
+  mailbox's host and a storage's, a relay's operator, one landlord running both, a contact and
+  what the model does not cover, with rows for the network a device is on and a listener between
+  two relays; `design/concessions.md`, with its rows; RFC 0003, RFC 0005, RFC 0002 and RFC 0001
+  as Consequences says, and RFC 0005's sentences for a key to ask, for the key a held door
+  admits and for a mailbox as a responder. RFC 0006 is not changed: a relay's key, a label and
+  the signature of an open are a key and a signature by its rule. The processes page's rows for
+  the relay and for the reference's `kvaultd` change when the system does. It ships in the minor
   version that names this RFC.
 - `kotton-relay`: the relay's channel on one route for every ask, a reservation and a holder's
   coming among them, and a key that signs nothing; the byte it answers a version with, the
@@ -2604,10 +2731,12 @@ reached when this page was written, the entry says so and asserts nothing.
   amended; and, following it, when a device stands at two relays, a run in which a delivery goes
   by both and the recipient files one copy. By amendment, for what a device signs and opens
   outside the log: every signature for a person outside the log made by a device's key and
-  checked by the log; a reach note for each contact, with its receiving keys and no device's
-  key; a seal to a receiving key, the seed and its replacement at a withdrawal, at a recovery
-  and each week; the answer that asks for a seal again; a message's id inside the seal; and what
-  is handed filed under the data keys, with no transport seal kept.
+  checked by the log; a reach note for each contact, with its receiving and sending keys and no
+  device's key; a seal to a receiving key by a sending key, with no signature over a message, a
+  channel copy, a share, an acknowledgement or an answer; the seed, kept as the device's key is,
+  and its replacement at a withdrawal, at a recovery and each week; the answer that asks for a
+  seal again; a message's id inside the seal; and what is handed filed under the data keys in
+  form 1, with no transport seal kept and a signature only on a grant.
 - `kotton-mailbox` and `kotton-storage` (RFC 0001): two programs, a mailbox and a storage, that
   share library code, as RFC 0001 has it, and no key and no state; each with its door for the
   hour, its own operators and tenants, and a line that says which it is and names the relay it
@@ -2626,7 +2755,7 @@ reached when this page was written, the entry says so and asserts nothing.
 - `kotton-cli`: `host relay add|remove`, a line that prints each address of a relay, `contact
   pair` shows the relay beside the code, `contact join --relay`, `device direct`, and `status`
   names each relay, what is held there, which relay said what of which far relay and since when,
-  of a delivery which path was signed for, the setting and each failure, which host holds this
+  of a delivery which path was acknowledged, the setting and each failure, which host holds this
   person's mailbox and which keeps each drive, that one operator runs any of them and the relay
   this device stands at where the lines show it, what waits to be sent as waiting on this
   person's devices, and whether each device is told as things arrive or asks on the clock, with
