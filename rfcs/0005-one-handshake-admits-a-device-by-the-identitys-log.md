@@ -134,14 +134,15 @@ lists, but for one entry: the words of a recovery phrase not yet saved, below, w
 version of the copy lists, sealed under a secret of their own, and which goes when their person
 types them back or discards them. No key stands for the identity, below, so the version of the
 copy that is written once the log is signed by devices lists no identity key: it lists the
-master secret, the content key and the device key as before, and with the first two the seed a
-person's receiving keys are made from (RFC 0007), which is held as the data keys are, read only
-while the unlock is open, given to a device that joins as they are, and never a key that signs.
-The recovery copy a drive keeps holds no such seed: a recovery makes a new one. Both copies hold
-the secret a person's door keys are made from (RFC 0007), which signs nothing and is given to a
-device that joins as the data keys are. At a contact's door it presents the pair's key for the
-hour and no key of its own. The machine's key is not presented to a drive or to another device.
-Two people who share a machine share no key a mailbox or a storage sees.
+master secret, the content key and the device key as before, and, where it lists the first two,
+the seed a person's receiving and sending keys are made from (RFC 0007), which is sealed as the
+device key is, under the key that also needs the secret the device keeps in its own store, read
+only while the unlock is open, given to a device that joins as the data keys are, and never a
+key that signs. The recovery copy a drive keeps holds no such seed: a recovery makes a new one.
+Both copies hold the secret a person's door keys are made from (RFC 0007), which signs nothing
+and is given to a device that joins as the data keys are. At a contact's door it presents the
+pair's key for the hour and no key of its own. The machine's key is not presented to a drive or
+to another device. Two people who share a machine share no key a mailbox or a storage sees.
 
 **The identity's log names its devices.** The log gains one kind of event, a device event. It is
 signed by the person's devices, as below, and it names one change: a key admitted, or a key
@@ -1175,7 +1176,7 @@ made there by a device that holds the withdrawal.
   none; one frame holds an initiator's events; the vectors hold the form built and not this one;
   and nothing asks a second device to sign. A sealed copy still lists an entry it calls the
   identity key, above: the copy written once this is built lists none, and lists the seed of the
-  receiving keys, which no copy holds today (RFC 0007).
+  receiving and sending keys, sealed as the device key is, which no copy holds today (RFC 0007).
 - Left open, each a follow-up and not a reason to wait: whether a contest window, should one be
   designed, is to decide between two rotations of the same standing; whether a drive should
   name, and `identity rotate` write over, the last event before any authority was added after
