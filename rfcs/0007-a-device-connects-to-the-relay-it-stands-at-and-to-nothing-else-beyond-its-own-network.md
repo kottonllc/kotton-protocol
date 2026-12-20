@@ -1056,7 +1056,7 @@ note is what a person tells one contact of where they are reached and what to se
 the person's identifier; a number, eight bytes, most significant first, kept for that contact
 alone and raised with each note to that contact; the hour after which it is not used; the list
 of relays, each with its key, its addresses and the key it hands for that relay, as above; the
-person's door key for that contact, below; and the list of receiving keys, below. It names no
+person's door keys for that contact, below; and the list of receiving keys, below. It names no
 device and lists no device's key: the one key of a device that a note shows is its signer's,
 beside the signature. It does not name the contact it is made for, so a note in a third party's
 hands says nothing of whom its person knows. It is signed by one device of the person's, and its
@@ -1077,12 +1077,13 @@ the numbers are equal, the one whose signed message has the lower SHA-256, as by
 a contact reaches a person at are those of the note that stands. A note past its hour is not
 used, and one that names an hour more than 90 days ahead is refused.
 
-A person's door key for a contact is what that pair's doors are made from, below. In a note it
-is one byte for its kind, its length, two bytes, most significant first, and the key; the kinds
-are an open list as a receiving key's are, kind 255 carried the same way, and this page names
-one, kind 1, an X25519 key of 32 bytes. A contact that does not know the kind of the door key in
-a note does not take that note, and goes on with the one it holds. A contact makes a pair's
-doors from the door key of the note that stands.
+A person's door key for a contact is what that pair's doors are made from, below. A note carries
+a list of door keys, at most one of a kind: a count, one byte, and for each entry one byte for
+its kind, its length, two bytes, most significant first, and the key. The kinds are an open list
+as a receiving key's are, kind 255 carried the same way, and this page names one, kind 1, an
+X25519 key of 32 bytes. A pair's doors are made from the highest kind both people's standing
+notes list. A contact passes over an entry of a kind it does not know, and does not take a note
+in which it knows none.
 
 The list of receiving keys is a count, one byte, and that many entries. A reader takes any count
 its byte can say and holds at most 32, below. An entry is its kind, one byte; the key's length,
@@ -1112,22 +1113,24 @@ other key.
   order; the numbers once given to kinds; kind 1's meaning; that an entry of a kind not known is
   refused and is never read as another; how kind 255 is carried; that a span is at most 168
   hours; that a note names no hour more than 90 days ahead; that a reader takes any count and
-  holds at most 32; the door key's entry and its kind 1; that a note is taken in a channel at
-  the pair's door; that a set drops the entries of an earlier set of devices; and that a sender
-  with no key in span does not send. A contact's build reads each of these, and a person cannot
-  change the build a contact runs.
+  holds at most 32; the list of door keys, at most one of a kind, its entry and its kind 1; that
+  a pair's doors are made from the highest kind both standing notes list, and that an entry of a
+  kind not known is passed over; that a note is taken in a channel at the pair's door; that a
+  set drops the entries of an earlier set of devices; and that a sender with no key in span does
+  not send. A contact's build reads each of these, and a person cannot change the build a
+  contact runs.
 - *Changeable with a new version.* A kind of receiving key, added as a number, with what it is
   sealed to by, a key for each device or one that rests on another algorithm among them; a
   contact on an earlier version refuses that entry and seals to one it knows, so a person who
   moves to a new kind lists both for as long as a contact of theirs does not know it. A kind of
-  door key, added the same way. How many entries a note carries, how long a span is within the
-  bound, how long a note lasts within its bound, and how often a note is sent. The rest of a
-  note, by its next tag (RFC 0010).
+  door key, added the same way and listed beside the old for as long as a contact does not know
+  it. How many entries a note carries, how long a span is within the bound, how long a note
+  lasts within its bound, and how often a note is sent. The rest of a note, by its next tag (RFC
+  0010).
 - *Chosen here.* The bounds of 168 hours, 32 held and 90 days; that the entry is refused and not
   the note; that the set is read from the event the note's signature names and is not written in
   each entry; the number and how equal numbers are settled; that a note lists no device and does
-  not name its contact; that a note of a door key's kind not known is not taken; and that the
-  log's events travel with it.
+  not name its contact; and that the log's events travel with it.
 - *Not built.* The reference's note is one for all of a person's contacts, lists every device's
   key, at most 64, is signed under the key that stands for the identity, stands by its number
   alone, and carries no receiving key.
@@ -1199,14 +1202,17 @@ recovery.
   from the key that stands for the identity.
 
 **A sender whose seal is not taken is asked to seal again.** A device that takes what arrived at
-a contact's door and cannot take it answers that contact, in one form, where no receiving secret
-it holds for that contact opens the seal. The answer is handed as anything is handed, sealed to
-the sender and signed by the device. It names the seal it answers by the envelope's own key and
-by nothing inside it, and it carries the note that stands. A device gives it only once it has
-taken every seed sealed to it that its store holds and has tried every receiving secret it holds
-for that contact, and gives it once for a seal. A device gives at most 8 such answers to one
-contact in a day, and keeps the envelope keys it has answered until that day's receiving keys
-are deleted. An acknowledgement and an answer are neither acknowledged nor answered.
+a contact's door and cannot take it answers that contact, in one form, in two cases: no
+receiving secret it holds for that contact opens the seal; or the seal opens and a signature
+inside was made under a root the device's copy of the sender's log has seen replaced. The answer
+is handed as anything is handed, sealed to the sender and signed by the device. It names the
+seal it answers by the envelope's own key and by nothing inside it, and it carries the note that
+stands. A device gives it only once it has taken every seed sealed to it that its store holds
+and has tried every receiving secret it holds for that contact, and gives it once for a seal. A
+device gives at most 8 such answers to one contact in a day, and keeps the envelope keys it has
+answered until that day's receiving keys are deleted. An acknowledgement and an answer are
+neither acknowledged nor answered. What an acknowledgement or an answer signs names no person:
+the id, or the envelope's key, and nothing of who sent or who is answered.
 
 A sender acts on such an answer only where its outbox still holds a message whose last seal bore
 that envelope's key, which no acknowledgement has yet answered. It takes the note the answer
@@ -1220,7 +1226,8 @@ again when its person says.
   by the envelope's own key and carries a note; that it is signed and sealed as anything handed
   is; and that a sender acts on it only for what still waits in its outbox and seals only to a
   key of a note it has taken. And that an acknowledgement and an answer are neither acknowledged
-  nor answered. A contact's build makes the answer and a contact's build acts on it.
+  nor answered, and that what either signs names no person. A contact's build makes the answer
+  and a contact's build acts on it.
 - *Changeable with a new version.* How many times a sender seals again, how many answers a
   device gives in a day, when a device gives the answer, and what a person is shown.
 - *Chosen here.* Three times; eight answers in a day; and that the answer is a thing handed and
@@ -1585,9 +1592,10 @@ from the new until that contact has signed for that note, and hand their mailbox
 the new key from the first hour not yet handed. It is not replaced on a schedule. A recovery
 finds it in the recovery copy, and then replaces it as a withdrawal does.
 
-- *Fixed once released.* The door key's entry in a note and its kind 1, an X25519 key; and how a
-  pair's three keys for an hour are made from the exchange between two door keys, under the
-  names the golden encodings fix. A contact's build makes the doors.
+- *Fixed once released.* The list of door keys in a note, its entry and its kind 1, an X25519
+  key; that a pair's doors are made from the highest kind both list; and how a pair's three keys
+  for an hour are made from the exchange between two door keys, under the names the golden
+  encodings fix. A contact's build makes the doors.
 - *Changeable with a new version.* How a person's devices make a door key, where they keep the
   door secret, and when they replace it, which no contact reads; and a kind of door key, added
   as a number.
