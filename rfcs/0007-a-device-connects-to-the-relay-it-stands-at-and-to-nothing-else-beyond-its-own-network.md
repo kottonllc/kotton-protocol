@@ -1038,7 +1038,9 @@ asks for a seal again are not on this list. None is signed: each shows who sent 
 it arrives in, to the one it is sent to and to nobody else, below. What is on the list is what
 someone other than the one it is handed to checks, or what the rest is checked by: a grant is
 checked by whoever holds what it grants, a storage acts on what it is asked, and a note carries
-the keys by which what is not signed is known.
+the keys by which what is not signed is known. A share hands what its recipient keeps and nobody
+else checks. Where a share hands a right that a holder other than its recipient honours, that
+part is a grant and is signed.
 
 A device's key is shown, beside its signature, to the contact the signature is made toward and
 to the person's own devices, inside a seal or a channel that only they open, and to a storage
@@ -1161,7 +1163,8 @@ chosen as above, and by the secret half of the sending key of the sender's own e
 for that recipient whose span holds the present hour, of several the one whose span began last,
 in a note of the sender's that the recipient has acknowledged. A sender whose recipient has
 acknowledged no such note hands its note first, in the channel at the pair's door, above, where
-a note is sealed to no receiving key and by no sending key. The info is the ASCII bytes
+a note is sealed to no receiving key and by no sending key. A note taken at pairing or in the
+channel at the pair's door is acknowledged there, in that channel. The info is the ASCII bytes
 `kotton-receive`, the kind's byte, the sender's identifier and the recipient's, 33 bytes each
 (RFC 0005), and nothing is the associated data. The value that mode sends beside the sealed
 bytes is the envelope's own key, a public value made fresh for each seal. That mode makes its
@@ -1171,25 +1174,27 @@ no other two, and which two opened it is a fact; and a side refuses an exchange 
 zeros, as that document requires. A device opens a seal by trying each receiving secret it holds
 for that contact with each sending key it holds of theirs. A contact keeps the sending key of an
 entry, to open by and for nothing else, for 168 hours after its span has ended, which is the
-week a mailbox holds what arrives, and at most 32 such keys for one person. What is sealed is
-what is handed, with its id, below, and, where what is handed is signed, the signature with what
-shows its signer.
+week a mailbox holds what arrives, and at most 32 such keys for one person. A contact drops the
+sending keys it kept with the entries of an earlier set of devices. What is sealed is what is
+handed, with its id, below, and, where what is handed is signed, the signature with what shows
+its signer.
 
 How a person's devices come by these keys is theirs alone: no contact, relay, mailbox or storage
 reads any of it, and it changes with a new version. In this version they share a seed. It is
 kept in each device's sealed copy as that device's own key is kept (RFC 0005), sealed under a
 key that also needs a secret the device keeps in its own store, since a person's sending keys
 are made from it as their receiving keys are. It is read only while that person's unlock is
-open, and is in no recovery copy. From the seed a secret steps once a day by a one-way function,
-and for each contact and day a device makes that contact's two keys, the receiving and the
-sending, from the day's secret and the pair, each under a name of its own, so no key yields
-another. A note carries the two keys of the present day and of the seven after, each entry with
-a span of 24 hours. A device deletes a day's secret, and the keys made from it, when the day has
-ended, seven days more have passed, which is the week a mailbox holds what arrives, and the
-device has since taken what waited. So on a device that has been on and has taken what waited,
-the secret half of a receiving key, and of a sending key, is gone no later than fifteen days
-after the note that first carried it: seven days handed ahead, the day itself, and seven days
-held.
+open, and is in no recovery copy. A seal is made by a sending key, and opened by a receiving
+secret, where a device's signature is made; neither the seed nor a secret made from it is handed
+to another process. From the seed a secret steps once a day by a one-way function, and for each
+contact and day a device makes that contact's two keys, the receiving and the sending, from the
+day's secret and the pair, each under a name of its own, so no key yields another. A note
+carries the two keys of the present day and of the seven after, each entry with a span of 24
+hours. A device deletes a day's secret, and the keys made from it, when the day has ended, seven
+days more have passed, which is the week a mailbox holds what arrives, and the device has since
+taken what waited. So on a device that has been on and has taken what waited, the secret half of
+a receiving key, and of a sending key, is gone no later than fifteen days after the note that
+first carried it: seven days handed ahead, the day itself, and seven days held.
 
 The seed is replaced at once when a device is withdrawn and at a recovery, and each week
 besides. A new seed is sealed to each device that stands, to an opening key that is that
@@ -1200,21 +1205,22 @@ far and the log admits its signer. Every seed carries the set of devices it was 
 withdrawal ends every seed made before it, whoever made it: none is handed out after, and each
 is deleted when the spans already handed, and the days they are held, have passed. A device that
 joins is given the seed in force by the join, with the data keys. A weekly replacement ends what
-a copy of the seed alone opens and seals by. It does not end what a device opens: a device opens
-each new seed for as long as the log admits it. A withdrawal reaches each contact with the next
-note that contact takes, and no later than the end of the spans it held, a week. A contact is
-sent a note about weekly, each contact on a schedule of its own, and at once after a withdrawal
-or a recovery.
+a copy of the seed alone opens and seals by once the keys already handed have passed, fifteen
+days at most. It does not end what a device opens: a device opens each new seed for as long as
+the log admits it. A withdrawal reaches each contact with the next note that contact takes, and
+no later than the end of the spans it held, a week. A contact is sent a note about weekly, each
+contact on a schedule of its own, and at once after a withdrawal or a recovery.
 
 - *Fixed once released.* Kind 1: that it is two X25519 keys, which is sealed to and which is
-  sealed by, the mode, the suite and the info a seal is made with, and that a seal is made by a
-  key of a note its recipient has acknowledged. A contact's build seals and a contact's build
-  opens, so a change to any of these is another kind.
+  sealed by, the mode, the suite and the info a seal is made with. A contact's build seals and a
+  contact's build opens, so a change to any of these is another kind.
 - *Changeable with a new version.* Everything in the last two paragraphs, which only a person's
   own devices read: the seed, the step, the day, the days handed ahead and held, how often a
   seed is replaced and how it reaches the person's devices. Sealing to each device, should it be
   wanted, is a kind of receiving key and what is sealed to it, with a new version, and changes
-  no note already taken. How long a contact keeps a sending key to open by, and how many.
+  no note already taken. How long a contact keeps a sending key to open by, and how many. That a
+  seal is made by a key of a note its recipient has acknowledged, which is the sender's rule
+  alone and which no recipient checks.
 - *Chosen here.* That mode of HPKE with that suite. Two keys to an entry, one to seal to and one
   to seal by, where one key could have done both. That the info names the two people, as RFC
   9180 asks of this mode where a seal is bound to more than a key. That a seal is made only by a
@@ -1238,7 +1244,8 @@ sender's signed and the sender's log checked. The receiving secret is held by th
 own devices. So a recipient is sure that what opened was sealed by a device of the sender's or
 by a device of its own person's, and by nobody else. It is sure of no more: it is not shown
 which device of the sender's sealed, and a device does not tell what another device of its own
-person sealed from what the sender sealed.
+person sealed from what the sender sealed. One who holds a receiving secret can make a seal that
+secret's devices take as the contact's, for as long as the secret is held, fifteen days at most.
 
 The recipient holds nothing by which it can show another who sent a thing. No signature is made
 over a message, a channel copy, a share, an acknowledgement or an answer that asks for a seal
