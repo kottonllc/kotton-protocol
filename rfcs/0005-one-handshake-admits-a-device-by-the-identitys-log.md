@@ -866,13 +866,21 @@ mailbox or a device that holds the log, the person's own or a contact's. Each si
 own clock, when it was first shown each recovery rotation, and each signers' root it has had in
 force with when that root was replaced there. A side counts days it has itself seen pass: a
 clock set forward ends no hold early, and one set back opens no period again. A root is in force
-at a side while the chain the side holds ends under it. A side that first takes a log whole, at
-pairing or at enrolment, has had in force only the root that log ends under, and holds every
-recovery in it as settled: it leaves none of them for an equal. A side honours a rotation's
-backing where the signers' root the backing device is shown under is in force at that side, or
-was replaced there less than 30 days ago, or is reached from such a root by events that are no
-recovery rotation, each checked as any event is; the backing is current where that root is in
-force. A backing a side does not honour it holds for none, as it holds a value it does not know.
+at a side while the chain the side holds ends under it. A side names a root by the event that
+set it, and never by its 32 bytes. An inception, a recovery rotation and a device event each set
+a root, a device event whether or not its change is applied, and every other event is under the
+root the event before it is under. So a chain ends under the root the last such event in it set,
+and a root is replaced at a side when the chain it holds comes to end under a root another event
+set, whatever bytes that one carries. Two events that carry the same 32 bytes set two roots, and
+each is in force, replaced and in reach by its own event and by no other's. The root a backing
+device is shown under is the root the event its rotation is written over is under. A side that
+first takes a log whole, at pairing or at enrolment, has had in force only the root that log
+ends under, and holds every recovery in it as settled: it leaves none of them for an equal. A
+side honours a rotation's backing where the signers' root the backing device is shown under is
+in force at that side, or was replaced there less than 30 days ago, or is reached from such a
+root by events that are no recovery rotation, each checked as any event is; the backing is
+current where that root is in force. A backing a side does not honour it holds for none, as it
+holds a value it does not know.
 
 An event that is no recovery rotation is acted on when it is shown, as the order has it. So is a
 recovery rotation whose backing is current, which is every rotation a person makes at a device
