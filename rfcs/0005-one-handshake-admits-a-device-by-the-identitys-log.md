@@ -283,10 +283,10 @@ is under the signers' root of the event before: its signature, over the message 
 carried with the key and its kind, the key's blind and the six values beside its path. One
 signer, and no more than one, may instead be a recovery authority that the event before commits,
 signing under the key it shows, below. At least one signer is a device. A key counts once
-however often it signs, and a signature under a key neither root shows counts for nothing and
-spoils nothing. An event an authority signs beside a device is no recovery rotation: it keeps
-the devices and the commitment unless its kind changes them, and it counts for nothing when two
-chains are settled.
+however often it signs, and a signature under a key neither root shows, or that does not check
+under the key it is carried with, counts for nothing and spoils nothing. An event an authority
+signs beside a device is no recovery rotation: it keeps the devices and the commitment unless
+its kind changes them, and it counts for nothing when two chains are settled.
 
 An inception is signed by the key of the device it is made on, the one key under its signers'
 root, which a holder of the whole copy checks. It commits at least one recovery authority, of
@@ -656,9 +656,13 @@ carries, in kinds and ways the holder can check, as many signers as the event be
 count event, or is a recovery rotation whose authority's signature the holder has checked, or
 one under an authority of a kind the holder does not know, whose leaf the event before commits
 and whose kept key, carried with it, makes that leaf; and where the event is of a kind the
-holder does not know, or is valid and names a device's key of a kind it does not know, or is a
-recovery rotation under an authority of a kind it does not know or made in a way it does not
-know. An event that commits an authority of a kind the holder does not know puts no holder
+holder does not know, or is a recovery rotation under an authority of a kind it does not know or
+made in a way it does not know. An event that names a device's key of a kind the holder does not
+know puts no holder behind, a holder of whole copies as a holder of the roots alone: the leaf is
+made from the bytes carried, the event keeps its place by its roots, and that device's signature
+counts for nothing there until the holder runs a version that knows the kind. A device of the
+person that reads such a key from a whole copy says that a newer version is needed to check that
+device. An event that commits an authority of a kind the holder does not know puts no holder
 behind: the holder makes the leaf from the bytes carried, as it makes any, checks the commitment
 and holds the event. It is behind only where such an authority signs a rotation or backs one.
 The holder then holds the log as far as the event before, as it holds a form event whose form it
