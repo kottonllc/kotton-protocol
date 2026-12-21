@@ -89,8 +89,12 @@ the change by running the version, and nothing is asked of their log.
 - A way a recovery rotation is made, which is a further set of those that back one, with its
   number. It is in what a digest covers and needs no form (RFC 0005). A holder on an earlier
   version is behind at a rotation that carries it and ranks it no better than one made alone.
-- Which of two recovery rotations of the same standing a side keeps, within the four things
-  RFC 0005 holds every version's rule to.
+- Which of two recovery rotations of the same standing a side keeps, within the four things RFC
+  0005 holds every version's rule to, and how long a side waits before it acts on a recovery. In
+  version 1 a recovery made with the words alone is held seven days, an answer made beside a
+  device is taken for 30 days after a side acted, and after a recovery a storage held, what was
+  filed before is kept under the earlier keys for 30 days. The numbers and the rule are in no
+  event, and a version changes them.
 - A kind of event that is held to a count event's count, and with one, a way a signer is shown.
 - The counts a device writes by default, and when; what a person is told, and where; how a
   device keeps words not yet saved.
