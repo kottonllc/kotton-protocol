@@ -861,28 +861,30 @@ that count and of the request.
 **In version 1 a recovery made alone waits seven days, and an answer made beside a device is
 weighed for thirty.** This is the first release's rule for what the form leaves to a version,
 above. It is conduct: it changes no event, no byte and nothing of which chain stands over which,
-and a later version changes it as a version changes what a device does. A side is a drive or a
-device that holds the log, the person's own or a contact's. Each side keeps, by its own clock,
-when it was first shown each recovery rotation, and each signers' root it has had in force with
-when that root was replaced there. A root is in force at a side while the chain the side holds
-ends under it. A side that first takes a log whole, at pairing or at enrolment, has had in force
-only the root that log ends under, and holds every recovery in it as settled: it leaves none of
-them for an equal. A side honours a rotation's backing where the signers' root the backing
-device is shown under is in force at that side, or was replaced there less than 30 days ago; the
-backing is current where that root is in force. A backing a side does not honour it holds for
-none, as it holds a value it does not know.
+and a later version changes it as a version changes what a device does. A side is a drive, a
+mailbox or a device that holds the log, the person's own or a contact's. Each side keeps, by its
+own clock, when it was first shown each recovery rotation, and each signers' root it has had in
+force with when that root was replaced there. A side counts days it has itself seen pass: a
+clock set forward ends no hold early, and one set back opens no period again. A root is in force
+at a side while the chain the side holds ends under it. A side that first takes a log whole, at
+pairing or at enrolment, has had in force only the root that log ends under, and holds every
+recovery in it as settled: it leaves none of them for an equal. A side honours a rotation's
+backing where the signers' root the backing device is shown under is in force at that side, or
+was replaced there less than 30 days ago, or is reached from such a root by events that are no
+recovery rotation, each checked as any event is; the backing is current where that root is in
+force. A backing a side does not honour it holds for none, as it holds a value it does not know.
 
 An event that is no recovery rotation is acted on when it is shown, as the order has it. So is a
 recovery rotation whose backing is current, which is every rotation a person makes at a device
 that stands: the one that saving the words makes, a replacement of the words, and a recovery
 beside a device. Any other recovery rotation that extends the chain a side holds, or that the
 order stands over it, is held for seven days from when that side was first shown it. For those
-days the side goes on with the chain it holds: it admits what that chain admits and takes that
-chain's further events, and it admits no device the held rotation names and hands one nothing it
-keeps. When the seven days end the side acts on the rotation if the order then stands it over
-the chain the side holds. So a person who has lost every device waits seven days at each side,
-counted from when that side was shown their recovery, and a person at a device that stands waits
-for nothing.
+days the side goes on with the chain it holds: it admits what that chain admits, a device the
+held rotation also names among them, and takes that chain's further events; and by the held
+rotation it admits no device and hands none anything it keeps. When the seven days end the side
+acts on the rotation if the order then stands it over the chain the side holds. So a person who
+has lost every device waits seven days at each side, counted from when that side was shown their
+recovery, and a person at a device that stands waits for nothing.
 
 Where the order leaves two rotations equal a side keeps the one it holds, but for one move,
 which it makes once at a parting. It leaves a rotation it acted on without honouring a backing
@@ -890,12 +892,14 @@ for an equal whose backing it honours, as soon as it holds both, and without hol
 through seven days. It never leaves a rotation whose backing it honoured when it acted, nor one
 in a log it first took whole. So an answer made beside a device prevails at a side for 30 days
 after that side acted on the other recovery, where the device stood at that side until then;
-after the 30 days the side keeps what it has. A device of the person that is given a rotation
-that replaced its chain writes its answer over the event that rotation extends, where its key is
-under the root each side had in force until it acted. Between two rotations of which it honours
-the backing of neither or of both, a side acts on the one it was first shown and keeps the other
-beside it. It prefers by no digest, no length, no number of signers or of events, and nothing
-else that whoever writes a rotation chooses.
+after the 30 days the side keeps what it has. A device of the person that learns a side acted on
+a rotation that replaced its chain writes its answer over the last event of its own chain, where
+its key is under the root that chain ends under: a side that held that chain to its end had that
+root in force until it acted, and a side that held less of it reaches that root by the chain's
+own events. Between two rotations it is holding, of which it honours the backing of neither or
+of both, a side acts on the one it was first shown and keeps the other beside it. It prefers by
+no digest, no length, no number of signers or of events, and nothing else that whoever writes a
+rotation chooses.
 
 A holder that is behind at a recovery rotation, above, has not acted on it, and no period runs
 for that rotation there. Shown a rotation of the same standing that it can check, it treats that
@@ -904,17 +908,21 @@ between a rotation it checked and one it could not, a side holds the one it chec
 runs a version that checks the marked rotation, it counts that rotation as first shown on that
 day and weighs the two as it weighs any two equals of which it holds one.
 
-A storage keeps the two periods for what it stores as well as for whom it admits. While it holds
-a rotation it removes nothing on that rotation's word. After it acts on a recovery whose backing
-it did not honour, which is a recovery made with the words alone, it keeps for 30 days all it
-stored under the keys that stood before, the earlier sealed copy beside the new one and every
-earlier tree, and for those days it refuses an ask to remove any of it, whoever signs the ask
-and however many. The devices such a recovery admits make new keys at once and file what is new
-under them, and they seal what was filed before under the new keys only when 30 days have passed
-since they were admitted, by their own clocks. So a person who answers within the 30 days finds
-what they filed before the recovery under the keys their devices hold, and opens it. Nothing
-else is put off: after a recovery whose backing a storage honoured, and after every removal of a
-device, new keys are made and what was filed before is sealed under them at once.
+A storage keeps the two periods for what it stores as well as for whom it admits. From when it
+is first shown a rotation it holds until it acts on it or leaves it for an answer, it removes
+nothing it stored and puts nothing in place of the sealed copy or of a tree as each stood when
+the rotation was shown, on the word of either chain: what is replaced or removed in those days
+is kept beside what stood. After it acts on a recovery it held, which is every recovery whose
+backing was not current there, and after it moves between two equals, it keeps for 30 days all
+it stored under the keys that stood before, the earlier sealed copy beside the new one and every
+earlier tree; for those days it refuses an ask to remove any of it, whoever signs the ask and
+however many, and gives what it kept, to read and not to change, to a device the chain it left
+admitted. The devices such a recovery admits make new keys at once and file what is new under
+them, and they seal what was filed before under the new keys only when 30 days have passed since
+they were admitted, by their own clocks. So a person who answers within the 30 days finds what
+they filed before the recovery under the keys their devices hold, and opens it. Nothing else is
+put off: after a recovery whose backing was current where a storage acted on it, and after every
+removal of a device, new keys are made and what was filed before is sealed under them at once.
 
 **While a recovery is held, the side that holds it says so to every device of the person.** A
 side that holds a rotation through its seven days tells each device of the person that it
@@ -923,14 +931,19 @@ gives the rotation to a device that asks. A device that is told shows its person
 every unlock until the hold ends or is answered: that a recovery was made with their words and
 with no device this side counts as theirs, the day this side was shown it, the day it will act,
 and that the person answers it from this device with their words, by `identity rotate`. Where
-the person does not hold their words, it says that no answer of theirs will stand and what they
-keep: what their devices hold. In `status` a drive that holds a recovery is shown with both
-days. A side that has acted on a recovery it held shows, for the 30 days after, the day until
-which an answer beside a device is taken there. The device a held rotation names is told, where
-it connects, that the rotation is held and the day the side will act, and nothing else; the
-bytes of that answer are with the handshake's others, not decided here. A contact's device is a
-side as a drive is: it holds a recovery of someone its person knows for the seven days, says so
-where it shows that person, and tells no one else.
+the person does not hold their words, it says that no answer of theirs will stand at that side,
+the day, and what they can do before it: make each drive whole on a device; replace their words,
+where their devices are as many as the count asks, which makes keys no earlier copy opens; and
+say a new identity to each contact. In `status` a drive that holds a recovery is shown with both
+days. A side that has acted on a recovery it held gives, for the 30 days after, to a device the
+chain it left admitted, where it connects, the rotation it acted on and the day until which an
+answer beside a device is taken there, and `status` shows that day. A device of the person
+connects at each unlock to each drive and mailbox it holds for them, and carries what one told
+it, and an answer its person writes, to each of the others. The device a held rotation names is
+told, where it connects, that the rotation is held and the day the side will act, and nothing
+else; the bytes of that answer are with the handshake's others, not decided here. A contact's
+device is a side as a drive is: it holds a recovery of someone its person knows for the seven
+days, says so where it shows that person, and tells no one else.
 
 **A drive admits a device by the log, and by nothing else.** A drive holds an identity's log
 from enrolment, when the enrolling device gives it, and keeps no event for an identity it holds
@@ -1166,24 +1179,26 @@ made there by a device that holds the withdrawal.
   person's rotation counts and the thief's does not it takes it back whoever moved first.
 - What version 1's rule costs, each of them what a person loses. A person with no device waits
   seven days at each side before anything of theirs opens, however sure they are of their words.
-  A person whose words are in another's hands, and who does not answer from a device within 30
-  days of a side acting on that other's recovery, which is 37 days from when the side was shown
-  it, loses the identity at that side, and keeps what their devices hold whole and nothing a
-  storage keeps for them; what the other read in the days between the side acting and the answer
-  stays read. A person who holds their words and no device, against one who holds the words and
-  a device that stands, loses at once and everything: that recovery is made beside a device, is
-  not held, and locks again what was filed. A person who recovered with the words alone after a
-  device was lost can be answered from that device, by one who has since come by the words, for
-  30 days after each side acted, and loses the identity at that side if so; after the 30 days
-  the device answers nothing. A device withdrawn less than 30 days before still backs a recovery
-  a side honours, so a person answers one made beside it only within its seven days. A side that
-  is shown the person's recovery late counts its own days from then, and a side that first takes
-  a log whole keeps the recovery in it against every equal, so a contact paired by a chain keeps
-  that chain. Two recoveries made alone are settled by which a side was shown first, and two
-  sides may differ. And each period is the side's own to keep: a host that runs other software
-  can act early or remove what it was to keep, and the concessions page says what that costs.
-  Where any of these ends against the person, what is left is a new identity, said to each
-  contact.
+  One who holds the words is handed the sealed copy by a claim before any rotation (above), so
+  the seven days keep them from what a storage stores and from standing as the person, and not
+  from the keys that copy holds. A person whose words are in another's hands, and who does not
+  answer from a device within 30 days of a side acting on that other's recovery, which is 37
+  days from when the side was shown it, loses the identity at that side, and keeps what their
+  devices hold whole and nothing a storage keeps for them; what the other read in the days
+  between the side acting and the answer stays read. A person who holds their words and no
+  device, against one who holds the words and a device that stands, loses at once and
+  everything: that recovery is made beside a device, is not held, and locks again what was
+  filed. A person who recovered with the words alone after a device was lost can be answered
+  from that device, by one who has since come by the words, for 30 days after each side acted,
+  and loses the identity at that side if so; after the 30 days the device answers nothing. A
+  device withdrawn less than 30 days before still backs a recovery a side honours, so a person
+  answers one made beside it only within its seven days. A side that is shown the person's
+  recovery late counts its own days from then, and a side that first takes a log whole keeps the
+  recovery in it against every equal, so a contact paired by a chain keeps that chain. Two
+  recoveries made alone are settled by which a side was shown first, and two sides may differ.
+  And each period is the side's own to keep: a host that runs other software can act early or
+  remove what it was to keep, and the concessions page says what that costs. Where any of these
+  ends against the person, what is left is a new identity, said to each contact.
 - One whose recovery claim passes learns, before any rotation, that the drive keeps the
   identity, its identifier, one event's sequence number and digest, which bound the length of
   its log, at most how many authorities it commits, by the length of a path, with hashes over
