@@ -845,71 +845,75 @@ has itself held, for as long as one of three things is so: the chain it holds do
 over that chain; the side honours the backing of the first recovery rotation that chain holds
 from the parting on, below; or the chain is one it left at a recovery less than 30 days ago. Of
 what an initiator it has not admitted shows it, it keeps no event past the 64th from the parting
-as that stands at the showing. Such an initiator shows it at most 64 events, which join the log
-it holds, below, so every recovery rotation it can show lies within the 64. So while one of the
-three is so, a side keeps every recovery rotation it was shown of that chain and every event
-beneath it, whatever their number and whatever their size: no rotation goes unkept there for
-what lies beneath it, and no bound in bytes is set on a chain. What it then keeps of a chain is
-a chain, with no event left out between its first and its last, so it weighs what it keeps as
-the order weighs any chain. A chain of which none of the three is so, which is one the chain it
-holds stands over, it counts again: it keeps the first 64 events from the parting, and, where
-the first recovery rotation the chain holds from the parting on lies past them, that rotation
-with the day it was first shown, and no event between the two. The order reads, of a chain, the
-first event it does not share and the first recovery rotation from there on, and no event
-between, so the side weighs such a chain as it weighed it whole while the parting lies among the
-64. It does not act on a rotation it keeps so, and gives it to no one, since the events that
-check it are not there; shown the chain again, it knows the rotation and its day. An event it
-does not keep is to it an event it has not been shown, which it takes when it is next shown, as
-the order has it; and a recovery rotation it does not keep, which is one past the first in a
-chain it counts so, is first shown when it is next shown. The bound is on what a holder keeps
-and never on what it takes at a showing. It refuses no chain for its length, and it weighs a
-chain and acts on it as it is shown it, whole, before it keeps any of it; how much it reads at a
-showing is what a device it admits sends, which is the handshake's to bound, below, and not this
-rule's. The parting is with the chain it holds, so when it leaves that chain it counts again
-what it keeps of each chain, from where that chain parts from the one it then holds, among the
-events it holds at that moment. It counts a chain again, too, when the chain it holds comes to
-stand over it, when it stops honouring its backing, and when the 30 days end. What it keeps past
-the 64 is bounded by the logs it took as its own and by what devices it admits and responders it
-checked showed it. Of events that neither showed it and that it never held, it keeps no more
-than 64 of a chain that it does not take, for at most 16 chains, whoever writes them and however
-many. It keeps them beside the log for as long as it holds the log, for at most 16 such chains.
-Where another is shown and 16 are kept, it drops one: first a chain that holds no recovery
-rotation and that the chain it holds stands over; then one that holds a rotation and that the
-chain it holds stands over; then one of every other chain it may drop, which are the chains the
-order leaves equal to the one it holds, the rotations it is holding that are not the first of
-their standing, and a chain it keeps marked. Among each of these it drops the last shown first.
-A chain is shown when it, or a beginning of it, was first kept; and it is ordered by when its
-first recovery rotation from the parting on was first shown, where it keeps one, and then by
-when the chain was first kept. It never drops the chain it holds; a rotation it is holding
-through its seven days, where that is the first it was shown of its standing; the first it was
-shown whose backing it honours, among the chains that the chain it holds does not stand over;
-nor a chain it left at a recovery less than 30 days ago, which is one it left when it acted on a
-recovery it held or moved between two equals, and may be more than one. A rotation's standing is
-read on the rotation, which is on the chain through it and no further: chains that hold one
-rotation hold it as one, and the first of them kept is the one never dropped. Standings are not
-classes, since the order can leave one rotation equal to each of two of which one stands over
-the other. So the first of its standing is read between pairs: a rotation a holder is holding is
-the first of its standing unless one it was shown earlier, which it is holding and never drops,
-is left equal to it by the order. The chains it never drops can number more than 16 before it
-drops. Where every chain it keeps is one it never drops, it drops, of the rotations it is
-holding, the last shown of those that another it is holding stands over, other than the first
-whose backing it honours; and where there is none of those, of the chains it left, other than
-that one and the one it left first, the one it left last. Standing over never runs in a circle,
-above, so rotations of which no two are equal stand in one line and each of them but one is
-stood over by another: there is always one to drop, and it keeps no more than 16. So whatever it
-is shown it never drops a rotation it is holding that is the first of its standing and that no
-other it is holding stands over, the first whose backing it honours, nor the chain it left first
-in those 30 days; and it drops a chain it left only where it left 15 or more at recoveries
-inside 30 days. It counts each chain it drops and each it is shown and does not keep, a chain
-dropped twice twice, and tells its person the count. It tells its person. A device shows that a
-second chain was shown, the event at which the two part, which stands and why, and, of a
-rotation of the same standing, that someone else holds one of their recovery methods. A drive
-has no way to its person but through their devices: in the frame that names the latest event it
-holds it says how many such chains it keeps, and it gives them to a device of that person that
-asks inside the channel. And it goes no further. A holder gives what it kept to no one else, a
-contact's device to no one but the person whose device it is, and no holder asks another what it
-holds. What is given is the events themselves, which whoever receives them checks as it checks
-any. Not decided here: the bytes of that count and of the request.
+as that stands at the showing. Where the chain shown follows, past the parting, a chain the side
+left at a recovery less than 30 days ago and keeps, the 64 are counted from where it leaves that
+chain as the side held it when it left it, which nothing shown since moves; the side keeps them
+for as long as it keeps the events beneath them, and reads no device from them for what a
+storage gives, below. Such an initiator shows it at most 64 events, which join the log it holds
+or such a chain as the side held it, below, so every recovery rotation it can show lies within
+the 64. So while one of the three is so, a side keeps every recovery rotation it was shown of
+that chain and every event beneath it, whatever their number and whatever their size: no
+rotation goes unkept there for what lies beneath it, and no bound in bytes is set on a chain.
+What it then keeps of a chain is a chain, with no event left out between its first and its last,
+so it weighs what it keeps as the order weighs any chain. A chain of which none of the three is
+so, which is one the chain it holds stands over, it counts again: it keeps the first 64 events
+from the parting, and, where the first recovery rotation the chain holds from the parting on
+lies past them, that rotation with the day it was first shown, and no event between the two. The
+order reads, of a chain, the first event it does not share and the first recovery rotation from
+there on, and no event between, so the side weighs such a chain as it weighed it whole while the
+parting lies among the 64. It does not act on a rotation it keeps so, and gives it to no one,
+since the events that check it are not there; shown the chain again, it knows the rotation and
+its day. An event it does not keep is to it an event it has not been shown, which it takes when
+it is next shown, as the order has it; and a recovery rotation it does not keep, which is one
+past the first in a chain it counts so, is first shown when it is next shown. The bound is on
+what a holder keeps and never on what it takes at a showing. It refuses no chain for its length,
+and it weighs a chain and acts on it as it is shown it, whole, before it keeps any of it; how
+much it reads at a showing is what a device it admits sends, which is the handshake's to bound,
+below, and not this rule's. The parting is with the chain it holds, so when it leaves that chain
+it counts again what it keeps of each chain, from where that chain parts from the one it then
+holds, among the events it holds at that moment. It counts a chain again, too, when the chain it
+holds comes to stand over it, when it stops honouring its backing, and when the 30 days end.
+What it keeps past the 64 is bounded by the logs it took as its own and by what devices it
+admits and responders it checked showed it. Of events that neither showed it and that it never
+held, it keeps no more than 64 of a chain that it does not take, for at most 16 chains, whoever
+writes them and however many. It keeps them beside the log for as long as it holds the log, for
+at most 16 such chains. Where another is shown and 16 are kept, it drops one: first a chain that
+holds no recovery rotation and that the chain it holds stands over; then one that holds a
+rotation and that the chain it holds stands over; then one of every other chain it may drop,
+which are the chains the order leaves equal to the one it holds, the rotations it is holding
+that are not the first of their standing, and a chain it keeps marked. Among each of these it
+drops the last shown first. A chain is shown when it, or a beginning of it, was first kept; and
+it is ordered by when its first recovery rotation from the parting on was first shown, where it
+keeps one, and then by when the chain was first kept. It never drops the chain it holds; a
+rotation it is holding through its seven days, where that is the first it was shown of its
+standing; the first it was shown whose backing it honours, among the chains that the chain it
+holds does not stand over; nor a chain it left at a recovery less than 30 days ago, which is one
+it left when it acted on a recovery it held or moved between two equals, and may be more than
+one. A rotation's standing is read on the rotation, which is on the chain through it and no
+further: chains that hold one rotation hold it as one, and the first of them kept is the one
+never dropped. Standings are not classes, since the order can leave one rotation equal to each
+of two of which one stands over the other. So the first of its standing is read between pairs: a
+rotation a holder is holding is the first of its standing unless one it was shown earlier, which
+it is holding and never drops, is left equal to it by the order. The chains it never drops can
+number more than 16 before it drops. Where every chain it keeps is one it never drops, it drops,
+of the rotations it is holding, the last shown of those that another it is holding stands over,
+other than the first whose backing it honours; and where there is none of those, of the chains
+it left, other than that one and the one it left first, the one it left last. Standing over
+never runs in a circle, above, so rotations of which no two are equal stand in one line and each
+of them but one is stood over by another: there is always one to drop, and it keeps no more than
+16. So whatever it is shown it never drops a rotation it is holding that is the first of its
+standing and that no other it is holding stands over, the first whose backing it honours, nor
+the chain it left first in those 30 days; and it drops a chain it left only where it left 15 or
+more at recoveries inside 30 days. It counts each chain it drops and each it is shown and does
+not keep, a chain dropped twice twice, and tells its person the count. It tells its person. A
+device shows that a second chain was shown, the event at which the two part, which stands and
+why, and, of a rotation of the same standing, that someone else holds one of their recovery
+methods. A drive has no way to its person but through their devices: in the frame that names the
+latest event it holds it says how many such chains it keeps, and it gives them to a device of
+that person that asks inside the channel. And it goes no further. A holder gives what it kept to
+no one else, a contact's device to no one but the person whose device it is, and no holder asks
+another what it holds. What is given is the events themselves, which whoever receives them
+checks as it checks any. Not decided here: the bytes of that count and of the request.
 
 **In version 1 a recovery made alone waits seven days, and an answer made beside a device is
 weighed for thirty.** This is the first release's rule for what the form leaves to a version,
@@ -959,15 +963,19 @@ the side holds was written. So how much lies beneath a person's recovery can be 
 and nothing in this rule rests on its being little. What a side is shown is the door's to bound,
 below, and not this rule's. A device it admits, or a responder it checked, shows it a chain of
 any length, which it keeps as above. A device it has not admitted shows it at most 64 events
-that join the log, below, which lie within the 64 it keeps of any chain. And a recovery made
-with the words alone is written over an event of the log of the drive its claim is made at,
-below, and is one event past the parting there, whatever was written beneath it. So one case is
-left, and it is the door's: a person who holds no device a side admits, whose chain lies more
-than 64 events past that side's log, where no claim serves. That is at a mailbox, which answers
-no claim, and at any side for an answer made beside a device, which no claim carries. Such a
-person is where the handshake leaves a device it has not admitted, below. This rule does not put
-them there: of what such a device shows, a side keeps all that the door carries. What such a
-device may show, and what a side keeps of it past the 64th event, are left open together, below.
+that join the log, below, which lie within the 64 it keeps of any chain, or that join a chain it
+left at a recovery less than 30 days ago, which lie within the 64 it counts from where it held
+that chain to, above. And a recovery made with the words alone is written over an event of the
+log of the drive its claim is made at, below, and is one event past the parting there, whatever
+was written beneath it. So one case is left, and it is the door's: a person who holds no device
+a side admits, whose chain lies more than 64 events past that side's log, or past what that side
+held of a chain it left at a recovery less than 30 days ago, where no claim serves. That is at a
+mailbox, which answers no claim, and at any side for an answer made beside a device that wrote
+64 events or more the side was not shown, or more than the door's bound holds, which no claim
+carries. Such a person is where the handshake leaves a device it has not admitted, below. This
+rule does not put them there: of what such a device shows, a side keeps all that the door
+carries. What such a device may show past those 64, and what a side keeps of it, are left open
+together, below.
 
 Where the order leaves two rotations equal a side keeps the one it holds, but for one move,
 which it makes once at a parting. It leaves a rotation it acted on without honouring a backing
@@ -975,15 +983,20 @@ for an equal whose backing it honours, as soon as it holds both, and without hol
 through seven days. It never leaves a rotation whose backing it honoured when it acted, nor one
 in a log it first took whole. So an answer made beside a device prevails at a side for 30 days
 after that side acted on the other recovery, where the device stood at that side until then and
-its answer is shown there, above; after the 30 days the side keeps what it has. A device of the
-person that learns a side acted on a rotation that replaced its chain writes its answer over the
-last event of its own chain, where its key is under the root that chain ends under: a side that
-held that chain to its end had that root in force until it acted, and a side that held less of
-it reaches that root by the chain's own events. Between two rotations it is holding, of which it
-honours the backing of neither or of both, a side acts on the one it was first shown and keeps
-the other beside it. It prefers by no digest, no length, no number of signers or of events, and
-nothing else that whoever writes a rotation chooses: of what it is shown, length weighs nothing
-in whether a side holds a rotation, in when it acts on it, or between two it holds.
+its answer is shown there. It is shown there for those 30 days however far the chain the side
+left runs past the parting, while the side keeps that chain, above, and where the device's
+chain, its answer with it, lies no more than 64 events past what the side held of it, or than
+the door's bound holds, below: the device is one the side has not admitted, and the side counts
+from where it held that chain to, above. After the 30 days the side keeps what it has. A device
+of the person that learns a side acted on a rotation that replaced its chain writes its answer
+over the last event of its own chain, where its key is under the root that chain ends under: a
+side that held that chain to its end had that root in force until it acted, and a side that held
+less of it reaches that root by the chain's own events. Between two rotations it is holding, of
+which it honours the backing of neither or of both, a side acts on the one it was first shown
+and keeps the other beside it. It prefers by no digest, no length, no number of signers or of
+events, and nothing else that whoever writes a rotation chooses: of what it is shown, length
+weighs nothing in whether a side holds a rotation, in when it acts on it, or between two it
+holds.
 
 A holder that is behind at a recovery rotation, above, has not acted on it, and no period runs
 for that rotation there. Shown a rotation of the same standing that it can check, it treats that
@@ -1049,21 +1062,23 @@ responder closes on one that says more, having read no further: it is all a resp
 one it has not admitted. Kind 1 is its events: the latest of them, each with its length before
 it, as many as that bound holds and at most 64, or none where it holds none. Kind 2 is a
 recovery claim, below. A responder closes on an answer that has no kind byte, or any other. The
-responder checks that the events join the log it holds, each to the one before by its digest,
-before it checks any signature, and may close on an answer that is slow to come: this page sets
-a wait on the first frame alone. It keeps those events that extend or stand over what it holds
-and checks again. If the key is now admitted it says so, as above; if not, it closes. It closes
-in one way, and to an initiator it has not admitted it sends no event and does not say whether
-it holds the identity or where its log stands, except to a recovery claim, below. A device whose
-admission lies further past a drive's log than 64 events, or than that bound holds, is admitted
-there once a device the drive admits has connected. A drive keeps no row for a device, and is
-never told of one by another. A mailbox (RFC 0007) is a second kind of responder beside a drive:
-it holds what is sent to a person until a device of theirs collects it, keeps no drive, and
-admits a device by the log as a drive does, by this paragraph and by nothing else. A mailbox
-keeps no row for a device either. It answers no recovery claim: it closes on an answer of kind 2
-as on any kind it does not serve, and so says to no one it has not admitted whether it holds an
-identity. What it keeps from a device is the key to ask that device hands it for itself, which
-is in no log and admits to one channel, which says whether something waits and closes, below.
+responder checks that the events join the log it holds, or a chain it left at a recovery less
+than 30 days ago and keeps, at an event it held of it, above, each to the one before by its
+digest, before it checks any signature, and may close on an answer that is slow to come: this
+page sets a wait on the first frame alone. It keeps those events that extend or stand over what
+it holds, and of those that join a chain it left what a holder keeps of them, above, and checks
+again. If the key is now admitted it says so, as above; if not, it closes. It closes in one way,
+and to an initiator it has not admitted it sends no event and does not say whether it holds the
+identity or where its log stands, except to a recovery claim, below. A device whose admission
+lies further past a drive's log than 64 events, or than that bound holds, is admitted there once
+a device the drive admits has connected. A drive keeps no row for a device, and is never told of
+one by another. A mailbox (RFC 0007) is a second kind of responder beside a drive: it holds what
+is sent to a person until a device of theirs collects it, keeps no drive, and admits a device by
+the log as a drive does, by this paragraph and by nothing else. A mailbox keeps no row for a
+device either. It answers no recovery claim: it closes on an answer of kind 2 as on any kind it
+does not serve, and so says to no one it has not admitted whether it holds an identity. What it
+keeps from a device is the key to ask that device hands it for itself, which is in no log and
+admits to one channel, which says whether something waits and closes, below.
 
 A responder is checked by what the initiator already holds for it. A drive is the key the device
 enrolled its storage under, or the key on the line printed beside a recovery phrase, which is
@@ -1493,23 +1508,24 @@ made there by a device that holds the withdrawal.
   channel, and the value that says not known; what a drive keeps of what a device wrote while an
   event that admitted it stood and was then replaced; how a contest window would bear on a
   recovery rotation's reset of the devices; what a device a side has not admitted shows it, and
-  what the side keeps of it, when its chain lies more than 64 events past that side's log and no
-  other device goes first, without which a person with no device a mailbox admits is not shown
-  there, nor an answer made beside such a device at any side, which is #154; how a drive's own
-  key is replaced; rekeying a channel that stays up; padding and timing, which the threat model
-  names as not covered; whether a responder should remember first messages so a recording tells
-  nothing; a witness or a standing that expires, should the wait above prove too long; how one
-  device asks another of its person's to sign, and what the second is shown; how guardians sign
-  an event beside a device; whether a count should say which devices, and not only how many; how
-  the pairing of a gateway, and its end, reach the person's other devices; a version for the
-  pairing payload, which #12 asked of this page and which is pairing's to state; a log for each
-  holder, with what a device gives a contact of the log, and whether a signer's key need be
-  shown to a contact at all; a kind of guardians' authority whose kept key does not rest on the
-  algorithm a device signs by; what a holder does with a kind a later version no longer writes;
-  when a device offers its person a form event; a kind of event that changes nothing and takes
-  one signer, which a later form adds if it is wanted; the bytes by which a drive says how many
-  chains it did not take it keeps, and gives them; and how an identifier is written for a person
-  to read.
+  what the side keeps of it, when its chain lies more than 64 events past that side's log, or
+  past what that side held of a chain it left at a recovery less than 30 days ago, and no other
+  device goes first, without which a person with no device a mailbox admits is not shown there,
+  nor an answer made beside a device that wrote 64 events or more the side was not shown, or
+  more than the door's bound holds, which is #154; how a drive's own key is replaced; rekeying a
+  channel that stays up; padding and timing, which the threat model names as not covered;
+  whether a responder should remember first messages so a recording tells nothing; a witness or
+  a standing that expires, should the wait above prove too long; how one device asks another of
+  its person's to sign, and what the second is shown; how guardians sign an event beside a
+  device; whether a count should say which devices, and not only how many; how the pairing of a
+  gateway, and its end, reach the person's other devices; a version for the pairing payload,
+  which #12 asked of this page and which is pairing's to state; a log for each holder, with what
+  a device gives a contact of the log, and whether a signer's key need be shown to a contact at
+  all; a kind of guardians' authority whose kept key does not rest on the algorithm a device
+  signs by; what a holder does with a kind a later version no longer writes; when a device
+  offers its person a form event; a kind of event that changes nothing and takes one signer,
+  which a later form adds if it is wanted; the bytes by which a drive says how many chains it
+  did not take it keeps, and gives them; and how an identifier is written for a person to read.
 
 ## Reaches
 
