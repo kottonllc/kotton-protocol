@@ -900,49 +900,42 @@ of the rotations it is holding, the last shown of those that another it is holdi
 other than the first whose backing it honours; and where there is none of those, one of the
 chains it left, other than that one. Of these it drops first one that is closed, the last it
 left. A chain it left is read here as the side held it when it left it, which nothing shown
-since moves, above. It is closed where the side can tell that no answer written over that end
-would be taken for as long as it kept the chain, whatever it is shown after and whatever else it
-drops. Two things make it so. Each recovery rotation the two chains share is fast or spent. And
-from where the two part, the first recovery rotation the chain the side holds has is fast, or
-the first the chain it left has is spent. A recovery rotation of the chain the side holds is
-fast where the authority that signed it was committed at the recovery rotation before it in that
-chain, or at the inception where none is before it, and the side leaves it for no equal, below.
-It counts at every parting from that event up to itself, so no chain that parts there stands
-over the chain the side holds, and the side holds it until it leaves a recovery rotation beneath
-it. A recovery rotation is spent where the side was first shown it seven days ago or more and
-does not honour its backing, below; one in a log the side first took whole is first shown to it,
-here, when it is shown it again after leaving it. A side that has left a spent rotation, and
-none beneath it, does not act on it again while it keeps the chain. It does not come to honour
-it: a backing is honoured under a root set beneath its rotation, and the chain the side then
-holds ends under none of those. By the order it goes to no chain that rotation stands over; and
-it moves to no equal that rotation stands over, below. So of a closed chain the side leaves no
-rotation that is fast but by leaving a spent one beneath it, and of the spent ones it has left
-it does not act again on the one nearest the inception, nor on any event past it. An answer over
-that end follows such a rotation, or is weighed against a fast one, which it does not stand over
-and which the side leaves for no equal. A chain that is not closed may still be one over whose
-end no answer would be taken: closed is what the side can tell. An event shown over that end
-since, by whoever shows it, closes no chain. Where none is closed it drops the one that parts
-from the chain it holds furthest from the inception, and of two that part at one event the one
-it left last. Standing over never runs in a circle, above, so rotations of which no two are
-equal stand in one line and each of them but one is stood over by another: there is always one
-to drop, and it keeps no more than 16. So whatever it is shown it never drops a rotation it is
-holding that is the first of its standing and that no other it is holding stands over, nor the
-first whose backing it honours. And whatever it is shown or brought to leave, it drops a chain
-it left at a recovery less than 30 days ago only where that chain is closed, or where 14 others
-it left so, none of them closed, part from the chain it holds at or before the event where that
-one parts. An answer over the end of each of the 14, where it is taken, is taken in the place of
-the same rotation as one over its own, or of a rotation that the chain dropped itself holds: no
-chain is dropped for what lies past where it parts. It counts each chain it drops and each it is
-shown and does not keep, a chain dropped twice twice, and tells its person the count. It tells
-its person. A device shows that a second chain was shown, the event at which the two part, which
-stands and why, and, of a rotation of the same standing, that someone else holds one of their
-recovery methods. A drive has no way to its person but through their devices: in the frame that
-names the latest event it holds it says how many such chains it keeps, and it gives them to a
-device of that person that asks inside the channel. And it goes no further. A holder gives what
-it kept to no one else, a contact's device to no one but the person whose device it is, and no
-holder asks another what it holds. What is given is the events themselves, which whoever
-receives them checks as it checks any. Not decided here: the bytes of that count and of the
-request.
+since moves, above. It is closed where the side can tell that no recovery rotation written over
+an event of that chain, from where it parts from the chain the side holds, would be acted on,
+whatever it is shown after and whatever it drops: no answer over that end, and none over an
+event beneath it. It is so where each recovery rotation the two chains share, and the first
+recovery rotation the chain the side holds has from where the two part, is fast. A recovery
+rotation of the chain the side holds is fast where the authority that signed it was committed at
+the recovery rotation before it in that chain, or at the inception where none is before it, and
+the side leaves it for no equal, below. It counts at every parting from that event up to itself,
+so no chain that parts there stands over the chain the side holds, and the side leaves it only
+by leaving a recovery rotation beneath it. Where each beneath it is fast too, the side leaves
+none of them. So it holds that first rotation for as long as it holds the log, and a chain that
+follows the chain it left past the parting is weighed against it, which no rotation of that
+chain stands over and which the side leaves for no equal. A chain that is not closed may still
+be one over whose end no answer would be taken: closed is what the side can tell. An event shown
+over that end since, by whoever shows it, closes no chain. Where none is closed it drops the one
+that parts from the chain it holds furthest from the inception, and of two that part at one
+event the one it left last. Standing over never runs in a circle, above, so rotations of which
+no two are equal stand in one line and each of them but one is stood over by another: there is
+always one to drop, and it keeps no more than 16. So whatever it is shown it never drops a
+rotation it is holding that is the first of its standing and that no other it is holding stands
+over, nor the first whose backing it honours. And whatever it is shown or brought to leave, it
+drops a chain it left at a recovery less than 30 days ago only where that chain is closed, or
+where 14 others it left so, none of them closed, part from the chain it holds at or before the
+event where that one parts. An answer over the end of each of the 14, where it is taken, is
+taken in the place of the same rotation as one over its own, or of a rotation that the chain
+dropped itself holds: no chain is dropped for what lies past where it parts. It counts each
+chain it drops and each it is shown and does not keep, a chain dropped twice twice, and tells
+its person the count. It tells its person. A device shows that a second chain was shown, the
+event at which the two part, which stands and why, and, of a rotation of the same standing, that
+someone else holds one of their recovery methods. A drive has no way to its person but through
+their devices: in the frame that names the latest event it holds it says how many such chains it
+keeps, and it gives them to a device of that person that asks inside the channel. And it goes no
+further. A holder gives what it kept to no one else, a contact's device to no one but the person
+whose device it is, and no holder asks another what it holds. What is given is the events
+themselves, which whoever receives them checks as it checks any. Not decided here: the bytes of
+that count and of the request.
 
 **In version 1 a recovery made alone waits seven days, and an answer made beside a device is
 weighed for thirty.** This is the first release's rule for what the form leaves to a version,
