@@ -46,7 +46,7 @@ make of another, what crosses with it, and what it means; versioned; depended on
 | `kotton-sdk` | the language bindings of the app surface |
 | `kotton-infer` | the inference runtime: the first native guest, confined by the system's sandbox host under the native-guest contract |
 | `kotton-dist` | the distribution: which version of each archive goes together, the installers, the launcher, what a host stands up, which is a relay, a mailbox and a storage together unless told fewer, the nine lines a person types to install and run it, the signed sums over the set |
-| `kotton-ahead` | the reference tree: the whole in one tree, read-only, from which a repository is cut when no other tree holds its code |
+| `kotton-ahead` | the reference tree: the whole in one tree, read-only, from which a repository that starts empty takes what it ships |
 | `kotton-kernel` | reserved: the capability kernel, the last implementation of this protocol; empty until the protocol is stable enough that bare metal is a defined task |
 
 No repository but this one defines a request. A change a dependent needs lands here first, as
@@ -74,7 +74,8 @@ its row.
 A repository whose code the reference tree alone holds is not cut from it: it starts empty and
 takes from the reference tree what the next thing shipped uses and nothing else, without that
 tree's history, which stays where it is. `kotton-compositor`, `kotton-sdk` and `kotton-files`
-start so, for the preview that comes before the first release. Until `kotton-desktop` is started
+start so, for the preview that comes before the first release: a window, a file explorer and a
+screen for a person's devices and recovery, for developers to try. Until `kotton-desktop` is started
 the desktop lives in `kotton-compositor`, in a directory of its own that links the language
 bindings and nothing of the compositor, so that starting its repository is a move and nothing
 else.
