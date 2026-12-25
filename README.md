@@ -39,7 +39,7 @@ RFC 0001's table is today:
 | `kotton-mailbox`, `kotton-storage` | in `kotton`, as one program, `kvaultd`; the two programs are not built |
 | `kotton-dist` | in `kotton-dist` |
 | `kotton-infer` | the backend trait in `kotton`, in `core/infer`; the runtime in the reference tree, `kotton-ahead` |
-| `kotton-gateway`, `kotton-portal`, `kotton-compositor`, `kotton-desktop`, `kotton-sdk` | in the reference tree, `kotton-ahead` |
+| `kotton-gateway`, `kotton-portal`, `kotton-compositor`, `kotton-desktop`, `kotton-files`, `kotton-sdk` | in the reference tree, `kotton-ahead` |
 | `kotton-kernel` | reserved, and empty |
 
 ## Licence
