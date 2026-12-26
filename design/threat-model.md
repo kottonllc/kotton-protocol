@@ -184,11 +184,19 @@ browser is the concession for a person who has not installed Kotton.
 ## Someone with your device
 
 Locked: holds cached ciphertext, mutable pointers, and the session token file, which is on
-disk in plaintext today and should not be. Unlocked: is you, until you rotate the keys that
-device held, which the identity log records and your contacts follow. A device whose join
-sealed what it was handed is one in this respect too: that is sealed under the passphrase you
-chose for it there and read only while it is unlocked. One that joined under an earlier build
-keeps its keys in the platform keychain, a [concession](concessions.md).
+disk in plaintext today and should not be. Of keys it holds two things, both files of Kotton's
+under the install's directory, and nothing in a secret store of the operating system's. Your
+keys are there sealed under your passphrase, as each person's of that device are under theirs,
+whether the identity was created, recovered or joined there. The device's own keys, the
+machine's and the operator's, are in the device's store, with a secret for each sealed copy
+that names nobody and is one of the two parts that person's device key is sealed under, the
+other made from their passphrase. That store is protected today by the file's mode or access
+list, and by the disk's encryption where the disk has it, and is not yet sealed to the
+machine's hardware, a [concession](concessions.md): whoever reads the file holds the device's
+keys, which open nothing of yours. Unlocked: is you, until you rotate the keys that device held, which the
+identity log records and your contacts follow. A device you joined is one in this respect too:
+what the join handed it is sealed under the passphrase you chose for it there and read only
+while it is unlocked.
 
 ## Someone with your phrase
 

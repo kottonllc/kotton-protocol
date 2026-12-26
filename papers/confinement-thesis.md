@@ -45,10 +45,11 @@ reached, which is why applications work on your records in place rather than kee
 The same rule lays out Kotton's own processes. Your keys are held by the daemon that acts for
 you, and they do not cross into anything else: the compositor, the inference runtime, the
 process that watches your files for sync, and the gateways that accept connections from the
-network all hold none. In the design, one process, the device daemon, reads users' roots from
-the platform's keychain and hands each user's daemon its own, so no process that acts for you
-opens the keychain for them; today the daemon that acts for you reads its roots there itself,
-and the single reader is on [the list of what is not built](../docs/design/not-yet.md). A
+network all hold none. They are kept sealed under your passphrase in Kotton's own directory and
+in no secret store of the operating system's, and the daemon that acts for you opens them from
+that copy while you are unlocked: no other process reads them, and none hands them to it.
+Today one daemon may act for every person of a machine, and a daemon for each person is on
+[the list of what is not built](../docs/design/not-yet.md). A
 language model is a large, untrusted input to a large runtime, so the process that parses one
 can open neither your store nor the network. An application is given views of your things, never
 keys to them.
