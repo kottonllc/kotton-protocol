@@ -30,19 +30,21 @@ reaches only when `KUSERD_IPC_NAME` names it and `kctl` dials by name. Either wa
 device's store under the install's base directory. `kdeviced` hands a supervised child no key and
 registers none: the `kuserd` it starts are not supervised children, so they read the device's
 key from the device's store themselves, and open each user's roots from that user's sealed
-copy, under the passphrase that user gives. No Kotton process reads or writes a platform's
-secret store, and a build check holds that no crate has the means to.
-`kdeviced`, each `kuserd` it starts and their clients run as one OS user, and the users a device
-serves are told apart by their keys, never by OS accounts. On Unix each end holds that:
-`kdeviced` answers only its own OS user at its socket, and `kctl` and `kuserd` say nothing to a
-device socket another OS user serves. A device daemon above several OS accounts is not this
-design and would take an RFC of its own. Outside the daemons, `kctl` keeps its operator key in
-the device's store and reaches it by one door, which takes `kdeviced`'s challenge and answers the
-key's public half and a signature over the login message; `kotton device reset` removes the base
-directory, the device's store with it, and nothing else, because nothing of Kotton's is kept
-outside that directory; and `kvaultd` keeps its own key in the device's store of its state
-directory, and what else it keeps in a plain file of its own beside it. One process per user on
-the path an install runs is on the [not-built list](not-yet.md).
+copy, under the passphrase that user gives. No Kotton process reads or writes a platform's secret
+store, and a build check refuses a crate that depends on a library for one or names one's calls, the
+bindings to the machine's hardware excepted. `kdeviced`, each `kuserd` it starts and their clients
+run as one OS user, and the users a device serves are told apart by their keys, never by OS
+accounts. On Unix each end holds that: `kdeviced` answers only its own OS user at its socket, and
+`kctl` and `kuserd` say nothing to a device socket another OS user serves. A device daemon above
+several OS accounts is not this design and would take an RFC of its own. Outside the daemons, `kctl`
+keeps its operator key in the device's store and reaches it by one door, which takes `kdeviced`'s
+challenge and answers the key's public half and a signature over the login message; `kotton device
+reset` removes the base directory, the device's store with it, and nothing else: every file Kotton
+keeps for the install is there. A key the machine's hardware made for Kotton stays in the hardware,
+and what it was made to open goes with the directory; and `kvaultd` keeps its own key in the
+device's store of its state directory, and its other entries and the admission keys of the relays it
+stands at in plain files of its own beside it. One process per user on the path an install runs is
+on the [not-built list](not-yet.md).
 
 Every request on every socket has a trust tier, assigned in one exhaustive match: a new
 request is a compile error until someone assigns it one. A remote caller of the user daemon is
@@ -106,12 +108,12 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
   user stands there only while the unlock is open too. Where a copy of theirs already stands
   there, a join is dialled only where their device key reads and under the passphrase that copy
   is sealed under; one that then hands none of their keys keeps the copy as it was and writes
-  no key. A create and a recovery seal from memory as a join does, so nobody is at a device
-  without a sealed copy. A person a device records and keeps no sealed copy for is named in
-  the daemon's log at its start and told so at an unlock, with the ways back: recover with
-  their recovery words, or join again from another of their devices. `kuserd`
-  builds `device` for its users and `kvaultd` for its pools, through the same module. Separating
-  the two is on the [not-built list](not-yet.md).
+  no key. A create and a recovery seal from memory as a join does, so each that completes leaves a
+  sealed copy. A person a device records and keeps no sealed copy for is named in the daemon's log
+  at its start and told so at an unlock from the terminal, with the ways back: recover with their
+  recovery words, or join again from another of their devices. Not built: the window saying so.
+  `kuserd` builds `device` for its users and `kvaultd` for its pools, through the same module.
+  Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
 - **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
   check on every call.
