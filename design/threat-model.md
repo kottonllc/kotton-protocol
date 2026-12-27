@@ -203,6 +203,15 @@ A copy you saved out of Kotton, into a folder you picked, is an ordinary file of
 and yours to keep or remove: it is not sealed, it can be read whether Kotton is locked or unlocked,
 and Kotton keeps no record of where it went.
 
+A file you opened in another program of the computer's, by design and not built, is a readable
+copy under the install's directory, in a folder of its own that only your account on the computer
+opens, from when you say Open on Kotton's card until you say you are done, lock or quit, when
+Kotton removes it. Where Kotton stopped without either, as when the device lost power, or on
+Windows while that program still holds the file, the copy stays past a lock until Kotton next
+starts or the program lets go, a [concession](concessions.md). Nothing of yours is put there
+unless you said so, for that file, that time (RFC 0003), and no copy is left readable to wait for
+an unlock; what the other program keeps or sends of the file is the computer's.
+
 ## Someone with your phrase
 
 Holds the identity, not only the data, because the phrase is the identity's authority. With the
