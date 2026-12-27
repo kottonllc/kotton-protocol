@@ -63,7 +63,7 @@ added by a pull request to this page; after it, by an RFC that says so.
 | `kotton-kel-event-v1` | the 208 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority whose leaf its digest covers, under the key it kept, and beside it a device of the person's where the digest says so (RFC 0005) | every holder of the log |
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
-| `kotton-app-grant-v1` | the 32-byte digest of the latest event of the person's log that the signer holds, then the grant's envelope in canonical form (RFC 0005) | a device of the person's, by its device key | the device the grant was made on, at the runner's host side |
+| `kotton-app-grant-v1` | the 32-byte digest of the latest event of the person's log that the signer holds (RFC 0005), then the UTF-8 bytes of the grant's envelope without its signature, which the row's vector fixes | a device of the person's, by its device key | the device the grant was made on, at the runner's host side |
 
 *Not built.* The device daemon's row, and a log event's row for a log in the form held today.
 The log that names devices (RFC 0005) is signed under its row: the reference builds a form of
@@ -77,7 +77,9 @@ signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge, and reads its pe
 signature, until its own change. An app grant's row is built as far as the log held today
 allows: the event its message names is the latest of a log in the earlier form, and the device
 that checks takes its person's device key from its own daemon and not by a path under a signers'
-root, until the log names devices.
+root, until the log names devices. The digest signed is kept beside the signature, so a grant is
+checked as the log advances, and is believed until it is taken back or the device key there is
+replaced.
 
 **A log event's digest is over what is signed.** An event's signed message is the 19 bytes of
 its tag, the zero byte and the 208 bytes, 228 bytes in that order, and the event's digest is the
