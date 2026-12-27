@@ -63,6 +63,7 @@ added by a pull request to this page; after it, by an RFC that says so.
 | `kotton-kel-event-v1` | the 208 bytes an event's digest covers in form 1, which the golden encodings fix (RFC 0005) | the person's devices that the log admits, as many as the count for the event's kind, one of whom may be a recovery authority the log commits; for a recovery rotation, the authority whose leaf its digest covers, under the key it kept, and beside it a device of the person's where the digest says so (RFC 0005) | every holder of the log |
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
+| `kotton-app-grant-v1` | the 32-byte digest of the latest event of the person's log that the signer holds, then the grant's envelope in canonical form (RFC 0005) | a device of the person's, by its device key | the device the grant was made on, at the runner's host side |
 
 *Not built.* The device daemon's row, and a log event's row for a log in the form held today.
 The log that names devices (RFC 0005) is signed under its row: the reference builds a form of
@@ -73,7 +74,10 @@ them and no signers' root, count or form, and is signed under that key, not yet 
 the row says. Every log held today is in the earlier form, which is signed without that tag
 until the change that makes the log name devices reaches the daemons. The device daemon's login
 signs `kotton-kdeviced-auth-v1`, a zero byte and the challenge, and reads its person beside the
-signature, until its own change.
+signature, until its own change. An app grant's row is built as far as the log held today
+allows: the event its message names is the latest of a log in the earlier form, and the device
+that checks takes its person's device key from its own daemon and not by a path under a signers'
+root, until the log names devices.
 
 **A log event's digest is over what is signed.** An event's signed message is the 19 bytes of
 its tag, the zero byte and the 208 bytes, 228 bytes in that order, and the event's digest is the
@@ -105,8 +109,9 @@ one from after do not verify each other's signatures of that kind.
 - This page adds no message, no field and no value in the clear, and no signature is made that
   was not made before. It decides what the signed bytes begin with. No handshake, key exchange
   or admission is named by it, and no row of `design/threat-model.md` changes.
-- The kinds signed today without a row each gain one by their own change: a grant, the notes to
-  a rendezvous and to a relay, a guest's token, the two pairings' records, the browser door's
+- The kinds signed today without a row each gain one by their own change: a grant handed to
+  another person (RFC 0007), which is not an app grant's row and keeps its own, the notes to a
+  rendezvous and to a relay, a guest's token, the two pairings' records, the browser door's
   signatures, a delivery's acknowledgement, a reach note and a message's sender signature; but
   that RFC 0007 has a message and an acknowledgement signed by nothing, so the change that
   builds that takes those two out of the kinds signed and gives them no row. RFC 0007's three

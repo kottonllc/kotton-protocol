@@ -1520,9 +1520,15 @@ made there by a device that holds the withdrawal.
   again; no root is filled; a holder that meets what it does not know refuses the event and is
   not behind; a holder keeps nothing of a chain it did not take and reports none; one frame
   holds an initiator's events; the vectors hold the form built and not this one; and nothing
-  asks a second device to sign. A sealed copy still lists an entry it calls the identity key,
-  above: the copy written once this is built lists none, and lists the seed of the receiving and
-  sending keys, sealed as the device key is, which no copy holds today (RFC 0007).
+  asks a second device to sign. One kind outside the log is signed by a device's key: a grant to
+  an app on a device is signed by its person's device key there, under `kotton-app-grant-v1`
+  (RFC 0010), and is checked on that device and nowhere else. The key it is checked by is the
+  one the device's own daemon reads, not yet one shown under a signers' root, and the event its
+  message names is of the log in the form held today. Everything else a device signs for its
+  person outside the log is still signed under the identity's key. A sealed copy still lists an
+  entry it calls the identity key, above: the copy written once this is built lists none, and
+  lists the seed of the receiving and sending keys, sealed as the device key is, which no copy
+  holds today (RFC 0007).
 - Left open, each a follow-up and not a reason to wait: whether a contest window, should one be
   designed, is to decide between two rotations of the same standing; whether a drive should
   name, and `identity rotate` write over, the last event before any authority was added after
