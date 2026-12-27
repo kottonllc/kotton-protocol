@@ -68,8 +68,8 @@ daemon embeds the apps only when they exist, and their absence is an ordinary st
 
 An app may ask `kuserd` to save copies of files it was granted into a folder on the computer,
 and the person picks the folder in the computer's own dialog, which `kuid` opens over that app's
-window. Which files are being saved is drawn by `kuid` beside the dialog, and is not given to
-it. The folder picked is `kuserd`'s authority to write beneath it, over nothing, for that one
+window. The name of every file being saved is drawn by `kuid` on a card first, the dialog opens
+only from that card, and no name is given to the dialog. The folder picked is `kuserd`'s authority to write beneath it, over nothing, for that one
 transfer. An app may likewise ask for files to be brought into a folder it may write: the files
 the person picks are `kuserd`'s authority to read them, for that one transfer, and it follows no
 link out of them. Where a picked folder or file is goes from `kuid` to `kuserd` and no further:
