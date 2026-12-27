@@ -1362,8 +1362,8 @@ be checked again by the log for as long as the record is kept.
 A device files nothing it has not checked: a thing received is filed once its seal has opened as
 its sender's, and a grant once the log has also taken its signature. What is filed with no
 signature is held as every other record of that person's is held, on the word of the device that
-filed it. A person's other devices, and a device that recovers, read it from the drive as they
-read any record of theirs, and check nothing more of who sent it, since nothing is kept that it
+filed it. A person's other devices, and a device that recovers, read it from the drive that
+keeps their person's contacts, which RFC 0002 leaves open, as they read any record of theirs, and check nothing more of who sent it, since nothing is kept that it
 could be checked by. A record once filed is read by its form for as long as it is kept. A reader
 leaves a record whose form, whose "what it is" or whose byte for a signature it does not know
 unread and unchanged: it does not delete it, rewrite it or read it as another.
@@ -1705,7 +1705,8 @@ contact, under a name of its own: no two contacts are given one key, it signs no
 no device's. Its public half is given to the contact at pairing and in each note. The door
 secret is kept with the data keys, in each device's sealed copy, and in the recovery copy a
 storage keeps, so a person who recovers stands at the doors their contacts already open, and a
-device that joins is given it as it is given the data keys. It is replaced when a device is
+device that joins is given it as it is given the data keys; each needs the person's contacts
+for it, and where those are kept RFC 0002 leaves open. It is replaced when a device is
 withdrawn: the person's devices make a new secret, and each contact is handed the new door key
 by a note. Toward a contact, a person's devices stand under the doors made from the old key and
 from the new until that contact has acknowledged that note, and hand their mailbox doors made
@@ -1846,11 +1847,13 @@ the tenant's devices, the one that left it among them, since it cannot tell whic
 that the arrival is a note. The device tries the note again, as a delivery is tried, until the
 mailbox has it. A note is taken by the first device that carries, which may be the one that left
 it, so a note is a prompt and not the record. The record is the storage's listing, and every
-device reads it, at each storage that keeps a drive of its person's, whenever it comes to stand
+device reads it, at each storage its person has enrolled, whenever it comes to stand
 inside an unlock and at each unlock. So a note that is missed is a delay and never a lost
 change. A storage tells nobody anything: it is asked, by a device that carries. A person who
-keeps storage and no mailbox is told of a change by nothing, and finds it by that reading. A
-drive kept at no storage, a device-only folder (RFC 0002), is told of the same way: the note
+keeps storage and no mailbox is told of a change by nothing, and finds it by that reading. No
+note is sent for a drive of one device's own (RFC 0002). A device-only folder (RFC 0002), a
+drive several of a person's devices keep and no storage does, is told of as a drive a storage
+keeps is: the note
 names the drive by its id, and a device that is woken passes with another of the person's
 devices where it would read a listing. Where one host runs the mailbox and the storage, it is
 shown an arrival close after its tenant's bytes moved, and so which arrivals are notes; it is
@@ -2122,7 +2125,7 @@ storage keeps the recovery copy; and which device, by name, keeps each such driv
 0002). Where the storage to be left holds the only whole copy of a drive, they are told that the
 device refuses, that the move is offered first, and what an override takes and will destroy; and
 at counts of one, that nothing is removed for 72 hours and that any of their devices can cancel
-until then. Where the storage left or moved from kept the recovery copy, they are told that the
+until then. Where the storage left kept the recovery copy, they are told that the
 line beside their words is no longer the one to keep, and which is, or that none is (RFC 0003).
 At pairing, where an hour already handed has no spare place left for the new contact, each of
 the two is told by their own device that what the contact sends while every device of the

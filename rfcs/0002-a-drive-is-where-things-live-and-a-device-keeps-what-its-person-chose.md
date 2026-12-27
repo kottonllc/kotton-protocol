@@ -18,67 +18,157 @@ exchange a person confirms by comparing six digits, which introduces a device's 
 the browser's door signs that exchange's transcript under a device key because a browser has no
 QUIC. So a device proves itself one way over QUIC and another way where QUIC is absent.
 
-What, then, is the storage model: where things live, what a device holds, how a device proves
-itself to a drive, and how it reaches one?
+A person's files are in one drive today, and the person did not make it. The reference makes a
+drive named `personal` at the first storage a person enrols, each device's local tree is its
+view of that drive, and `drive create` makes a drive that no device keeps a tree of. So before
+the person has said anything, everything they have is one thing, in one place, and the place is
+a storage. A person already decides where a thing lives: on this computer, on that one, on a
+disk at home, with a service. Nothing in the model lets them say so.
+
+What, then, is the storage model: where things live and who says where, what a device holds, how
+a device proves itself to a drive, and how it reaches one?
 
 ## Decision
 
-**A drive is where a person's things live.** A drive is a tenancy on a storage, unless its
-person keeps it on their devices alone (below): the storage keeps sealed packs it cannot open,
-for the tenants it admits, and a person's drive is their tenancy on one, whether they run the
-storage at home or rent it. A person may have several drives, on one storage or many; anything
-may be kept in one. Each is a tree the storage keeps for the tenancy, and a device names a drive
-by the storage's key, the tenancy and the tree, wherever the storage runs. A storage is one of
-two programs a host may run for a person (RFC 0007); the other, a mailbox, holds what is sent to
-a person until a device of theirs collects it, keeps no drive, and is handed nothing of one, its
-listing included. A device keeps two places for a person, where what is sent to them waits and
-where each drive is kept, and the two may be at one host.
+**A drive is where a person's things live, and its person says where it is kept.** A drive is a
+tree of a person's things under a name they gave it. A person has as many as they make, and
+anything may be kept in one. Where a drive is kept is its person's choice, made when the drive
+is made and changed only by a move of it, and it is one of three: on one device, at a storage,
+or on several of the person's devices and at no storage, which is a device-only folder (below).
+Whichever it is, a drive has a keeper that holds the whole of it, always: the device, for a
+drive on one device; the storage, for a drive at a storage, which may run on a computer of the
+person's or at a host; and for a device-only folder a device that keeps it whole, of which there
+is always one. A keeper is not offered on demand. To free one, its person moves the drive to
+another keeper, and the one left lets go only once the other holds all of it. The software picks
+none of the three for them: a verb that makes a drive and is not told where is refused and names
+the choices. No drive is made for a person without their act, and nothing is moved or copied
+from one drive to another unless the person does it. A new thing starts in the drive its person
+puts it in.
 
-**A drive's name is sealed at the storage that keeps it.** A drive's existence cannot be a
-record inside it, since a device must know a drive is there before it can read anything in it.
-So a device seals the person's name for a drive under the person's key, with the tree as
-associated data, and the storage keeps the sealed name beside the tree and hands it back when
-asked which drives the tenancy has. What is sealed is the name and the drive's id, minted at
-random once, when the drive is made, but for the first drive's, and sealed with every copy a
-move makes; a name sealed under a second domain, for an unfinished move, marks a tree a move has
+**A device is given a drive of its own when a person's identity comes to it.** When a person's
+identity first comes to a device, made there, joined from another of their devices or recovered,
+the device asks them to name a drive and makes it; the device's name is offered and is only a
+prefill. Where no name is given no drive is made, the device does not ask again, and its person
+makes one when they like. The drive is kept on that device and at no storage. Its tree, its name
+and its id are in the person's store on that device, sealed under the person's key as everything
+of theirs there is, and nothing of it is held anywhere else, sealed or not: no storage is told
+of it, no note of a change to it goes to the person's mailbox, no claim is written for it, and
+no other device of the person's is told that it exists. Two people at one device have a drive
+each, and neither's says anything of the other (Principle XIV). A person may make more drives on
+a device, and each is the same kind of thing as the first, which is set apart in nothing: it is
+renamed, moved and, when a verb for that exists, deleted as any drive is, and the device makes
+no other unasked, so a device may come to have none. A device joined to the person's others
+takes no drive and nothing of one from the device that admits it: it learns the person's mailbox
+and storages as RFC 0007 has it, sees the drives those storages keep, and its own drive starts
+empty. A drive of a device's own is whole on that device by what it is and has no pin setting.
+It is one copy, and where a device shows such a drive it says so, "one copy, on this device", as
+a fact about the drive beside its name and not as a question asked before the drive is made:
+losing the device loses the drive. A phrase recovers a person's identity, their keys and the
+drives a storage keeps, and nothing of a device's own drive. A device that holds a person's
+identity and a local tree no storage keeps has its own drive in that tree: it asks for the name
+at the person's next unlock there, and what is in the tree stays where it is. For a tree that
+already holds things, the drive exists under the device's name until its person names it. A
+device's own drive is not built.
+
+**A drive kept at a storage is a tenancy there.** The storage keeps sealed packs it cannot open,
+for the tenants it admits, whether a person runs the storage at home or rents it. A person may
+have several drives on one storage or many. Each is a tree the storage keeps for the tenancy,
+and a device names such a drive by the storage's key, the tenancy and the tree, wherever the
+storage runs. Every device of the person's sees it, and it is the same drive on each: a change
+one device makes is taken by the others at their next pass. A storage is one of two programs a
+host may run for a person (RFC 0007); the other, a mailbox, holds what is sent to a person until
+a device of theirs collects it, keeps no drive, and is handed nothing of one, its listing
+included. A device keeps two places for a person, where what is sent to them waits and which
+storage keeps each drive that one does, and the two may be at one host. A storage a person
+enrols is a place for drives: it keeps the identity's log and the sealed copy recovery needs
+from its enrolment until it is left, whether or not it keeps a drive, and no drive until the
+person makes one there or moves one there. A move that takes its last drive away leaves the copy
+where it is. Once a storage is enrolled, but one enrolled for the recovery copy alone, what a
+person's devices need to know each other, and whatever else is the system's own and sealed under
+the person's key, is kept current through it with no act of the person's; only the person's
+things wait for their say, and the storage holds nothing readable of either. The protocol names
+no carrier for the system's own but the log. As the reference does it today, the daemon's sealed
+records, the set of the person's devices and the marks of what was read among them, sync in the
+store it keeps for `personal`; what carries them where no drive is made unasked is not decided.
+
+**A drive's name is its person's, and is sealed where the drive is kept.** A person names a
+drive what they like and renames it when they like; the software names none, and no name means
+anything to it. A drive's existence cannot be a record inside it, since a device must know a
+drive is there before it can read anything in it. So for a drive a storage keeps, a device seals
+the person's name for it under the person's key, with the tree as associated data, and the
+storage keeps the sealed name beside the tree and hands it back when asked which drives the
+tenancy has; a rename seals the new name in its place. What is sealed is the name and the
+drive's id, minted at random once, when the drive is made, and sealed with every copy a move
+makes; a name sealed under a second domain, for an unfinished move, marks a tree a move has
 begun, which is not a drive. The storage holds only its own id for the tree, minted fresh for
 every storage the drive is kept on, so no two landlords hold an identifier in common for one
-drive. The drive's id names no storage, so it says nothing of a first landlord. A device learns
-the person's drives from the storages it reaches: a storage's listing, its names opened under
-the person's key, is the authority for which drives that storage keeps, and a device reads it
-after every pass with that storage and whenever it is asked for its drives, so a drive made or
-moved on one device is known to the others at their next pass. A device passes with a storage
-when its person changes a drive there, and when another of their devices leaves it a note that
-one changed, which waits at the person's mailbox as anything sent to them does (RFC 0007); a
-storage tells nobody. Two finished copies that share an id are one drive kept twice, as a move
-leaves it for a moment; two that do not are two drives. The person's first drive is named
-`personal`. It is made at the first storage the person enrols, by the device that enrols it, and
-the person runs no verb for it: its name is sealed there like any drive's, it lives on that one
-storage until a move carries it, and each device's local tree is its view of it, whole or on
-demand as its pins say, wherever it lives. Its id is the one constant id, `first`, kept inside
-the sealed name as every id is and opened by no storage, so that every device of the person's
-finds from a storage's listing alone which drive its local tree is a view of; in nothing else is
-it set apart, and it moves, is pinned and is claimed whole as any drive is. A storage enrolled
-after the first is a place for drives: it holds nothing of the person's until a drive is made or
-moved there. A device makes `personal` only when no listing it reaches carries `first`, so two
-devices apart from each other may each make one, and then two finished trees carry `first` with
-no move begun between them. They are not one drive kept twice. A device that finds both keeps
-syncing with the one it synced with before, or with neither until its person chooses, and tells
-the person; the person names one `personal`, and the other is resealed by that device under a
-fresh random id and a name the person gives it, as a drive like any other. A verb that merges
-two drives is left open.
+drive. The drive's id names no storage and no device, so it says nothing of where the drive was
+first kept. A device learns the drives a storage keeps from the storages it reaches: a storage's
+listing, its names opened under the person's key, is the authority for which drives that storage
+keeps, and a device reads it after every pass with that storage and whenever it is asked for its
+drives, so a drive made, renamed or moved on one device is known to the others at their next
+pass. A device passes with a storage when its person changes a drive there, and when another of
+their devices leaves it a note that one changed, which waits at the person's mailbox as anything
+sent to them does (RFC 0007); a storage tells nobody. Two finished copies that share an id are
+one drive kept twice, as a move leaves it for a moment; two that do not are two drives. No id is
+constant and no drive is the first. The id `first` is minted by no device, and a sealed name
+that carries it names a drive like any other, under the name sealed with it. What marks a move
+is a retire pending at the storage left; two finished trees that both carry `first` with none
+pending are two drives and not one kept twice. A device that finds both keeps syncing with the
+one it synced with before, or with neither until its person chooses, and tells the person; the
+person picks which of the two is resealed, by that device, under a fresh random id and a name
+they give it. A device shows its person no two drives under one name: a making, a rename or a
+move that would is refused and says so, and where a drive a storage keeps arrives under the name
+of a drive the device already shows, the device says so and tells the two apart by where each is
+kept until one is renamed. A verb that merges two drives is left open.
 
-**A person may keep a drive on their devices and at no storage.** Such a drive is a device-only
-folder. Nothing of it is held at a storage, sealed or not: its tree is kept by the devices of
-the person's that keep it whole, and a device that fetches on demand fetches from one of those.
-The choice is made of a drive, when it is made or by a move, and holds for everything in it: a
-folder is kept where its drive is kept, and a verb that would set a folder otherwise is refused
-and names the drive. A storage is the default, and a drive is device-only only where its person
-said so; where a person has enrolled no storage, `personal` is device-only, made by their first
-device, and a device admitted later takes it from the device that admits it. A person's devices
-pass a device-only folder's changes to each other directly, each admitting the other by the
-identity's log (RFC 0005) and answering it what a storage answers a device for a drive, for a
-device-only folder and for nothing else. The device that changed it sends the person's own
+**A thing is in one drive, and moving it is its person's verb.** A copy from one drive to
+another makes a second thing: nothing joins the two afterwards, a change to one is not a change
+to the other, and a device does not show them as one thing in two places. A move from one drive
+to another copies the thing to the drive it goes to, checks that that drive holds the whole of
+it, on this device for a drive of its own and by the storage's answer for a drive a storage
+keeps, and only then removes it from the drive it left, as a delete there. Where the device that
+moves a thing to a drive a storage keeps holds that drive on demand, the only copy of the thing
+is then at the storage, and the move says so. A move cut off leaves the thing where it was and
+may leave a copy where it was going; it never leaves neither. A thing's earlier versions stay in
+the drive they were made in. Moving a drive is another verb and changes its keeper, not what is
+in it, at any time its person likes. It is run from a device that holds the whole of the drive:
+to a storage, which then keeps it as it keeps any drive, and every device of the person's then
+sees it; from one storage to another; or from a storage, to that device's own keeping or to a
+device-only folder. The keeper left lets go only once the new one holds all of it: a tree at a
+storage is retired then, and a device that was the keeper may then be set to on demand. A move
+from a storage to one device's own keeping leaves every other device what it holds, changes it
+had not sent included: each shows the drive as kept nowhere it reaches, and lets go of what it
+holds only on its person's word. The move says before it runs that changes other devices have
+not sent are not in it. The drive keeps its id and its name. The storage removes a retired tree
+as it removes anything a tenant asks it to: on an act signed as the count in force in the
+person's log asks, and at counts of one after a wait in which it can be cancelled (RFC 0007).
+
+**Where a person's contacts are kept is open, and is settled before messaging is built on this
+model.** Every device of a person's must know the same contacts. A device stands at a contact's
+doors by the key made for that contact; whichever device carries first takes what waits at the
+mailbox, and what it files is read by the others; and a device that recovers stands at the doors
+the person's contacts already open and reads what was filed (RFC 0007). So a person's contacts,
+what is filed and their names for keys cannot be kept where one device alone sees them. Where
+they are kept is not decided here. Two candidates stand beside each other: one drive, which is
+the person's setting, asked for when a second device or a mailbox is added; or the set travels
+with the identity itself, as the data keys do. Until one is chosen, "the drive that keeps its
+person's contacts" names wherever that is. The keychain and what an app writes are things, each
+kept in the drive it was put in (RFC 0003), and the access log is kept on the device that made
+it.
+
+**A person may keep a drive on several of their devices and at no storage.** Such a drive is a
+device-only folder. It is not a device's own drive: every device of the person's sees a
+device-only folder, as it sees a drive a storage keeps, and the devices that keep it whole
+answer the others for it, where a device's own drive is seen and kept by one device and answered
+for to nobody. Nothing of a device-only folder is held at a storage, sealed or not: its tree is
+kept by the devices of the person's that keep it whole, and a device that fetches on demand
+fetches from one of those. The choice is made of a drive, when it is made or by a move, and
+holds for everything in it: a folder is kept where its drive is kept, and a verb that would set
+a folder otherwise is refused and names the drive. A device-only folder is not built. A person's
+devices pass a device-only folder's changes to each other directly, each admitting the other by
+the identity's log (RFC 0005) and answering it what a storage answers a device for a drive, for
+a device-only folder and for nothing else. The device that changed it sends the person's own
 mailbox a sealed note, as for any drive (RFC 0007), and a device passes when a note arrives,
 when it comes to stand inside an unlock and at each unlock. Nobody orders the changes: every
 device that holds the key resolves the same history to the same state, as it does for a drive a
@@ -91,20 +181,20 @@ device-only its person is told what that gives up: two devices must be on, unloc
 network at once for a change to pass, a device that is off has what it had, and losing every
 device that keeps the folder whole loses the folder. A storage enrolled for the recovery copy
 alone keeps the identity's log and the sealed copy recovery needs, and no drive: it brings a
-person's identity and keys back to a new device, and nothing of a device-only folder. The
-setting is changed either way by a move, from a device that keeps the drive whole: to a storage,
-which then keeps it as it keeps any drive, or from one, whose tree is retired once that device
-holds all of it. The storage removes a retired tree as it removes anything a tenant asks it to:
-on an act signed as the count in force in the person's log asks, and at counts of one after a
-wait in which it can be cancelled (RFC 0007).
+person's identity and keys back to a new device, and nothing of a device-only folder. The last
+device that keeps a device-only folder whole is its keeper and is not set to on demand: the verb
+is refused and names the move. A drive is made a device-only folder, or a device-only folder
+moved to a storage or to one device's own keeping, by a move of the drive, as above.
 
-**A device keeps what its person chose.** For each drive and each folder, the person says
-whether this device keeps a local copy or fetches on demand; the pin settings are that choice,
-`pin` is the verb that sets it, and the mount's cache budget is the room the device gives it.
-Sync is a device keeping its chosen folders current with the drive: it sends its changes to the
-drive and takes the drive's changes for the folders it keeps. A device is not a target of
-another device; devices replicate to drives, and read from them, and a device-only folder is the
-one drive a device answers for. The bare `sync` verb syncs this device's drives, not every node.
+**A device keeps what its person chose.** For each drive a storage keeps and each device-only
+folder, and for each folder in one, the person says whether this device keeps a local copy or
+fetches on demand; the pin settings are that choice, `pin` is the verb that sets it, and the
+mount's cache budget is the room the device gives it. Sync is a device keeping its chosen
+folders current with the drive: it sends its changes to the drive and takes the drive's changes
+for the folders it keeps. A device is not a target of another device; devices replicate to
+drives, and read from them, and a device-only folder is the one drive a device answers for. A
+device's own drive syncs with nothing. The bare `sync` verb syncs this device's drives, not
+every node.
 
 **Each side proves itself under its key, in the protocol.** Pairing introduces a device's key to
 a person's set, as it does now. After that, every connection a device opens to a drive or to
@@ -132,34 +222,48 @@ the one to its drive.
 Pairing and admission stay, and a device recognises the person's other devices. Recognition is
 the identity layer, not replication. An act between two devices with no drive between them is a
 verb the person invokes, one at a time, over the same transports. The first such verb is a
-transfer. On one device a person names something that device holds, a file or folder from its
-local tree or from a folder it keeps, and one of their other devices. The two must reach each
-other directly, on one network; a transfer is refused when only a relay joins them, and a link
-such as Bluetooth joins them when a transport for it exists. The receiving device asks its
+transfer. On one device a person names something that device holds, a file or folder from a
+drive of its own or from a folder it keeps, and one of their other devices. The two must reach
+each other directly, on one network; a transfer is refused when only a relay joins them, and a
+link such as Bluetooth joins them when a transport for it exists. The receiving device asks its
 person: where it has a compositor, the compositor draws the prompt, as it draws every prompt an
 app must never draw; where it has only a terminal session, the daemon asks there; a device with
-nobody to answer refuses when the offer times out. The person says where the bytes land. They
-cross under whatever proves identity on that transport at the time, mutual TLS on the QUIC path
-today and the protocol's handshake once it exists, and the two devices are in no standing
-relationship afterwards: the receiving device is not a target of the sending one. What landed
-is the receiver's, and if it landed in a folder the receiver keeps on a drive, the receiver's
-own sync carries it there as it carries any change. The protocol defines the offer, the
-acceptance, the refusal and the stream. It is built on the QUIC path that exists, right after
-the model's edges above.
+nobody to answer refuses when the offer times out. The person says where the bytes land, in a
+drive of the receiving device's own or in any drive it sees. They cross under whatever proves
+identity on that transport at the time, mutual TLS on the QUIC path today and the protocol's
+handshake once it exists, and the two devices are in no standing relationship afterwards: the
+receiving device is not a target of the sending one. What landed is a second thing, in the drive
+it landed in, and the sender keeps what it had; if it landed in a folder the receiving device
+keeps on a drive, that device's own sync carries it there as it carries any change. The protocol
+defines the offer, the acceptance, the refusal and the stream. It is built on the QUIC path that
+exists, right after the model's edges above.
 
 **Exit.** A person's things are on their drives, and a hosted drive is held by a landlord who
 can decline to serve. Principle XIII is kept by one means the person alone controls: a device
-that keeps every folder of a drive holds the whole of it, and needs nobody. Every device of the
-person's sees every drive they have, by default; a device's aperture, set at pairing, may narrow
-that. What differs otherwise is whether a device keeps a drive whole or fetches on demand. Each
-device has one default for the drives it has not been told about, and a person sets a drive or a
-folder the other way on that device: the nearest setting wins, a folder's over its drive's over
-the device's default, and `default` at any level means follow the one above; the first device's
-default is whole and a device paired later defaults to on demand, and a person may choose
-otherwise on any of them. Whatever its default, the device that creates a drive keeps that drive
-whole until told otherwise, so something holds the whole from the first day. Whenever no device
-of the person's keeps a drive whole, the person is told so, where they choose what each device
-keeps; when a device that keeps a drive whole runs short of room, it says so and names the
+that keeps every folder of a drive holds the whole of it, and needs nobody. A device's own drive
+is whole on its device from the day it is made, and a drive whose keeper is a storage on a
+computer of the person's is whole there. Every device of the person's sees every drive a storage
+keeps for them and every device-only folder, by default; a device's aperture, set at pairing,
+may narrow that. What differs otherwise is whether a device keeps such a drive whole or fetches
+on demand. The software picks neither. When such a drive first shows on a device, at its making
+or from a storage's listing, the device asks its person which, and until they answer it fetches
+the drive's index and nothing else. An open or a `cat` then fetches that one thing and keeps
+nothing of it, and the question stands. A device with nobody to answer stays unanswered until
+`pin` is set for the drive or for the device's default; no wait ends in either answer. The
+answer is changed on that device at any time, either way: a drive kept whole that has grown is
+set to on demand, and the device lets go of what it need not hold; one on demand is set to
+whole, and the device fetches what it lacks. A person may give a device one answer for every
+drive it has not been told about, its default, and none is set until they set it. The nearest
+setting wins, a folder's over its drive's over the device's default, and `default` at any level
+means follow the one above. The drive's keeper is not a device's setting: the storage holds the
+whole whatever each device was told, and which storage that is is changed at any time by a move.
+A drive moved from a device to a storage is whole on that device still, and stays so until its
+person says otherwise. Whenever no device of the person's keeps a drive whole, the person is
+shown that, where they choose what each device keeps: that the only whole copy is at the storage
+that keeps it, which is named, and, where a host runs that storage, that it is at a host. A
+choice that would leave it so says so as it is made, by the claims this device holds, and is
+taken all the same: it is a fact shown, not a question the device must be answered before it
+obeys. When a device that keeps a drive whole runs short of room, it says so and names the
 setting that keeps less. One verb collects: a person tells any device to keep a drive whole, and
 it fetches what it lacks. A device's pin settings, its default and its exceptions, are its own:
 they are kept on that device, and nothing of them replicates. What a device publishes is one
@@ -170,33 +274,46 @@ drive whole, are read from the claims and nothing else, and the drive learns not
 A device fetches a drive's index before it consults any claim or setting, so neither can
 withhold the index. This is the shape a person knows from the switch other services give each
 device, keep on this device or online only; the telling is the one thing those lack, because
-here the keeper of record is the person's own device, not the service. Two more things help and
-are not exits: a drive may be exported whole, sealed, to another drive or a disk, which needs
-the landlord to be serving; and a person may have several drives, which are as full as something
-filled them. The first release has the default, the telling and the collecting verb; the export
-is the drive's verbs' when `kotton-storage` is cut.
+here a whole copy can be on the person's own device, and they are shown when none is. Two more
+things help and are not exits: a drive may be exported whole, sealed, to another drive or a
+disk, which needs the landlord to be serving; and a person may have several drives, which are as
+full as something filled them. The first release has the asking, the telling and the collecting
+verb; the export is the drive's verbs' when `kotton-storage` is cut.
 
 **The types.** A claim is one record per device and drive, in that drive: the device, by the
 identifier of the key it presents, and the drive it is about, and nothing else; that it exists
 is the claim. A pin setting is the device's own and is never sent to another device or a
-storage. A drive, as a device describes it to its person, is its id, its name, the storage or
-storages that keep it, its size as each storage last said, the devices that claim it whole, and
-whether a move of it is unfinished. A drive's sealed name is its name and its id.
+storage. A drive, as a device describes it to its person, is its id, its name, where it is kept,
+which is this device alone, the storage or storages that keep it, or the devices that keep a
+device-only folder, its size, as each storage last said where a storage keeps it, the devices
+that claim it whole, and whether a move of it is unfinished. A device describes no drive of
+another device's own. A drive's sealed name is its name and its id, kept at the storage for a
+drive a storage keeps and in the person's store on the device for a drive of the device's own.
 
 ## Consequences
 
 - One path to design and hold: device to drive, with the same verbs answered by a device for a
   device-only folder and for nothing else. Member-to-member replication and the bare `sync`
   verb's fan-out leave the engine.
-- The person's choices are the policy. A device holds the folders it was told to keep; a device
-  with no reachable drive has those and nothing else, as every drive a person has used behaves.
+- The person's choices are the policy: which drive a thing is in, which keeper holds each drive,
+  and what each device keeps of the drives it sees, each changed when they like. A device holds
+  its own drives and the folders it was told to keep; a device with no reachable drive has those
+  and nothing else, as every drive a person has used behaves.
 - A drive orders what it receives; devices that hold the key resolve what the order means. A
   drive that cannot read a pack cannot merge it. What a drive retains of older versions is the
   drive's verbs' question, when `kotton-storage` is cut, and with it whether a storage lets go
   of older versions on one device's asking or by the rule RFC 0007 gives a removal.
-- A second device joins by being paired; it sees every drive on demand, and is told which to
-  keep whole. The first-release page's line for a second device says that, and `enrol` stops
-  asking whether to keep things on a storage: a storage is where things are kept.
+- A second device joins by being paired, and nothing moves: it has a drive of its own, empty,
+  and sees every drive a storage keeps for its person, each of which it asks about once: whole
+  here, or on demand. What its person had on the first device's own drive stays there until they
+  move or copy it to a drive both see, or hand it across. The nine lines' second-device line,
+  which is `kotton-dist`'s, says that, and `enrol` asks nothing about what is kept: a storage is
+  a place for drives, and holds none until its person makes or moves one there.
+- A person with two devices and no drive a storage keeps has two drives that do not meet. That
+  is what keeping everything on a device's own drive costs, and the person is shown it where
+  each drive is shown. Their contacts are not of that cost: every device knows the same, by
+  whichever of the two ways, once one is chosen; with no storage enrolled, what keeps them the
+  same after a device joins is part of that question.
 - One handshake replaces one and a half. Mutual TLS stops carrying identity, so a drive may be
   reached over a transport that cannot do it, and a storage behind a TLS terminator is one
   implementation among any. On the QUIC path two key exchanges then run, QUIC's own beneath the
@@ -207,29 +324,35 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   relay learns when it carries for a device that stands at it is RFC 0007's.
 - A landlord holds only the drives the person put there, so two landlords do not each hold a
   complete copy whose sizes and timings match. Redundancy across storages is a thing the person
-  does, by export or by a later verb, not a default: the device that makes `personal` keeps it
-  whole until told otherwise, the telling says when no device keeps it, and losing the one
-  storage a drive lives on loses it unless a device keeps it whole. How a device that keeps a
-  drive whole places it on a storage when the drive's storage is gone is a later verb, left
-  open.
-- A storage learns how many drives a tenant has and the size of each, which it sees already, and
-  never their names or their ids; a move shows the two landlords a tree of one size appearing at
-  one and leaving the other, so size and timing remain the leak the threat model names. Whoever
-  opens the person's key learns each drive's name and id, and from the id nothing of where the
-  drive was first kept.
+  does, by export or by a later verb, not a default: a drive has one keeper, how many devices
+  keep it whole beside the keeper is what the person answered on each, the telling says when
+  none does, and losing the one storage a drive lives on loses it unless a device keeps it
+  whole. A device's own drive is one copy, and a copy of anything in it elsewhere is one its
+  person made. How a device that keeps a drive whole places it on a storage when the drive's
+  storage is gone is a later verb, left open.
+- A storage learns how many drives a tenant keeps there and the size of each, which it sees
+  already, and never their names or their ids. Of a device's own drive a storage, a mailbox and
+  a relay learn nothing: not that it exists, how many a device has, a size or a time, and a
+  storage enrolled and not yet given a drive holds the person's log, the recovery copy, what is
+  the system's own, sealed, and no drive. What a person moves or copies from a device's own
+  drive to a drive a storage keeps arrives there as any write does. A move of a drive between
+  storages shows the two landlords a tree of one size appearing at one and leaving the other, so
+  size and timing remain the leak the threat model names. Whoever opens the person's key learns
+  each drive's name and id, and from the id nothing of where the drive was first kept.
 - A drive is moved or made by one device at a time. The storage that keeps a tree holds a lease
   on it, in memory only, for the device moving it; the tree refuses writes from the person's
   other devices while the lease is held, and a retire is refused without it. A device making a
-  drive holds a lease for the person at one storage. A refused write stays on its device and
-  goes at its next pass. The lease names no drive, is shared with no other landlord and outlives
-  no restart, so the storage learns only that some device of the tenant is moving or making a
-  drive.
+  drive at a storage holds a lease for the person at one storage; a drive of a device's own is
+  made with no lease and tells no storage. A refused write stays on its device and goes at its
+  next pass. The lease names no drive, is shared with no other landlord and outlives no restart,
+  so the storage learns only that some device of the tenant is moving or making a drive.
 - A device's settings never leave it: its folders and its default are on it alone, and a device
-  wiped and paired again comes back to on demand. A drive's claims go where the drive goes, so
-  a move or an export carries them, and a drive retired by a move, or deleted when a verb for
-  that exists, leaves no claim behind. A claim withdrawn is a delete and replicates as one, or
-  a device that let a drive go would still be counted. A person's claims in a drive are sealed
-  under that person's key, and under no key a drive's holders would share.
+  wiped and paired again comes back with none, asks again of each drive, and has a new drive of
+  its own and nothing of the one it had. A drive's claims go where the drive goes, so a move or
+  an export carries them, and a drive retired by a move, or deleted when a verb for that exists,
+  leaves no claim behind. A claim withdrawn is a delete and replicates as one, or a device that
+  let a drive go would still be counted. A person's claims in a drive are sealed under that
+  person's key, and under no key a drive's holders would share.
 - Two of a person's devices on different networks have no direct verb; what one is to hand the
   other goes by way of a drive a storage keeps. A device-only folder does not pass between them
   until they share a network: that is what the folder costs, its person is told so before it is
@@ -237,8 +360,23 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   page refuses a transfer there, which it does not give.
 - A device-only folder leaves a storage's host nothing of the folder: no bytes, no sizes and no
   times. The person's mailbox is still handed a sealed note when it changes, as it is for any
-  drive (RFC 0007). What the folder's history costs a device grows until a rule for letting go
-  of it is decided, left open.
+  drive a storage keeps (RFC 0007), and is handed none for a device's own drive. What the
+  folder's history costs a device grows until a rule for letting go of it is decided, left open.
+- Recovery brings back a person's identity, their keys and the drives a storage keeps. It brings
+  back nothing of a device's own drive, and a person who keeps everything there and loses the
+  device has their identity and no things.
+- Left open, each for its own RFC: seeing into another device's own drive on demand, and with it
+  whether a device may be told that another's drive exists; a sealed copy of a device's own
+  drive kept at a storage for recovery alone, which no other device reads; a drive two people
+  hold as one (RFC 0003); and where a person's contacts are kept, which is settled before
+  messaging is built on this model.
+- Not built: a device's own drive, its naming and the line that says it is one copy; a drive
+  made with its place said; `rename` and the refusal of a second drive under one name; a move of
+  a thing between drives that checks before it removes; a move of a drive to one device's own
+  keeping; the asking when a drive first shows; the reseal of one of two trees that carry
+  `first`; a device-only folder; and the transfer. The reference keeps a person's files in
+  `personal` alone, made at the first storage enrolled, and a device it pairs later starts at on
+  demand.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
   decided by its own RFC; nothing here forecloses them.
@@ -251,17 +389,28 @@ whether a move of it is unfinished. A drive's sealed name is its name and its id
   `kvaultd` (today a storage keeps one pool per tenant; several drives for one person on one
   storage is new work there), the pins and budget the daemon enforces, the claims a device keeps
   a drive whole as records and the fetch that collects a drive whole, the two notices, `enrol`,
-  and the daemon's side of the transfer: the offer received, the prompt asked, the bytes placed.
+  which makes no drive, the drive of a device's own, made and named when an identity comes to
+  the device and kept in the person's store there, the asking when a drive first shows, the move
+  of a thing between drives that checks before it removes, and the daemon's side of the
+  transfer: the offer received, the prompt asked, the bytes placed.
 - `kotton-cli`: the pin policy's verbs and its default as a setting, the collecting verb, the
-  bare `sync`, and the transfer verb.
-- `kotton-dist`: the nine lines' second-device line.
+  bare `sync`, the place `drive create` is told, `drive rename`, where each drive is kept as
+  `drive list` and `status` say it, and the transfer verb.
+- `kotton-dist`: the nine lines' second-device line, and the guide's account of a first drive.
 - `kotton-protocol`: the handshake, the drive's verbs, the pin policy's types, and the
   transfer's offer, acceptance, refusal and stream, the record a claim is, the drive as a device
-  describes it and the form of its sealed name, and the question a daemon puts to a terminal
-  session and its answer, shipping in the first tag, `v0.1.0`, which follows the golden-encoding
-  check, or in a patch after it, since each is a new request.
-- `kotton-compositor`: the transfer's prompt, where a device has one. `kotton-desktop`: the
-  pin settings and the collecting verb as a surface, one desktop among any.
+  describes it, with where it is kept, and the form of its sealed name, the place a making is
+  told and the rename, and the question a daemon puts to a terminal session and its answer,
+  shipping in the first tag, `v0.1.0`, which follows the golden-encoding check, or in a patch
+  after it, since each is a new request.
+- `kotton-compositor`: the transfer's prompt, where a device has one. `kotton-desktop`: each
+  drive shown with where it is kept, the pin settings and the collecting verb as a surface, one
+  desktop among any.
 - `kotton-relay`, `kotton-storage` and `kotton-mailbox` when cut.
 - `design/processes.md` and `design/threat-model.md` here describe the system as it is and are
   corrected in the pull request that changes it.
+- RFC 0003, edited in place (no tag exists): `drive create` is told a place, `drive rename`,
+  `drive move --here`, that no pin setting is the software's, which drives every device sees,
+  and that a storage keeps the recovery copy until it is left. RFC 0007: no note is sent for a
+  drive of a device's own, where a person's contacts are kept is named as open here, and a move
+  of a drive does not move the recovery copy.
