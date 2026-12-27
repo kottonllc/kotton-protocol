@@ -75,7 +75,7 @@ that host can still answer for this person; RFC 0007) · `recovery` (show the re
 words, and ask for the words typed back; with the words it prints the line of each storage that
 keeps the recovery copy, which may be one kept for that copy alone, and where none keeps it, no
 line, saying that the words then recover nothing of the person's things and still count as a
-signer once saved; when the storage that keeps the copy changes, by a move or by leaving, the
+signer once saved; when a storage that keeps the copy is left, the
 person is told that the line beside their words is no longer the one to keep; until they are and
 they match, the device keeps the words sealed and says the phrase is not yet saved, which is the
 weaker state, and from then it keeps none and never shows them again; or discard them unseen,
@@ -113,13 +113,17 @@ this device asks its person's mailbox every five minutes whether something waits
 waiting at its relay to be woken; off until told, since a device that is on is told as things
 arrive, RFC 0007; said back at every `status`) · `reset` (start this device fresh).
 
-**Drives.** `drive create <name> [--on <storage> | --device-only]` · `list` (where each lives,
-at which storage or on which of this person's devices, its size, which devices pin it whole) ·
-`show` · `move <drive> --to <storage>` (under the same key; every device follows; the tree at
-the storage left is removed there by the rule RFC 0007 gives a storage, which at counts of two
-asks a second device or the phrase and at counts of one holds it for 72 hours more) · `move
-<drive> --device-only` (keep it on this person's devices and at no storage; it says first what
-that gives up, names the device that keeps it whole, and is refused where none does; RFC 0002) ·
+**Drives.** `drive create <name> --on <storage> | --here | --device-only` (it is told where the
+drive is kept, at a storage, on this device alone or on this person's devices and at no storage,
+and is refused without; RFC 0002) · `rename <drive> <name>` · `list` (where each is kept, at
+which storage, on this device alone, which it says is one copy, or on which of this person's
+devices, its size, which devices pin it whole) · `show` · `move <drive> --to <storage>` (under
+the same key; every device follows; the tree at the storage left is removed there by the rule
+RFC 0007 gives a storage, which at counts of two asks a second device or the phrase and at
+counts of one holds it for 72 hours more) · `move <drive> --here` (to this device's own keeping,
+from a device that holds the whole of it; no other device sees it afterwards) · `move <drive>
+--device-only` (keep it on this person's devices and at no storage; it says first what that
+gives up, names the device that keeps it whole, and is refused where none does; RFC 0002) ·
 `export <drive> <path>` (the whole drive, sealed, to a disk) · `enrol <line> [--recovery-only]`
 (accept what a host's invite holds: its storage as a place for drives, or with `--recovery-only`
 for the recovery copy and no drive, its mailbox as where what is sent to this person waits, or
@@ -127,15 +131,17 @@ both, saying which before it is so, and saying where a host's invite says it ren
 asks nothing else). A folder inside a drive is kept where its drive is kept: a verb that would
 set it otherwise is refused and names the drive.
 
-**What this device holds.** `pin default whole|on-demand` (this device's default for every
-drive it has not been told about: the first device starts at whole, a device paired later at on
-demand) · `pin <drive>[:/<folder>] whole|on-demand|default` (the nearest setting wins, folder
-over drive over the device's default; `default` follows the one above) · `pin list` (what this
-device keeps, its default and its exceptions, and the notice when no device pins a drive
-whole). Every device sees every drive; the device that creates a drive pins it whole until told
-otherwise, whatever its default; a full device short of room says so and names the setting.
-`pin <drive> whole` is "collect all my things". `sync` syncs this device's drives, now. What a
-device keeps is its own; a drive carries which devices keep it whole, as RFC 0002 says.
+**What this device holds.** `pin default whole|on-demand` (this device's answer for every drive
+it has not been told about; none is set until its person sets one, and without one the device
+asks when a drive first shows, RFC 0002) · `pin <drive>[:/<folder>] whole|on-demand|default`
+(the nearest setting wins, folder over drive over the device's default; `default` follows the
+one above) · `pin list` (what this device keeps, its default and its exceptions, and the notice
+when no device pins a drive whole). Every device sees every drive a storage keeps and every
+device-only folder, and no drive of another device's own; a drive on this device alone is whole here and takes no pin; a setting
+that leaves no device keeping a drive whole says so and is taken; a full device short of room
+says so and names the setting. `pin <drive> whole` is "collect all my things". `sync` syncs this
+device's drives, now. What a device keeps is its own; a drive carries which devices keep it
+whole, as RFC 0002 says.
 
 **Files.** `ls` · `cat` · `cp` · `mv` · `rm` · `mkdir` · `rmdir` · `touch` on drive paths,
 pinned or not · `find [path] [-name <glob>]` (names under a path) · `grep <pattern> [path...]`
@@ -147,8 +153,8 @@ locked in memory as key material already is) · `open <path>` · `diff <path>` (
 versions or conflict copies) · `search <query>` (follows the first release: names and text, on
 this device, over what it pins and the index it fetches, which is a sealed object in the drive
 like any other) · `versions <path>` · `restore <path> --version <n>`, both of which follow the
-first release · `trash list|restore|empty`. Versions live in the drive and every device sees
-them, under the store's one switch per file. A deleted thing stays in the drive's trash for
+first release · `trash list|restore|empty`. Versions live in the drive and every device that sees
+it sees them, under the store's one switch per file. A deleted thing stays in the drive's trash for
 thirty days, then one of the person's own devices asks the drive to purge it. That is the
 request from the person's machine the store requires: `rm` is the person asking for erasure in
 thirty days, `trash empty` is asking for it now, and nothing but those two asks. Thirty days is
