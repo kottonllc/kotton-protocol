@@ -199,6 +199,10 @@ held, which the identity log records and your contacts follow. A device you join
 respect too: what the join handed it is sealed under the passphrase you chose for it there and read
 only while it is unlocked.
 
+A copy you saved out of Kotton, into a folder you picked, is an ordinary file of the computer's
+and yours to keep or remove: it is not sealed, it can be read whether Kotton is locked or unlocked,
+and Kotton keeps no record of where it went.
+
 ## Someone with your phrase
 
 Holds the identity, not only the data, because the phrase is the identity's authority. With the

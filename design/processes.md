@@ -9,7 +9,7 @@ crate answers the question "on whose authority does this act?"
 | --- | --- | --- | --- |
 | `kdeviced` | the device daemon; runs as the same OS user as each `kuserd` it starts and each client that reaches it; when it runs, starts one `kuserd` per registered user; it opens no store, hands no key to a supervised child, and can reach no user's data | spawns `kuserd`; the operator CLI `kctl` | a device socket with challenge-response |
 | `kuserd` | the user daemon; opens the device's store, a file of Kotton's under the install's base directory, and reads from it the device operational key; opens the roots of every user it serves from that user's sealed copy, under their passphrase, and holds them in memory only while their unlock is open; holds the keys, store, apps, windows and sync engine of those users, and the one peer listener: each user on the machine when `kotton-start` runs it, one user when `kdeviced` starts it | the CLI and REPL, the shell, the sidecars, peers | the user socket; QUIC to peers, carrying the one handshake under TLS that carries no identity |
-| `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts | `kuserd` only | a socket pair handed to it at spawn, so there is no path to impersonate it on |
+| `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts; opens the computer's own file dialog when `kuserd` asks for one, hands what the person picked there to `kuserd` and to nothing else, and opens no file that was picked | `kuserd`; on Linux also the file-dialog service of the person's own desktop (xdg-desktop-portal, no program of Kotton's), or the program `zenity` where there is none: either is told which dialog to show and answers what was picked | a socket pair handed to it at spawn, so there is no path to impersonate it on; the session's D-Bus to that service, or `zenity` run as a child |
 | `kinferd` | the inference runtime: no key, no store, no network | `kuserd` only | a pair of pipes at spawn; kernel sandboxing on Linux |
 | `ksyncd` | watches the local tree and triggers sync; no key | `kuserd` | the user socket with a bootstrap token |
 | `kquicd` | the QUIC gateway: carries the peer listener's frames to the user daemon over the user socket and answers nothing; holds no key of Kotton's | remote devices; `kuserd` | QUIC in; the user socket out |
@@ -65,6 +65,16 @@ TLS that carries no identity, and not by the handshake.
 The REPL path builds and runs with no compositor, no guest app and no GTK (`just
 headless::build`). The window adds `kuid`, the GPU renderer and the three bundled apps; the
 daemon embeds the apps only when they exist, and their absence is an ordinary state.
+
+An app may ask `kuserd` to save copies of files it was granted into a folder on the computer,
+and the person picks the folder in the computer's own dialog, which `kuid` opens over that app's
+window. The name of every file being saved is drawn by `kuid` on a card first, the dialog opens
+only from that card, and no name is given to the dialog. The folder picked is `kuserd`'s authority to write beneath it, over nothing, for that one
+transfer. An app may likewise ask for files to be brought into a folder it may write: the files
+the person picks are `kuserd`'s authority to read them, for that one transfer, and it follows no
+link out of them. Where a picked folder or file is goes from `kuid` to `kuserd` and no further:
+to no app, no log and no store. `kuserd` takes `kuid`'s word for what was picked, as it
+takes its word for what the person clicked: the compositor is trusted with both.
 
 ## Crates
 
