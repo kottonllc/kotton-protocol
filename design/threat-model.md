@@ -200,7 +200,7 @@ respect too: what the join handed it is sealed under the passphrase you chose fo
 only while it is unlocked.
 
 A copy you saved out of Kotton, into a folder you picked, is an ordinary file of the computer's
-and yours to keep or remove: it is not sealed, it is read locked or unlocked like any file there,
+and yours to keep or remove: it is not sealed, it can be read whether Kotton is locked or unlocked,
 and Kotton keeps no record of where it went.
 
 ## Someone with your phrase
