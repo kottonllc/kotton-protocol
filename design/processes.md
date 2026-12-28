@@ -101,6 +101,11 @@ link out of them. Where a picked folder or file is goes from `kuid` to `kuserd` 
 to no app, no log and no store. `kuserd` takes `kuid`'s word for what was picked, as it
 takes its word for what the person clicked: the compositor is trusted with both.
 
+An app may likewise ask `kuserd` to copy or move a thing from one drive it holds a directory in to
+another. `kuserd` opens it under the one drive's keys, seals it under the other's, checks, and for a
+move deletes; nothing of the content passes through the app, its runner or `kuid`, and no dialog
+opens, because both ends are the app's own grants, asked again at each file.
+
 Where an app asks that one file it may write be opened in the computer's own program for its kind,
 `kuserd` writes the working copy and brings each save back, and `kuid` asks the person on a card and
 starts the program, which is given none of `kuid`'s streams or descriptors and none of Kotton's
