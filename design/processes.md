@@ -9,7 +9,7 @@ crate answers the question "on whose authority does this act?"
 | --- | --- | --- | --- |
 | `kdeviced` | the device daemon; runs as the same OS user as each `kuserd` it starts and each client that reaches it; when it runs, starts one `kuserd` per registered user; it opens no store, hands no key to a supervised child, and can reach no user's data | spawns `kuserd`; the operator CLI `kctl` | a device socket with challenge-response |
 | `kuserd` | the user daemon; opens the device's store, a file of Kotton's under the install's base directory, and reads from it the device operational key; opens the roots of every user it serves from that user's sealed copy, under their passphrase, and holds them in memory only while their unlock is open; holds the keys, store, apps, windows and sync engine of those users, and the one peer listener: each user on the machine when `kotton-start` runs it, one user when `kdeviced` starts it | the CLI and REPL, the shell, the sidecars, peers | the user socket; QUIC to peers, carrying the one handshake under TLS that carries no identity |
-| `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts; opens the computer's own file dialog when `kuserd` asks for one, hands what the person picked there to `kuserd` and to nothing else, and opens no file that was picked | `kuserd`; on Linux also the file-dialog service of the person's own desktop (xdg-desktop-portal, no program of Kotton's), or the program `zenity` where there is none: either is told which dialog to show and answers what was picked | a socket pair handed to it at spawn, so there is no path to impersonate it on; the session's D-Bus to that service, or `zenity` run as a child |
+| `kuid` | the compositor: owns the draw surface, composites app windows, routes input, draws prompts; draws the card a drive is made on and the card that shows and renames one when `kuserd` raises it, is told that drive's name and the space it takes and never its id, and hands the name typed there to `kuserd` and to nothing else; opens the computer's own file dialog when `kuserd` asks for one, hands what the person picked there to `kuserd` and to nothing else, and opens no file that was picked | `kuserd`; on Linux also the file-dialog service of the person's own desktop (xdg-desktop-portal, no program of Kotton's), or the program `zenity` where there is none: either is told which dialog to show and answers what was picked | a socket pair handed to it at spawn, so there is no path to impersonate it on; the session's D-Bus to that service, or `zenity` run as a child |
 | `kinferd` | the inference runtime: no key, no store, no network | `kuserd` only | a pair of pipes at spawn; kernel sandboxing on Linux |
 | `ksyncd` | watches the local tree and triggers sync; no key | `kuserd` | the user socket with a bootstrap token |
 | `kquicd` | the QUIC gateway: carries the peer listener's frames to the user daemon over the user socket and answers nothing; holds no key of Kotton's | remote devices; `kuserd` | QUIC in; the user socket out |
@@ -114,6 +114,15 @@ with a real program, or on Windows or macOS. Not built: an open is not ended by 
 time or by count, and on Linux and macOS the person does not choose which program opens the file:
 the one the computer uses for its kind does. On Windows they choose in the computer's own picker,
 which is written and not yet run there.
+
+An app may ask `kuserd` for the card a drive is made on, or for the card of a drive it writes the
+whole of and this device keeps alone. The ask says which card and gives no text. `kuserd` takes it
+only in answer to a click, a pointer release, or Enter or Space that it delivered itself, held to
+its own record of the app's grants. `kuid` draws the card over that app's window. The name typed
+goes from `kuid` to `kuserd` and no further: to no app, no log and no store but the drive's own
+record. `kuserd` makes the drive, or renames the one it resolved at the ask, for the person the app
+was started for, and takes `kuid`'s word for what the person typed, as it does for what they
+clicked. The app is told nothing of the card. The cards are not drawn yet.
 
 ## Crates
 
