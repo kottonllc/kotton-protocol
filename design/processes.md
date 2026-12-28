@@ -66,8 +66,9 @@ snapshot of history past its term and compacts a drive's packs after a pass that
 snapshot. Removing a user
 removes their directory, and these with it. `config.toml` says which layout the directory has,
 `layout = 2`: a directory that says another, or none, is refused in plain words before anything
-is opened or written, and is left as it was. Not built: a verb that makes, names or lists a drive
-of the device's own, a window that shows one, and a move of one to a storage.
+is opened or written, and is left as it was. `kuserd` answers the verbs that make, list, show and
+rename a drive of the device's own, and no storage is told of one. Not built: a window that shows
+one, and a move of one to a storage.
 
 Every request on every socket has a trust tier, assigned in one exhaustive match: a new
 request is a compile error until someone assigns it one. A remote caller of the user daemon is
@@ -162,8 +163,12 @@ which is written and not yet run there.
   `kuserd` builds `device` for its users and `kvaultd` for its pools, through the same module.
   Separating the two is on the [not-built list](not-yet.md).
 - **Enforcement, which decides who is asking.** `session`, and the daemons above.
-- **The sandbox.** `wasm`, which loads a component, satisfies its imports, and runs the grant
-  check on every call.
+- **The sandbox.** `wasm`, which loads a component, satisfies its imports, and asks `kuserd`
+  for what the app asks. It holds no grant: `kuserd` verifies an app's signed grants and runs
+  the grant check on every file call, transfer and open outside. `wasm` is sent which
+  interfaces the app has and until when it may open another app, and is told each drive the
+  app reaches by a number of that one instance's: never a drive's id, a signed grant, a key
+  or an identifier of the person.
 
 `client/` has no authority of its own and asks: `kotton-client` (the SDK the CLI uses),
 `shell` (the command engine, compiled natively for the REPL and as a guest for the window),

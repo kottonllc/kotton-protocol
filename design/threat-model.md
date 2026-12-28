@@ -154,11 +154,18 @@ own, and the way out is a mailbox each at a different host.
 
 ## An app
 
-Reaches what it was granted and nothing else, and has no network. Can draw inside its own window
-and nowhere else; cannot read the clipboard or draw a prompt. Two gaps today: the signed install
-approval is not yet read by the runtime, so an app's declared default is its grant until that
-lands; and an extension could invent a name on first run and keep it, which is a working join
-key, but nothing in the daemon calls the extension machinery yet, so no user is exposed to it.
+Reaches what it was granted and nothing else, and has no network. Is handed a directory for each
+drive it was granted and each path it was given there, and is told of a drive only through one: a
+directory on the whole of a drive may ask the drive's name, whether this device, a storage of the
+person's or one a host runs keeps it, that keeper's name, and how many places hold all of it. A
+directory on less is told nothing of its drive. Is told that its drives changed by a message that
+is always the same bytes. Can draw inside its own window and nowhere else; cannot read the
+clipboard or draw a prompt. The signed approval of an install is read and verified by `kuserd` and
+by no other process, and an app whose approval does not verify holds nothing. The program that
+runs the app is sent which interfaces the app has, and no signed grant, no key, no drive's id and
+no identifier of the person. One gap today: an extension could invent a name on first run and keep
+it, which is a working join key, but nothing in the daemon calls the extension machinery yet, so
+no user is exposed to it.
 By design (RFC 0004) cannot wear another publisher's name: a schema is named by the key that
 publishes it, and a grant prompt shows the name the person gave that key or says they gave none,
 so an app can ask for a stranger's schema but cannot make it look like a friend's. Today a
