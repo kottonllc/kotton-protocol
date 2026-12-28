@@ -41,41 +41,42 @@ person's or at a host; and for a device-only folder a device that keeps it whole
 is always one. A keeper is not offered on demand. To free one, its person moves the drive to
 another keeper, and the one left lets go only once the other holds all of it. The software picks
 none of the three for them: a verb that makes a drive and is not told where is refused and names
-the choices. No drive is made for a person without their act, and nothing is moved or copied
-from one drive to another unless the person does it. A new thing starts in the drive its person
-puts it in.
+the choices. No drive but a device's own first is made for a person without their act, and nothing
+is moved or copied from one drive to another unless the person does it. A new thing starts in the
+drive its person puts it in.
 
 **A device is given a drive of its own when a person's identity comes to it.** When a person's
-identity first comes to a device, made there, joined from another of their devices or recovered,
-the device asks them to name a drive and makes it; the device's name is offered and is only a
-prefill. Where no name is given no drive is made, the device does not ask again, and its person
-makes one when they like. The drive is kept on that device and at no storage. Its tree, its name
-and its id are in the person's store on that device. Its name and its id are sealed under the
-person's key. Its tree is sealed under two keys of the drive's own, one for content and one for
-paths, each made from the person's key of that kind and the drive's id: the device makes them
-when it opens the drive and writes them nowhere, so a person holds and recovers the keys they did
-before, and what rests where one drive is kept opens as that drive and as no other. A thing's
-content id is the same in every drive of its person's. Nothing of the drive is held anywhere else,
-sealed or not: no storage is told of it,
-no note of a change to it goes to the person's mailbox, no claim is written for it, and
-no other device of the person's is told that it exists. Two people at one device have a drive
-each, and neither's says anything of the other (Principle XIV). A person may make more drives on
-a device, and each is the same kind of thing as the first, which is set apart in nothing: it is
-renamed, moved and, when a verb for that exists, deleted as any drive is, and the device makes
-no other unasked, so a device may come to have none. A device joined to the person's others
-takes no drive and nothing of one from the device that admits it: it learns the person's mailbox
-and storages as RFC 0007 has it, sees the drives those storages keep, and its own drive starts
-empty. A drive of a device's own is whole on that device by what it is and has no pin setting.
-It is one copy, and where a device shows such a drive it says so, "one copy, on this device", as
-a fact about the drive beside its name and not as a question asked before the drive is made:
-losing the device loses the drive. A phrase recovers a person's identity, their keys and the
-drives a storage keeps, and nothing of a device's own drive. A device's own drive is a store of
-its own beside the tree a storage keeps and is never that tree, so a storage enrolled later finds
-nothing of it there and nothing is moved to make room. No release has gone out, so a person's
+identity first comes to a device, made there, joined from another of their devices or recovered, the
+device makes a drive for them and asks nothing. The drive starts under plain words for a computer,
+the same on every device of its kind, which say nothing of the device or of its person, and its
+person renames it when they like. Where the drive cannot be made the identity still comes, the
+device says so, and its person makes one when they like. The drive is kept on that device and at no
+storage. Its tree, its name and its id are in the person's store on that device. Its name and its id
+are sealed under the person's key. Its tree is sealed under two keys of the drive's own, one for
+content and one for paths, each made from the person's key of that kind and the drive's id: the
+device makes them when it opens the drive and writes them nowhere, so a person holds and recovers
+the keys they did before, and what rests where one drive is kept opens as that drive and as no
+other. A thing's content id is the same in every drive of its person's. Nothing of the drive is held
+anywhere else, sealed or not: no storage is told of it, no note of a change to it goes to the
+person's mailbox, no claim is written for it, and no other device of the person's is told that it
+exists. Two people at one device have a drive each, and neither's says anything of the other
+(Principle XIV). A person may make more drives on a device, and each is the same kind of thing as
+the first, which is set apart in nothing: it is renamed, moved and, when a verb for that exists,
+deleted as any drive is, and the device makes no other unasked, so a device may come to have none. A
+device joined to the person's others takes no drive and nothing of one from the device that admits
+it: it learns the person's mailbox and storages as RFC 0007 has it, sees the drives those storages
+keep, and its own drive starts empty. A drive of a device's own is whole on that device by what it
+is and has no pin setting. It is one copy, and where a device shows such a drive it says so, "one
+copy, on this device", as a fact about the drive beside its name and not as a question asked before
+the drive is made: losing the device loses the drive. A phrase recovers a person's identity, their
+keys and the drives a storage keeps, and nothing of a device's own drive. A device's own drive is a
+store of its own beside the tree a storage keeps and is never that tree, so a storage enrolled later
+finds nothing of it there and nothing is moved to make room. No release has gone out, so a person's
 folder laid out before this is not carried over: the device says in plain words that it does not
 open it, and changes nothing in it. Built: the store of a device's own drive, its record, its
-upkeep, its going when its person leaves the device, the verbs that make, name and list one, and
-the line that says it is one copy, where the terminal makes or lists one. Not built: the asking.
+upkeep, its going when its person leaves the device, the verbs that make, name and list one, the
+making of the first when an identity comes to the device, and the line that says it is one copy,
+where the terminal makes or lists one.
 
 **A drive kept at a storage is a tenancy there.** The storage keeps sealed packs it cannot open,
 for the tenants it admits, whether a person runs the storage at home or rents it. A person may
@@ -96,38 +97,39 @@ the person's key, is kept current through it with no act of the person's; only t
 things wait for their say, and the storage holds nothing readable of either. The protocol names
 no carrier for the system's own but the log. As the reference does it today, the daemon's sealed
 records, the set of the person's devices and the marks of what was read among them, sync in the
-store it keeps for `personal`; what carries them where no drive is made unasked is not decided.
+store it keeps for `personal`; what carries them where no drive a storage keeps is made unasked is
+not decided.
 
-**A drive's name is its person's, and is sealed where the drive is kept.** A person names a
-drive what they like and renames it when they like; the software names none, and no name means
-anything to it. A drive's existence cannot be a record inside it, since a device must know a
-drive is there before it can read anything in it. So for a drive a storage keeps, a device seals
-the person's name for it under the person's key, with the tree as associated data, and the
-storage keeps the sealed name beside the tree and hands it back when asked which drives the
-tenancy has; a rename seals the new name in its place. What is sealed is the name and the
-drive's id, minted at random once, when the drive is made, and sealed with every copy a move
-makes; a name sealed under a second domain, for an unfinished move, marks a tree a move has
-begun, which is not a drive. The storage holds only its own id for the tree, minted fresh for
-every storage the drive is kept on, so no two landlords hold an identifier in common for one
-drive. The drive's id names no storage and no device, so it says nothing of where the drive was
-first kept. A device learns the drives a storage keeps from the storages it reaches: a storage's
-listing, its names opened under the person's key, is the authority for which drives that storage
-keeps, and a device reads it after every pass with that storage and whenever it is asked for its
-drives, so a drive made, renamed or moved on one device is known to the others at their next
-pass. A device passes with a storage when its person changes a drive there, and when another of
-their devices leaves it a note that one changed, which waits at the person's mailbox as anything
-sent to them does (RFC 0007); a storage tells nobody. Two finished copies that share an id are
-one drive kept twice, as a move leaves it for a moment; two that do not are two drives. No id is
-constant and no drive is the first. The id `first` is minted by no device, and a sealed name
-that carries it names a drive like any other, under the name sealed with it. What marks a move
-is a retire pending at the storage left; two finished trees that both carry `first` with none
-pending are two drives and not one kept twice. A device that finds both keeps syncing with the
-one it synced with before, or with neither until its person chooses, and tells the person; the
-person picks which of the two is resealed, by that device, under a fresh random id and a name
-they give it. A device shows its person no two drives under one name: a making, a rename or a
-move that would is refused and says so, and where a drive a storage keeps arrives under the name
-of a drive the device already shows, the device says so and tells the two apart by where each is
-kept until one is renamed. A verb that merges two drives is left open.
+**A drive's name is its person's, and is sealed where the drive is kept.** A person names a drive
+what they like and renames it when they like. The software gives one name alone, the fixed words a
+device's own first drive starts under, which its person may change as any other, and no name means
+anything to it. A drive's existence cannot be a record inside it, since a device must know a drive
+is there before it can read anything in it. So for a drive a storage keeps, a device seals the
+person's name for it under the person's key, with the tree as associated data, and the storage keeps
+the sealed name beside the tree and hands it back when asked which drives the tenancy has; a rename
+seals the new name in its place. What is sealed is the name and the drive's id, minted at random
+once, when the drive is made, and sealed with every copy a move makes; a name sealed under a second
+domain, for an unfinished move, marks a tree a move has begun, which is not a drive. The storage
+holds only its own id for the tree, minted fresh for every storage the drive is kept on, so no two
+landlords hold an identifier in common for one drive. The drive's id names no storage and no device,
+so it says nothing of where the drive was first kept. A device learns the drives a storage keeps
+from the storages it reaches: a storage's listing, its names opened under the person's key, is the
+authority for which drives that storage keeps, and a device reads it after every pass with that
+storage and whenever it is asked for its drives, so a drive made, renamed or moved on one device is
+known to the others at their next pass. A device passes with a storage when its person changes a
+drive there, and when another of their devices leaves it a note that one changed, which waits at the
+person's mailbox as anything sent to them does (RFC 0007); a storage tells nobody. Two finished
+copies that share an id are one drive kept twice, as a move leaves it for a moment; two that do not
+are two drives. No id is constant and no drive is the first. The id `first` is minted by no device,
+and a sealed name that carries it names a drive like any other, under the name sealed with it. What
+marks a move is a retire pending at the storage left; two finished trees that both carry `first`
+with none pending are two drives and not one kept twice. A device that finds both keeps syncing with
+the one it synced with before, or with neither until its person chooses, and tells the person; the
+person picks which of the two is resealed, by that device, under a fresh random id and a name they
+give it. A device shows its person no two drives under one name: a making, a rename or a move that
+would is refused and says so, and where a drive a storage keeps arrives under the name of a drive
+the device already shows, the device says so and tells the two apart by where each is kept until one
+is renamed. A verb that merges two drives is left open.
 
 **A thing is in one drive, and moving it is its person's verb.** A copy from one drive to
 another makes a second thing: nothing joins the two afterwards, a change to one is not a change
