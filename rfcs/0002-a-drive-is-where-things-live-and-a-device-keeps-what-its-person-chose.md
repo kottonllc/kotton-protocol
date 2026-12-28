@@ -74,8 +74,8 @@ its own beside the tree a storage keeps and is never that tree, so a storage enr
 nothing of it there and nothing is moved to make room. No release has gone out, so a person's
 folder laid out before this is not carried over: the device says in plain words that it does not
 open it, and changes nothing in it. Built: the store of a device's own drive, its record, its
-upkeep, its going when its person leaves the device, and the verbs that make, name and list one.
-Not built: the asking, and the line that says it is one copy.
+upkeep, its going when its person leaves the device, the verbs that make, name and list one, and
+the line that says it is one copy, where the terminal makes or lists one. Not built: the asking.
 
 **A drive kept at a storage is a tenancy there.** The storage keeps sealed packs it cannot open,
 for the tenants it admits, whether a person runs the storage at home or rents it. A person may
@@ -382,9 +382,7 @@ drive a storage keeps and in the person's store on the device for a drive of the
   them, every device that opens it makes them from the id, so the id goes with the drive sealed
   under the person's key, as the sealed name carries it, and is shown to no storage. The move
   can check the copy it made by content id, which is the same in both drives.
-- Not built: the asking that names a device's own drive, and the line that says it is one
-  copy; a drive
-  made with its place said; `rename` and the refusal of a second drive under one name; a move of
+- Not built: the asking that names a device's own drive; a move of
   a thing between drives that checks before it removes; a move of a drive to one device's own
   keeping; the asking when a drive first shows; the reseal of one of two trees that carry
   `first`; a device-only folder; and the transfer. The reference keeps a person's files in

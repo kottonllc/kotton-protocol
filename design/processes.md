@@ -167,8 +167,10 @@ which is written and not yet run there.
   for what the app asks. It holds no grant: `kuserd` verifies an app's signed grants and runs
   the grant check on every file call, transfer and open outside. `wasm` is sent which
   interfaces the app has and until when it may open another app, and is told each drive the
-  app reaches by a number of that one instance's: never a drive's id, a signed grant, a key
-  or an identifier of the person.
+  app reaches by a number of that one instance's: never a drive's id, a signed grant or a
+  key, and, for an app that is not the desk, no identifier of the person. For the desk it is
+  sent the roots of what its person keeps, each with its members' identifiers and where on
+  this computer its files are.
 
 `client/` has no authority of its own and asks: `kotton-client` (the SDK the CLI uses),
 `shell` (the command engine, compiled natively for the REPL and as a guest for the window),
