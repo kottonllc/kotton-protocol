@@ -66,10 +66,10 @@ snapshot of history past its term and compacts a drive's packs after a pass that
 snapshot. Removing a user
 removes their directory, and these with it. `config.toml` says which layout the directory has,
 `layout = 2`: a directory that says another, or none, is refused in plain words before anything
-is opened or written, and is left as it was. `kuserd` makes a user's first drive of the device's own
-when their identity comes to the device, under fixed words, and answers the verbs that make, list,
-show and rename one; no storage is told of one. Not built: a window that shows one, and a move of
-one to a storage.
+is opened or written, and is left as it was. `kuserd` answers the verbs that make, list, show and
+rename a drive of the device's own, and no storage is told of one. Not built: the making of a user's
+first drive when their identity comes to the device, under fixed words; a window that shows one; and
+a move of one to a storage.
 
 Every request on every socket has a trust tier, assigned in one exhaustive match: a new
 request is a compile error until someone assigns it one. A remote caller of the user daemon is

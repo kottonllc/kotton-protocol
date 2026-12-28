@@ -31,19 +31,18 @@ a device proves itself to a drive, and how it reaches one?
 ## Decision
 
 **A drive is where a person's things live, and its person says where it is kept.** A drive is a
-tree of a person's things under a name they gave it. A person has as many as they make, and
-anything may be kept in one. Where a drive is kept is its person's choice, made when the drive
-is made and changed only by a move of it, and it is one of three: on one device, at a storage,
-or on several of the person's devices and at no storage, which is a device-only folder (below).
-Whichever it is, a drive has a keeper that holds the whole of it, always: the device, for a
-drive on one device; the storage, for a drive at a storage, which may run on a computer of the
-person's or at a host; and for a device-only folder a device that keeps it whole, of which there
-is always one. A keeper is not offered on demand. To free one, its person moves the drive to
-another keeper, and the one left lets go only once the other holds all of it. The software picks
-none of the three for them: a verb that makes a drive and is not told where is refused and names
-the choices. No drive but a device's own first is made for a person without their act, and nothing
-is moved or copied from one drive to another unless the person does it. A new thing starts in the
-drive its person puts it in.
+tree of a person's things under a name that is theirs to give. A person has as many as they make,
+and anything may be kept in one. Where a drive is kept is its person's choice, made when the drive
+is made and changed only by a move of it, and it is one of three: on one device, at a storage, or on
+several of the person's devices and at no storage, which is a device-only folder (below). Whichever
+it is, a drive has a keeper that holds the whole of it, always: the device, for a drive on one
+device; the storage, for a drive at a storage, which may run on a computer of the person's or at a
+host; and for a device-only folder a device that keeps it whole, of which there is always one. A
+keeper is not offered on demand. To free one, its person moves the drive to another keeper, and the
+one left lets go only once the other holds all of it. The software picks none of the three for them:
+a verb that makes a drive and is not told where is refused and names the choices. No drive but a
+device's own first is made for a person without their act, and nothing is moved or copied from one
+drive to another unless the person does it. A new thing starts in the drive its person puts it in.
 
 **A device is given a drive of its own when a person's identity comes to it.** When a person's
 identity first comes to a device, made there, joined from another of their devices or recovered, the
@@ -74,9 +73,9 @@ store of its own beside the tree a storage keeps and is never that tree, so a st
 finds nothing of it there and nothing is moved to make room. No release has gone out, so a person's
 folder laid out before this is not carried over: the device says in plain words that it does not
 open it, and changes nothing in it. Built: the store of a device's own drive, its record, its
-upkeep, its going when its person leaves the device, the verbs that make, name and list one, the
-making of the first when an identity comes to the device, and the line that says it is one copy,
-where the terminal makes or lists one.
+upkeep, its going when its person leaves the device, the verbs that make, name and list one, and the
+line that says it is one copy, where the terminal makes or lists one. Not built: the making of the
+first when an identity comes to the device.
 
 **A drive kept at a storage is a tenancy there.** The storage keeps sealed packs it cannot open,
 for the tenants it admits, whether a person runs the storage at home or rents it. A person may
@@ -384,12 +383,11 @@ drive a storage keeps and in the person's store on the device for a drive of the
   them, every device that opens it makes them from the id, so the id goes with the drive sealed
   under the person's key, as the sealed name carries it, and is shown to no storage. The move
   can check the copy it made by content id, which is the same in both drives.
-- Not built: the asking that names a device's own drive; a move of
-  a thing between drives that checks before it removes; a move of a drive to one device's own
-  keeping; the asking when a drive first shows; the reseal of one of two trees that carry
-  `first`; a device-only folder; and the transfer. The reference keeps a person's files in
-  `personal` alone, made at the first storage enrolled, and a device it pairs later starts at on
-  demand.
+- Not built: the making of a device's own first drive when an identity comes to it; a move of a
+  thing between drives that checks before it removes; a move of a drive to one device's own keeping;
+  the asking when a drive first shows; the reseal of one of two trees that carry `first`; a
+  device-only folder; and the transfer. The reference keeps a person's files in `personal` alone,
+  made at the first storage enrolled, and a device it pairs later starts at on demand.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
   decided by its own RFC; nothing here forecloses them.
