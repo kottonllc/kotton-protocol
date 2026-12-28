@@ -133,27 +133,27 @@ would is refused and says so, and where a drive a storage keeps arrives under th
 the device already shows, the device says so and tells the two apart by where each is kept until one
 is renamed. A verb that merges two drives is left open.
 
-**A thing is in one drive, and moving it is its person's verb.** A copy from one drive to
-another makes a second thing: nothing joins the two afterwards, a change to one is not a change
-to the other, and a device does not show them as one thing in two places. A move from one drive
-to another copies the thing to the drive it goes to, checks that that drive holds the whole of
-it, on this device for a drive of its own and by the storage's answer for a drive a storage
-keeps, and only then removes it from the drive it left, as a delete there. Where the device that
-moves a thing to a drive a storage keeps holds that drive on demand, the only copy of the thing
-is then at the storage, and the move says so. A move cut off leaves the thing where it was and
-may leave a copy where it was going; it never leaves neither. A thing's earlier versions stay in
-the drive they were made in. Moving a drive is another verb and changes its keeper, not what is
-in it, at any time its person likes. It is run from a device that holds the whole of the drive:
-to a storage, which then keeps it as it keeps any drive, and every device of the person's then
-sees it; from one storage to another; or from a storage, to that device's own keeping or to a
-device-only folder. The keeper left lets go only once the new one holds all of it: a tree at a
-storage is retired then, and a device that was the keeper may then be set to on demand. A move
-from a storage to one device's own keeping leaves every other device what it holds, changes it
-had not sent included: each shows the drive as kept nowhere it reaches, and lets go of what it
-holds only on its person's word. The move says before it runs that changes other devices have
-not sent are not in it. The drive keeps its id and its name. The storage removes a retired tree
-as it removes anything a tenant asks it to: on an act signed as the count in force in the
-person's log asks, and at counts of one after a wait in which it can be cancelled (RFC 0007).
+**A thing is in one drive, and moving it is its person's verb.** A copy from one drive to another
+makes a second thing: nothing joins the two afterwards, a change to one is not a change to the
+other, and a device does not show them as one thing in two places. A move from one drive to another
+copies the thing to the drive it goes to, checks on this device, by content id, that that drive
+holds the whole of it, whoever keeps that drive, and only then removes it from the drive it left, as
+a delete there. The check waits on no storage. Where a storage keeps the drive it went to, the
+device keeps what came in until the storage has answered that it holds it, whatever the device was
+told to keep. A move cut off leaves the thing where it was and may leave a copy where it was going;
+it never leaves neither. A thing's earlier versions stay in the drive they were made in. Moving a
+drive is another verb and changes its keeper, not what is in it, at any time its person likes. It is
+run from a device that holds the whole of the drive: to a storage, which then keeps it as it keeps
+any drive, and every device of the person's then sees it; from one storage to another; or from a
+storage, to that device's own keeping or to a device-only folder. The keeper left lets go only once
+the new one holds all of it: a tree at a storage is retired then, and a device that was the keeper
+may then be set to on demand. A move from a storage to one device's own keeping leaves every other
+device what it holds, changes it had not sent included: each shows the drive as kept nowhere it
+reaches, and lets go of what it holds only on its person's word. The move says before it runs that
+changes other devices have not sent are not in it. The drive keeps its id and its name. The storage
+removes a retired tree as it removes anything a tenant asks it to: on an act signed as the count in
+force in the person's log asks, and at counts of one after a wait in which it can be cancelled (RFC
+0007).
 
 **Where a person's contacts are kept is open, and is settled before messaging is built on this
 model.** Every device of a person's must know the same contacts. A device stands at a contact's
@@ -386,14 +386,15 @@ drive a storage keeps and in the person's store on the device for a drive of the
   them, every device that opens it makes them from the id, so the id goes with the drive sealed
   under the person's key, as the sealed name carries it, and is shown to no storage. The move
   can check the copy it made by content id, which is the same in both drives.
-- Not built: a move of a thing between drives that checks before it removes; a move of a drive to
-  one device's own keeping;
-  the asking when a drive first shows; the reseal of one of two trees that carry `first`; a
-  device-only folder; and the transfer. The reference makes one drive a storage keeps, `personal`,
-  at the first storage enrolled, and a device paired later starts with that drive on demand.
+- Not built: a removal taken only where the content is still the one checked; a move of a drive to
+  one device's own keeping; the asking when a drive first shows; the reseal of one of two trees that
+  carry `first`; a device-only folder; and the transfer. The reference makes one drive a storage
+  keeps, `personal`, at the first storage enrolled, and a device paired later starts with that drive
+  on demand.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
   decided by its own RFC; nothing here forecloses them.
+- A content id is compared in the user daemon and shown to no app, no storage and no log.
 
 ## Reaches
 
