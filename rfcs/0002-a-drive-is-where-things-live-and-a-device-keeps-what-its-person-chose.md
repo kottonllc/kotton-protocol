@@ -50,8 +50,8 @@ identity first comes to a device, made there, joined from another of their devic
 device makes a drive for them and asks nothing. The drive starts under plain words for a computer,
 the same on every device of its kind, with a number after the words where a drive that device
 already shows the person is called that. The words say nothing of the device or of its person, and
-the person renames the drive when they like. Where the drive cannot be made the identity still comes, the
-device says so, and its person makes one when they like. The drive is kept on that device and at no
+the person renames the drive when they like. Where the drive cannot be made the identity still
+comes, the device says so, and its person makes one when they like. The drive is kept on that device and at no
 storage. Its tree, its name and its id are in the person's store on that device. Its name and its id
 are sealed under the person's key. Its tree is sealed under two keys of the drive's own, one for
 content and one for paths, each made from the person's key of that kind and the drive's id: the
