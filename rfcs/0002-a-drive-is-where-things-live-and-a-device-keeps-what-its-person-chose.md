@@ -50,9 +50,14 @@ identity first comes to a device, made there, joined from another of their devic
 the device asks them to name a drive and makes it; the device's name is offered and is only a
 prefill. Where no name is given no drive is made, the device does not ask again, and its person
 makes one when they like. The drive is kept on that device and at no storage. Its tree, its name
-and its id are in the person's store on that device, sealed under the person's key as everything
-of theirs there is, and nothing of it is held anywhere else, sealed or not: no storage is told
-of it, no note of a change to it goes to the person's mailbox, no claim is written for it, and
+and its id are in the person's store on that device. Its name and its id are sealed under the
+person's key. Its tree is sealed under two keys of the drive's own, one for content and one for
+paths, each made from the person's key of that kind and the drive's id: the device makes them
+when it opens the drive and writes them nowhere, so a person holds and recovers the keys they did
+before, and what rests where one drive is kept opens as that drive and as no other. A thing's
+content id is the same in every drive of its person's. Nothing of the drive is held anywhere else,
+sealed or not: no storage is told of it,
+no note of a change to it goes to the person's mailbox, no claim is written for it, and
 no other device of the person's is told that it exists. Two people at one device have a drive
 each, and neither's says anything of the other (Principle XIV). A person may make more drives on
 a device, and each is the same kind of thing as the first, which is set apart in nothing: it is
@@ -64,11 +69,13 @@ empty. A drive of a device's own is whole on that device by what it is and has n
 It is one copy, and where a device shows such a drive it says so, "one copy, on this device", as
 a fact about the drive beside its name and not as a question asked before the drive is made:
 losing the device loses the drive. A phrase recovers a person's identity, their keys and the
-drives a storage keeps, and nothing of a device's own drive. A device that holds a person's
-identity and a local tree no storage keeps has its own drive in that tree: it asks for the name
-at the person's next unlock there, and what is in the tree stays where it is. For a tree that
-already holds things, the drive exists under the device's name until its person names it. A
-device's own drive is not built.
+drives a storage keeps, and nothing of a device's own drive. A device's own drive is a store of
+its own beside the tree a storage keeps and is never that tree, so a storage enrolled later finds
+nothing of it there and nothing is moved to make room. No release has gone out, so a person's
+folder laid out before this is not carried over: the device says in plain words that it does not
+open it, and changes nothing in it. Built: the store of a device's own drive, its record, its
+upkeep and its going when its person leaves the device. Not built: the asking, the verbs that
+make, name and list one, and the line that says it is one copy.
 
 **A drive kept at a storage is a tenancy there.** The storage keeps sealed packs it cannot open,
 for the tenants it admits, whether a person runs the storage at home or rents it. A person may
@@ -370,7 +377,13 @@ drive a storage keeps and in the person's store on the device for a drive of the
   drive kept at a storage for recovery alone, which no other device reads; a drive two people
   hold as one (RFC 0003); and where a person's contacts are kept, which is settled before
   messaging is built on this model.
-- Not built: a device's own drive, its naming and the line that says it is one copy; a drive
+- Left open, for the move of a device's own drive to a storage: whether the drive keeps there
+  the keys made from its id, or is sealed again under the person's as it goes. Where it keeps
+  them, every device that opens it makes them from the id, so the id goes with the drive sealed
+  under the person's key, as the sealed name carries it, and is shown to no storage. The move
+  can check the copy it made by content id, which is the same in both drives.
+- Not built: the asking that names a device's own drive, the verbs that make, name and list
+  one, and the line that says it is one copy; a drive
   made with its place said; `rename` and the refusal of a second drive under one name; a move of
   a thing between drives that checks before it removes; a move of a drive to one device's own
   keeping; the asking when a drive first shows; the reseal of one of two trees that carry

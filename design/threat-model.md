@@ -189,7 +189,11 @@ not be. The keys it holds are in files of Kotton's under the install's directory
 secret store of the operating system's. Your keys are there sealed under your passphrase, as each
 person's of that device are under theirs, whether the identity was created, recovered or joined
 there. Where the device keeps a recovery copy, your data roots are in it too, sealed under your
-recovery words. The device's own keys, the machine's and the operator's, are in the device's store,
+recovery words. Each drive of the device's own is there sealed, in a folder with a random name:
+what reads without your keys is how many there are, how many files each store keeps with their
+sizes and times, and the length of the record of them, which grows with their number and their
+names, and no name or id of a drive and nothing in one. The device's own keys, the machine's and
+the operator's, are in the device's store,
 with a secret for each sealed copy that names nobody and is one of the two parts that person's
 device key is sealed under, the other made from their passphrase. That store is protected today by
 the file's mode or access list, and by the disk's encryption where the disk has it, and is not yet
