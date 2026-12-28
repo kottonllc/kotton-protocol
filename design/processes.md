@@ -46,6 +46,28 @@ device's store of its state directory, and its other entries and the admission k
 stands at in plain files of its own beside it. One process per user on the path an install runs is
 on the [not-built list](not-yet.md).
 
+A user's directory on a device, `users/<id>/`, holds one tree that syncs and any number that do
+not. `data/` is the tree a storage keeps once one is enrolled: every pass, join and recovery works
+on it, and the daemon's own records sync in it. `drives/` holds the drives of the device's own (RFC
+0002), each a sealed store of its own in a directory with a random name that is not the drive's
+id, and `own-drives.sealed` is the record of them: each drive's id, its name, its directory and
+when it was made, sealed under the user's key and in no tree a pass carries. A drive of the
+device's own is in no table a mount is named from, so no pass, peer or storage can be handed one;
+a change in one starts no pass and sends no frame to a watcher, and nothing is fetched for one.
+Its content key and its path key are made from the user's two and the drive's id, inside `kuserd`,
+each time it is opened, and are written nowhere and handed to no other process. So what rests in a
+drive's directory opens as that drive and as nothing else, neither as another drive nor as the
+tree in `data/`; where it does not open, that drive is refused in plain words, nothing in it is
+changed, and the user's other drives open. A content id is the same in every drive of one user. A
+drive of the device's own is opened only where its store rests in its directory on this device.
+`kuserd` keeps each up beside `data/` and dials nothing to do it, with no storage enrolled and
+with sync off: it packs what is loose, lets go of deleted files after thirty days, makes one
+snapshot of history past its term and compacts the packs of a drive that changed. Removing a user
+removes their directory, and these with it. `config.toml` says which layout the directory has,
+`layout = 2`: a directory that says another, or none, is refused in plain words before anything
+is opened or written, and is left as it was. Not built: a verb that makes, names or lists a drive
+of the device's own, a window that shows one, and a move of one to a storage.
+
 Every request on every socket has a trust tier, assigned in one exhaustive match: a new
 request is a compile error until someone assigns it one. A remote caller of the user daemon is
 answered by that daemon and by no process in front of it. A device is answered by the one
