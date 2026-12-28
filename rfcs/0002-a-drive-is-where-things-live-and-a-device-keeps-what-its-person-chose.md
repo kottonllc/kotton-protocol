@@ -48,9 +48,9 @@ drive to another unless the person does it. A new thing starts in the drive its 
 **A device is given a drive of its own when a person's identity comes to it.** When a person's
 identity first comes to a device, made there, joined from another of their devices or recovered, the
 device makes a drive for them and asks nothing. The drive starts under plain words for a computer,
-the same on every device of its kind, with a number after them where a drive of theirs on that
-device has those words. The words say nothing of the device or of its person, and its
-person renames it when they like. Where the drive cannot be made the identity still comes, the
+the same on every device of its kind, with a number after the words where a drive that device
+already shows the person is called that. The words say nothing of the device or of its person, and
+the person renames the drive when they like. Where the drive cannot be made the identity still comes, the
 device says so, and its person makes one when they like. The drive is kept on that device and at no
 storage. Its tree, its name and its id are in the person's store on that device. Its name and its id
 are sealed under the person's key. Its tree is sealed under two keys of the drive's own, one for
@@ -390,7 +390,7 @@ drive a storage keeps and in the person's store on the device for a drive of the
   one device's own keeping;
   the asking when a drive first shows; the reseal of one of two trees that carry `first`; a
   device-only folder; and the transfer. The reference makes one drive a storage keeps, `personal`,
-  at the first storage enrolled, and a device it pairs later starts at on demand.
+  at the first storage enrolled, and a device paired later starts with that drive on demand.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
   decided by its own RFC; nothing here forecloses them.
