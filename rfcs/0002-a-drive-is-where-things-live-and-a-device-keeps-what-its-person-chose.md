@@ -417,9 +417,9 @@ drive a storage keeps and in the person's store on the device for a drive of the
   told and the rename, and the question a daemon puts to a terminal session and its answer,
   shipping in the first tag, `v0.1.0`, which follows the golden-encoding check, or in a patch
   after it, since each is a new request.
-- `kotton-compositor`: the transfer's prompt, where a device has one. `kotton-desktop`: each
-  drive shown with where it is kept, the pin settings and the collecting verb as a surface, one
-  desktop among any.
+- `kotton-compositor`: the transfer's prompt, where a device has one, the card a drive is made on,
+  and the card that shows and renames one. `kotton-desktop`: each drive shown with where it is kept,
+  the pin settings and the collecting verb as a surface, one desktop among any.
 - `kotton-relay`, `kotton-storage` and `kotton-mailbox` when cut.
 - `design/processes.md` and `design/threat-model.md` here describe the system as it is and are
   corrected in the pull request that changes it.
