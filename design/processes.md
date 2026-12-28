@@ -86,7 +86,9 @@ brings back a save that has finished. Before the program is started it notes in 
 database that the app has a file open, and nothing of which, and an app whose open a lock, a quit or
 a stop ended is told so once, when it next starts and asks. That is built on Linux, and not yet run
 with a real program, or on Windows or macOS. Not built: an open is not ended by a grant that ends by
-time or by count, and the person does not choose which program opens the file.
+time or by count, and on Linux and macOS the person does not choose which program opens the file:
+the one the computer uses for its kind does. On Windows they choose in the computer's own picker,
+which is written and not yet run there.
 
 ## Crates
 
