@@ -60,9 +60,10 @@ drive's directory opens as that drive and as nothing else, neither as another dr
 tree in `data/`; where it does not open, that drive is refused in plain words, nothing in it is
 changed, and the user's other drives open. A content id is the same in every drive of one user. A
 drive of the device's own is opened only where its store rests in its directory on this device.
-`kuserd` keeps each up beside `data/` and dials nothing to do it, with no storage enrolled and
-with sync off: it packs what is loose, lets go of deleted files after thirty days, makes one
-snapshot of history past its term and compacts the packs of a drive that changed. Removing a user
+`kuserd` keeps each up beside `data/` and dials nothing to do it, with no storage enrolled: it
+packs what is loose, lets go of deleted files after thirty days, makes one
+snapshot of history past its term and compacts a drive's packs after a pass that packed something or made a
+snapshot. Removing a user
 removes their directory, and these with it. `config.toml` says which layout the directory has,
 `layout = 2`: a directory that says another, or none, is refused in plain words before anything
 is opened or written, and is left as it was. Not built: a verb that makes, names or lists a drive

@@ -53,7 +53,7 @@ makes one when they like. The drive is kept on that device and at no storage. It
 and its id are in the person's store on that device. Its name and its id are sealed under the
 person's key. Its tree is sealed under two keys of the drive's own, one for content and one for
 paths, each made from the person's key of that kind and the drive's id: the device makes them
-when it opens the drive and keeps them nowhere, so a person holds and recovers the keys they did
+when it opens the drive and writes them nowhere, so a person holds and recovers the keys they did
 before, and what rests where one drive is kept opens as that drive and as no other. A thing's
 content id is the same in every drive of its person's. Nothing of the drive is held anywhere else,
 sealed or not: no storage is told of it,
