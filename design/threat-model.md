@@ -203,17 +203,21 @@ A copy you saved out of Kotton, into a folder you picked, is an ordinary file of
 and yours to keep or remove: it is not sealed, it can be read whether Kotton is locked or unlocked,
 and Kotton keeps no record of where it went.
 
-A file you opened in another program of the computer's is a readable
-copy under the install's directory, in a folder of its own that the computer's mode or access
-list keeps to the account Kotton runs as, from when you say Open on Kotton's card until you say
-you are done, lock or quit, or the app's grant is taken back or the app removed, when Kotton
-removes it and does not overwrite it. Where Kotton stopped without either, as when the device
-lost power, or on Windows while that program still holds the file, the copy stays past a lock
-until Kotton next starts or the program lets go, a [concession](concessions.md). Nothing of yours
-is put there unless you said so, for that file, that time (RFC 0003), and no copy is left readable
-to wait for an unlock; what the other program keeps or sends of the file is the computer's. This
-is built in the daemon and held by its tests on Linux; it is not yet run with a real program, or
-on Windows or macOS.
+A file you open externally, in a program of the computer's own, is a readable copy under the
+install's directory, in a folder of its own that the computer's mode or access list keeps to the
+account Kotton runs as, from when you say Continue on Kotton's card until you say you are done, lock
+or quit, or the app's grant is taken back or the app removed, when Kotton removes it and does not
+overwrite it. Before a lock or a quit takes your keys, Kotton looks once more at each copy, within
+two seconds in all, and brings back a save that has finished; one still being written then, or made
+after, is not brought back. Where Kotton stopped without either, as when the device lost power, or
+on Windows while that program still holds the file, the copy stays past a lock until Kotton next
+starts or the program lets go, a [concession](concessions.md), and a save Kotton had not yet brought
+back when it stopped is not brought back. The app you opened the file from is told once, when it
+next starts, that an open was ended by a lock, a quit or a stop, and not which file, so that it can
+tell you. Nothing of yours is put there unless you said so, for that file, that time (RFC 0003), and
+no copy is left readable to wait for an unlock; what the other program keeps or sends of the file is
+the computer's. This is built in the daemon and held by its tests on Linux; it is not yet run with a
+real program, or on Windows or macOS.
 
 ## Someone with your phrase
 

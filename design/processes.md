@@ -76,14 +76,19 @@ link out of them. Where a picked folder or file is goes from `kuid` to `kuserd` 
 to no app, no log and no store. `kuserd` takes `kuid`'s word for what was picked, as it
 takes its word for what the person clicked: the compositor is trusted with both.
 
-Where an app asks that one file it may write be opened in the
-computer's own program for its kind, `kuserd` writes the working copy and brings each save back,
-and `kuid` asks the person on a card and starts the program, which is given none of `kuid`'s
-streams or descriptors and none of Kotton's environment, so nothing of the socket pair to
-`kuserd`; the app starts nothing and is told no path, and the open stands on the app's grant
-and ends with it. That is built on Linux, and not yet run with a real program, or on Windows or
-macOS. Not built: an open is not ended by a grant that ends by time or by count, and the person
-does not choose which program opens the file.
+Where an app asks that one file it may write be opened in the computer's own program for its kind,
+`kuserd` writes the working copy and brings each save back, and `kuid` asks the person on a card and
+starts the program, which is given none of `kuid`'s streams or descriptors and none of Kotton's
+environment, so nothing of the socket pair to `kuserd`; the app starts nothing and is told no path,
+and the open stands on the app's grant and ends with it. Before it takes a person's keys, at a lock
+and at its own quit, `kuserd` looks once more at each copy of theirs, within two seconds in all, and
+brings back a save that has finished. Before the program is started it notes in the person's own
+database that the app has a file open, and nothing of which, and an app whose open a lock, a quit or
+a stop ended is told so once, when it next starts and asks. That is built on Linux, and not yet run
+with a real program, or on Windows or macOS. Not built: an open is not ended by a grant that ends by
+time or by count, and on Linux and macOS the person does not choose which program opens the file:
+the one the computer uses for its kind does. On Windows they choose in the computer's own picker,
+which is written and not yet run there.
 
 ## Crates
 
