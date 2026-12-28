@@ -122,7 +122,15 @@ its own record of the app's grants. `kuid` draws the card over that app's window
 goes from `kuid` to `kuserd` and no further: to no app, no log and no store but the drive's own
 record. `kuserd` makes the drive, or renames the one it resolved at the ask, for the person the app
 was started for, and takes `kuid`'s word for what the person typed, as it does for what they
-clicked. The app is told nothing of the card. The cards are not drawn yet.
+clicked. The app is told nothing of the card. `kuid` holds each as it holds every card an app asks
+for: one at a time, over the window that asked and gone with it, with every key and every use of the
+pointer its own while it is up. Typing goes into the field at once; a button or Enter acts only once
+the card has been in front of the person for half a second. A raise `kuid` does not show it answers
+as not shown, and `kuserd` then makes nothing.
+
+A whole frame that `kuid` cannot read as a request it knows is answered with an error in its turn,
+and `kuid` stays up; `kuserd` takes that answer to a raise as not shown. A frame over the limit or
+cut short ends `kuid`, because where the next one starts is not known.
 
 ## Crates
 
