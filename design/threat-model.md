@@ -203,15 +203,17 @@ A copy you saved out of Kotton, into a folder you picked, is an ordinary file of
 and yours to keep or remove: it is not sealed, it can be read whether Kotton is locked or unlocked,
 and Kotton keeps no record of where it went.
 
-A file you opened in another program of the computer's, by design and not built, is a readable
+A file you opened in another program of the computer's is a readable
 copy under the install's directory, in a folder of its own that the computer's mode or access
 list keeps to the account Kotton runs as, from when you say Open on Kotton's card until you say
-you are done, lock or quit, or the app's grant is taken back, when Kotton removes it and does not
-overwrite it. Where Kotton stopped without either, as when the device lost power, or on
-Windows while that program still holds the file, the copy stays past a lock until Kotton next
-starts or the program lets go, a [concession](concessions.md). Nothing of yours is put there
-unless you said so, for that file, that time (RFC 0003), and no copy is left readable to wait for
-an unlock; what the other program keeps or sends of the file is the computer's.
+you are done, lock or quit, or the app's grant is taken back or the app removed, when Kotton
+removes it and does not overwrite it. Where Kotton stopped without either, as when the device
+lost power, or on Windows while that program still holds the file, the copy stays past a lock
+until Kotton next starts or the program lets go, a [concession](concessions.md). Nothing of yours
+is put there unless you said so, for that file, that time (RFC 0003), and no copy is left readable
+to wait for an unlock; what the other program keeps or sends of the file is the computer's. This
+is built in the daemon and held by its tests on Linux; it is not yet run with a real program, or
+on Windows or macOS.
 
 ## Someone with your phrase
 
