@@ -76,12 +76,14 @@ link out of them. Where a picked folder or file is goes from `kuid` to `kuserd` 
 to no app, no log and no store. `kuserd` takes `kuid`'s word for what was picked, as it
 takes its word for what the person clicked: the compositor is trusted with both.
 
-By design, and not built: where an app asks that one file it may write be opened in the
+Where an app asks that one file it may write be opened in the
 computer's own program for its kind, `kuserd` writes the working copy and brings each save back,
 and `kuid` asks the person on a card and starts the program, which is given none of `kuid`'s
 streams or descriptors and none of Kotton's environment, so nothing of the socket pair to
 `kuserd`; the app starts nothing and is told no path, and the open stands on the app's grant
-and ends with it.
+and ends with it. That is built on Linux, and not yet run with a real program, or on Windows or
+macOS. Not built: an open is not ended by a grant that ends by time or by count, and the person
+does not choose which program opens the file.
 
 ## Crates
 
