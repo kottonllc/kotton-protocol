@@ -160,6 +160,16 @@ key is admitted; otherwise a device event changes nothing. In each case the even
 place in the log. No clock orders two changes. Who signs an event, and how many must, is the
 log's own rule, below.
 
+**After a recovery the person chooses which devices stand.** What a recovery rotation names is
+its writer's to choose, and a device of this version does not choose for its person. A device
+that holds the log names every device that stands in it, so its rotation withdraws none. A
+device that holds only the words reads no key of that log before it writes, below, so it names
+its own; once it holds the log it shows its person the keys its rotation withdrew, and admits
+again, each by a device event, those the person keeps. After either, the device shows the person
+their devices, and the person withdraws those they choose, each by a device event. Each such
+event is signed as the counts ask, which after a recovery is by two devices, or by one and the
+words.
+
 **An event's digest covers the keys it names through a root.** An event that names device keys,
 which is an inception, a recovery rotation or a device event, carries a device root of 32 bytes
 in what its digest covers. The keys it names, the change, which is a key admitted on an
@@ -1313,7 +1323,10 @@ made there by a device that holds the withdrawal.
   beside a device that stands. This is a power that holder did not have at a drive before: the
   threat model says a recovery unpairs no device at a node, and that paragraph changes when this
   is built. It is also what taking an identity back from a thief requires, and where the
-  person's rotation counts and the thief's does not it takes it back whoever moved first.
+  person's rotation counts and the thief's does not it takes it back whoever moved first. A
+  device of this version that holds the log writes no such rotation: it names every device that
+  stands, so a device its person no longer holds stands, one signer among them, until the person
+  withdraws it.
 - What version 1's rule costs, each of them what a person loses. A person with no device waits
   seven days at each side before anything of theirs opens, however sure they are of their words.
   One who holds the words is handed the sealed copy by a claim before any rotation (above), so
