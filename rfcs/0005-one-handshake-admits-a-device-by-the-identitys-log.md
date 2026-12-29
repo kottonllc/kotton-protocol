@@ -1208,7 +1208,10 @@ holds or stands over it. An event that commits the leaf and is followed by a fir
 under an authority it also commits is passed over, since a rotation written there would be left
 to the side that holds the log. A claim that passes both is answered with one frame for each
 such log: the identity, that event by sequence number and digest, the path that shows the leaf
-under that event's commitment, and the sealed copy. Then the drive closes. A claim that fails
+under that event's commitment, and the sealed copy. Each frame also says the tenancy that
+identity holds at the drive: the drive finds what it answers with by the claim alone and reads
+no name from the device, and the device takes the tenancy as that drive's name for what it keeps
+there and as nothing more. Then the drive closes. A claim that fails
 either is closed on as any initiator the drive does not admit is closed on, having been sent
 what each of them is sent and no more; and since the tag is checked first, one who does not hold
 the key it claims learns nothing from how long the drive took. With the answer the device writes
