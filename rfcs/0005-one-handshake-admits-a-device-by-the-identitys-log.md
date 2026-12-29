@@ -1212,10 +1212,12 @@ under that event's commitment, and the sealed copy. Each frame also says the ten
 identity holds at the drive: the drive finds what it answers with by the claim alone and reads
 no name from the device. The tenancy is the drive's word, and nothing the phrase commits covers
 it. The device takes the one in the frame whose sealed copy its phrase opens and keeps none
-from another frame. It keeps that one beside that drive, as the name to say to that drive and
-as nothing more: the device names by itself what it keeps of an identity, and holds a drive's
-name against nothing it keeps for any identity. A drive that knows no such field says none, and
-the device then asks its person. Then the drive closes. A claim that fails
+from another frame. It keeps that one beside that drive, for that identity, as the name to say
+to that drive and to no other, and as nothing more: nothing the device keeps of any identity is
+named by a drive's word or found by one, and the device compares a drive's name with nothing it
+keeps. A drive may say one name for two identities, and two drives two names for one, and the
+device refuses neither. A drive that knows no such field says none, and the device then asks
+its person for the name to say to that drive. Then the drive closes. A claim that fails
 either is closed on as any initiator the drive does not admit is closed on, having been sent
 what each of them is sent and no more; and since the tag is checked first, one who does not hold
 the key it claims learns nothing from how long the drive took. With the answer the device writes
