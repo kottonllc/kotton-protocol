@@ -263,7 +263,10 @@ nothing of it, and the question stands. A device with nobody to answer stays una
 `pin` is set for the drive or for the device's default; no wait ends in either answer. The
 answer is changed on that device at any time, either way: a drive kept whole that has grown is
 set to on demand, and the device lets go of what it need not hold; one on demand is set to
-whole, and the device fetches what it lacks. A person may give a device one answer for every
+whole, and the device fetches what it lacks. A person may take the answer back on a device,
+which ejects the drive there: the device lets go of what the storage has answered that it holds,
+keeps what it has not, and is unanswered again, with the index and the question. A person may
+give a device one answer for every
 drive it has not been told about, its default, and none is set until they set it. The nearest
 setting wins, a folder's over its drive's over the device's default, and `default` at any level
 means follow the one above. The drive's keeper is not a device's setting: the storage holds the
