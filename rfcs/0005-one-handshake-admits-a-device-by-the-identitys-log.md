@@ -161,12 +161,12 @@ place in the log. No clock orders two changes. Who signs an event, and how many 
 log's own rule, below.
 
 **After a recovery the person chooses which devices stand.** What a recovery rotation names is
-its writer's to choose, and a device of this version does not choose for its person. A device
-that holds the log names every device that stands in it, so its rotation withdraws none. A
-device that holds only the words reads no key of that log before it writes, below, so it names
-its own; once it holds the log it shows its person the keys its rotation withdrew, and admits
-again, each by a device event, those the person keeps. After either, the device shows the person
-their devices, and the person withdraws those they choose, each by a device event. Each such
+its person's to choose. A device that holds the log shows its person the devices that stand
+before it writes, and names those the person keeps, which is every one unless the person takes
+one out; one that is to shut out every other device names its own key alone. A device that holds
+only the words reads no key of that log before it writes, below, so it names its own, and says
+so first. Once it holds the log it tells its person what its rotation withdrew, and a device the
+person keeps is admitted again as any device is, by a join with that device in hand. A device
 event is signed as the counts ask, which after a recovery is by two devices, or by one and the
 words.
 
@@ -1276,8 +1276,9 @@ made there by a device that holds the withdrawal.
   written over an event from before that addition, it counts and the holder's does not, beside
   it or beneath it, whoever moved first. Written over an event that already commits the holder's
   authority it shares that event with them, both count, and which chain a side keeps is its
-  version's rule. RFC 0003's `identity rotate` is what a person has against a device in someone
-  else's hands, and it is not a race where their phrase was committed before that holder's
+  version's rule. RFC 0003's `identity rotate`, where it does not name that device's key, is what
+  a person has against a device in someone else's hands, and it is not a race where their phrase
+  was committed before that holder's
   authority and their rotation is written beneath it. Where that holder has added an authority
   and not rotated under it, the event a drive names to a device that holds only a phrase already
   commits that authority, and whether it should name the one before the addition is left open
@@ -1324,9 +1325,9 @@ made there by a device that holds the withdrawal.
   threat model says a recovery unpairs no device at a node, and that paragraph changes when this
   is built. It is also what taking an identity back from a thief requires, and where the
   person's rotation counts and the thief's does not it takes it back whoever moved first. A
-  device of this version that holds the log writes no such rotation: it names every device that
-  stands, so a device its person no longer holds stands, one signer among them, until the person
-  withdraws it.
+  device of this version that holds the log writes such a rotation only where its person chose
+  it: where it names every device that stands, a device its person no longer holds stands, one
+  signer among them, until the person withdraws it.
 - What version 1's rule costs, each of them what a person loses. A person with no device waits
   seven days at each side before anything of theirs opens, however sure they are of their words.
   One who holds the words is handed the sealed copy by a claim before any rotation (above), so
