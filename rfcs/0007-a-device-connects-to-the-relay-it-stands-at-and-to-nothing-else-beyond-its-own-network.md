@@ -2122,10 +2122,10 @@ it does anywhere, and sends one who is not admitted nothing but the ask for its 
 - *Why.* A relay is for a party that must not be shown where a device is, and for a path a
   network will not carry inward. At home the host is the person's own and the network carries
   the path. What a router lets in stays its person's to say.
-- *Not built.* The reference holds these rules for a host kept on Windows and on Linux. It does
-  not yet admit a host a device started on its own machine with no code carried (RFC 0005), keep
-  a host on a Mac, have a device ask its network where its host is, below, or keep a host up while
-  Kotton is closed.
+- *Not built.* The reference makes and keeps a host by these rules on Windows and on Linux. It does
+  not yet enrol a host with no relay to meet at, by a carried code or as RFC 0005 has it for one a
+  device started on its own machine; nor keep a host on a Mac, have a device ask its home network
+  where its host is, or keep a host up while Kotton is closed.
 
 **A device asks the network it is on where its host is, and a host answers only an ask made for
 a key it admits.** Two askers have a host at home and no address for it that answers: a device
