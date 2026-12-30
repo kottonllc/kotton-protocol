@@ -1611,8 +1611,9 @@ knocks nor dials: it opens no door at any relay, asks no relay to carry, and is 
 a circuit a device opened.
 
 - *The first knock.* A device enrolling a mailbox or a storage by its invite meets it as first
-  contact meets, at a door the invite's code derives, at the relay the invite names. An invite
-  from a host that runs both may hold both, and the device enrols each in turn. A device that a
+  contact meets, at a door the invite's code derives, at the relay the invite names. A host on
+  the device's own network is enrolled there with no relay, below. An invite from a host that
+  runs both may hold both, and the device enrols each in turn. A device that a
   mailbox or a storage has not met otherwise, one recovering from a phrase, one admitted by an
   event that program does not hold yet or one that has handed a mailbox no key to ask, opens
   that program's door for the hour: a door for strangers under a label made from the program's
@@ -1633,7 +1634,7 @@ a circuit a device opened.
   the landlord. Most people who rent will stand at the relay their mailbox stands at, so nothing
   below rests on the two being run apart.
 - *A mailbox or a storage the person runs themselves* is reached the same way, unless the person
-  names it in the setting below.
+  names it in the setting below or it is a host at home on the device's own network, below.
 - *What the relay then sees.* The relay a mailbox or a storage stands at carries every byte to
   and from it: volume and timing for each label for each hour. It can link the hours of either
   by the one endpoint that holds them, and can tell that a node holding many doors at the end of
@@ -2077,6 +2078,55 @@ relay the device stands at. A device set to dial its mailbox directly makes its 
 carries that way and waits at its relay all the same, as above; that mailbox is shown the
 device's address at each ask and each carry and not between.
 
+**A host a person keeps at home needs no relay, and being on its network admits nothing.** A
+mailbox or a storage on a machine of the person's own is reached, by a device on the network
+that machine is on, at the address the device holds for it and by a connection the device opens
+itself. That is inside a device's own network, which the first sentence of this Decision leaves
+alone, and no relay is in it: such a host need stand at none, its person need add none, and a
+device enrols it with no relay to meet at, by the code, the six digits and its person's yes on
+that network or, where the host is one the device started on its own machine, as RFC 0005 has
+it. Neither a device nor a host asks a router to open or to change anything: no port is mapped,
+by UPnP, NAT-PMP, PCP or any other means, and nothing is asked to pass a connection inward. A
+device may ask the network for its router's hardware address, as any machine on it does. Reach
+from beyond that network is a separate choice of the person's, and it is a relay they add, as
+above.
+
+A host on a person's own machine is there by that person's act. A device makes one when its
+person asks for it, at `host here` (RFC 0003), and never because the device started; asked
+again, it makes no second. The host is made for an operator's key that the device mints and
+keeps, and it is handed the public half of that key and nothing else of it.
+
+A network is home because its person said so, once. A device cannot prove what network it is on,
+so nothing else makes one home. When a host is set up, the device that sets it up asks its
+person whether the network it is on is their home network, and on their yes keeps a mark of it:
+what that network shows a machine on it, which in the reference is a hash of the hardware
+address of its router. The mark is kept on that device, is sent nowhere and handed to nobody,
+the host included, and is changed only by that person's saying so again. "The same network"
+means this and no more: the device reads now the mark it kept then. A network that shows the
+same mark is taken for the one named, so the mark decides when a host is up and never who is
+admitted. While the device reads that mark, the host is up: it listens at the one address its
+machine holds on that network, never at every address of the machine, and answers a connection
+only from an address on that link. While the device reads another mark or none, the host is
+down and not merely quiet: no program of it runs and nothing of it listens, and its person is
+asked nothing about that network. A person who answered no has a host all the same, and it stays
+down until they say which network is home, at `host home` (RFC 0003). A network whose mark
+cannot be read is not home, and a device that can read no mark of its network keeps no host up.
+A home network's address is a private one: where the address the device holds on the network is
+neither private nor link-local, the device cannot tell that the network is home, and keeps no
+host up.
+
+Being on that network admits to nothing. What answers there is the host, under its own key, by
+RFC 0005's handshake: it admits a device by the identity's log and an operator by its key, as
+it does anywhere, and sends one who is not admitted nothing but the ask for its events.
+
+- *Why.* A relay is for a party that must not be shown where a device is, and for a path a
+  network will not carry inward. At home the host is the person's own and the network carries
+  the path. What a router lets in stays its person's to say.
+- *Not built.* The reference makes and keeps a host by these rules on Windows and on Linux. It does
+  not yet enrol a host with no relay to meet at, by a carried code or as RFC 0005 has it for one a
+  device started on its own machine; nor keep a host on a Mac, have a device ask its home network
+  where its host is, or keep a host up while Kotton is closed.
+
 **What the person is told, and what they can do.** A person is told, at enrolling, which of the
 roles each host they use plays for them, and `status` names each: the relays they stand at, the
 mailbox where what is sent to them waits, and the storage that keeps each drive. Where one host
@@ -2470,7 +2520,8 @@ answer this page gives is a relay a few people share, run by one of them.
   device, so that a relay that carries reads whether it joined and nothing else; a channel of
   the device's own to the far relay through the relay that carries; relays that prove themselves
   to each other, which this page sets aside for the reason given; how a person's own devices
-  reach each other, and doors on a local network; reaching someone new without a spoken code;
+  reach each other, and doors on a local network but for a host at home, above; reaching
+  someone new without a spoken code;
   removing a contact, and the doors already handed for them (#66); a held door, for hours
   already handed, for a member of a channel who was never paired with; whether a device's own
   reservations take the ladder, which is *a device's reservations keep one shape* and is not in

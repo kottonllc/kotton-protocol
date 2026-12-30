@@ -200,16 +200,19 @@ with a verb a person reaches for; passkeys wait for a browser or an OS to presen
 all three unless told fewer, and a host's one line for those it runs; a storage so stood up
 keeps its bytes on its own disk unless its operator says otherwise, RFC 0007) · `host enrol
 <line>` (the operator completes the key `mint` made, from a relay's line, a mailbox's, a
-storage's, or a host's one line for all it runs; no digits, since it is their own) · `host list`
-· `host health` · `host relay add|remove|status` (the relays this person added, any number and
-one being enough; a device stands at each, RFC 0007; `status` lists them, each with its
-addresses, of which a person says one beside a contact's code, and what is held there) · `host
-relay rule|invite|forget`, `host mailbox people|invite|digits|space|drop|stand|move|forget` and
-`host storage people|invite|digits|space|drop|stand|move|forget` (operating a relay, a mailbox
-or a storage of your own, for the people you admit; an invite from a host that runs both a
-mailbox and a storage holds both; `host relay invite` hands a person the key that lets their
-devices stand at the relay, and with it the key their own contacts open doors there with, RFC
-0007).
+storage's, or a host's one line for all it runs; no digits, since it is their own) · `host here`
+(sets up a host on this machine and prints its line; said again, it prints the same line and
+makes nothing; RFC 0007) · `host home` (asks whether the network this machine is on is its person's
+home network: a yes keeps its mark in place of any kept, a no drops the mark kept where it is this
+network's, and no answer changes nothing; RFC 0007) · `host list` · `host health` · `host relay
+add|remove|status` (the relays this person added, any number and one being enough; a device stands
+at each, RFC 0007; `status` lists them, each with its addresses, of which a person says one beside a
+contact's code, and what is held there) · `host relay rule|invite|forget`, `host mailbox
+people|invite|digits|space|drop|stand|move|forget` and `host storage
+people|invite|digits|space|drop|stand|move|forget` (operating a relay, a mailbox or a storage of
+your own, for the people you admit; an invite from a host that runs both a mailbox and a storage
+holds both; `host relay invite` hands a person the key that lets their devices stand at the relay,
+and with it the key their own contacts open doors there with, RFC 0007).
 
 **Seeing it.** `status` (daemon, drives, devices, host, each relay this person has, what is held
 there, of what is waiting which relay said what of which far relay and since when, and of a
