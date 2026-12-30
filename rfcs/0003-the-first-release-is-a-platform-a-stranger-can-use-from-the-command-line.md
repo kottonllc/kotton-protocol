@@ -91,8 +91,9 @@ nothing written, nothing sent off the device and the words not kept past the cal
 `rotate` (new keys under the same identity, from a phrase; the other phrases are retired by it,
 but for one committed before the phrase it is from, which still stands against it in its
 holder's hands, RFC 0005) · `recover` (take an identity back on a new machine, from the words;
-the machine asks the network it is on for the person's host, and asks for a host's line only
-where none answers, RFC 0007) · `session
+the machine asks the network it is on for the person's host only where its person says that
+network is their home, and otherwise, or where no host answers, dials the line its person
+gives, RFC 0007) · `session
 list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
 release) · `rm` · `whoami`. `id` is the short form.
 
