@@ -2127,6 +2127,117 @@ it does anywhere, and sends one who is not admitted nothing but the ask for its 
   device started on its own machine; nor keep a host on a Mac, have a device ask its home network
   where its host is, or keep a host up while Kotton is closed.
 
+**A device asks the network it is on where its host is, and a host answers only an ask made for
+a key it admits.** Two askers have a host at home and no address for it that answers: a device
+whose host no longer answers at the address the device holds, and a machine that holds a
+person's recovery words and nothing else of theirs. Each may ask the network it is on, once
+and for less than a minute, and a host that is up there, above, answers it. No host announces
+itself, on any network: a host puts up no beacon, asks the network for nothing, and sends
+nothing to anyone but the maker of an ask it recognises.
+
+An ask is one beacon: a service announced on the link by multicast DNS, `_kotton-door._udp`,
+which carries a name of 16 bytes written as 32 hexadecimal digits, the address the asker holds
+on that network, and a port at which the asker listens for answers to this ask and for nothing
+else. The host name the announcement must carry is the beacon's name again, and it carries
+nothing more. That is the form a door on a local network is announced in, which this page does
+not yet state. The first 8 bytes of the name are random and drawn for this ask. The last 8 are
+its knock: the first 8 of the 24 bytes HKDF-SHA256 yields with those 8 random bytes as its salt.
+The info is a label and then the hour, which is the count of whole hours since the start of 1970
+in UTC by the maker's clock, as 8 bytes, most significant first. The info ends with the address
+and port the beacon carries, as carried: the address's own bytes, which are 4, or 16 for an
+address of that length, either being one the home rules above allow where it is private or
+link-local, and then the port's 2 bytes, most significant first. A device that seeks a host
+whose key it holds makes them from the exchange between the Montgomery forms of its own key and
+of that host's, under the ASCII bytes `kotton-find-device` as the label, and makes no ask where
+the exchange yields all zeros. Only that device and that host can make them. A machine that
+holds only words makes them from the 32 bytes of the key its phrase's authority shows (RFC
+0005), under the ASCII bytes `kotton-find-authority`. That key is in the identity's log, so
+whoever holds the log can make them too, which is said below. The other 16 bytes front the
+answer.
+
+A device asks only on the network where it last reached that host, by a mark of it kept as the
+home mark is and sent nowhere, or when its person asks. It makes one ask for each host it seeks.
+A machine that holds words keeps no such mark and cannot tell whether the network it is on is
+its person's home, so it never asks by itself: it makes the ask only on its person's own act,
+saying that this network is their home, and otherwise makes no ask and dials the line its person
+gives. An asker makes an ask only where the address it holds on the network is private or
+link-local. The beacon stays up no longer than 30 seconds and comes down sooner once an answer
+has served. Nothing of the words is in the ask but the knock made from the key they show. The
+words, and the keys made from them to make the knock and to answer under, stay in the process
+that took the words, and those keys are dropped when the beacon comes down; the claim that
+follows is made from the words as any recovery's is.
+
+A host answers on its home network and nowhere else, since it is up nowhere else. While it is up
+it hears what is announced on that link and sends no query for it. For each beacon it hears it
+makes the 24 bytes, for the hour its own clock reads and no other, from each key it admits
+there: each device's key that a log it holds admits, by the exchange with its own key, and each
+key a recovery authority shows to which it would answer a claim. A beacon whose knock is none of
+these is no ask of its people's, and the host sends nothing to it or about it. So an ask made by
+a clock an hour off, or heard across the turn of an hour, is not answered. A host keeps each
+name it heard in an hour until that hour ends, and answers no name twice. Where a knock matches
+and the beacon's address is on the host's link, the host opens one connection to it, from the
+address it listens at, and each datagram of that connection begins with the other 16 bytes; the
+asker drops, unread and unanswered, a datagram that does not. On that connection the host begins
+RFC 0005's handshake as its initiator, to the key the knock was made from as the responder's.
+Its payload names no identity and no event, and carries the address and port the host listens at
+on that network. After the third message neither side sends anything, and both close. So the
+host's key crosses sealed to the asker's key and is read by nobody else on the link.
+
+What the asker does with an answer is decided by what it already holds. A device closes on an
+answer whose initiator is not the host it seeks, by the key it holds for that host. From that
+host it takes the address, where that is an address on its own link, keeps it in place of the
+one that did not answer, and dials the host there as it always has: the answer admits nothing
+and carries nothing else. A machine that holds words holds no host's key, so it hears every
+answer until the beacon comes down. To each host that answered, at the address the answer gave
+where that is on its own link, it then opens RFC 0005's handshake under the key the answer
+delivered, held before anything else is sent, and makes its recovery claim as it would to a host
+whose line was typed. For that connection its own static key is one made for it alone, used
+once. It takes what a host serves only as RFC 0005 has it: the sealed copy its phrase opens,
+under a log that commits the phrase's authority. Where one host's copy opens, that host is the
+one it keeps, by the key and the address the answer gave, as it would keep a line; its own
+device's key is first shown there, with its rotation. Where the copies of more than one open,
+its person is asked which host to keep, and none is kept unasked. A host whose answer serves
+nothing the phrase opens is dropped, and nothing of it is kept. The find shows a host no further
+than a line does: the words decide what is taken, and any host that serves what they open is a
+host that keeps that person's copy.
+
+Where nothing has answered when the beacon comes down, a device goes on as it does when its
+host does not answer, and a machine that holds words asks its person for the host's line, as
+it does now. A line is taken whenever a person gives one, found host or none. Off the home
+network nothing here applies and the line is the whole of it: a host answers no ask from beyond
+its link, and no address typed without a key is dialled.
+
+What each party is shown. One on the link who holds no key of the person's is shown that a
+machine put up a beacon, when, and at which address, and where the link lets it hear what passes
+between two others, that a second machine connected to the first, its address, and what RFC 0005
+says crosses in the clear. It is not shown whose either is. A beacon of its own making is
+answered by no host. Two asks share nothing: the random bytes are new each time and the knock
+changes with them, the host's key and the device's cross only sealed, and nothing is on the
+network when nobody asks. The link shows the hardware address of whatever sends on it, an ask
+included, and this page adds nothing beside it that lasts. So no join key is made here, and what
+a bystander holds is that something asked once. A device's ask is recognised by its host alone.
+A recovery's is recognised by whoever holds the key the phrase's authority shows, which is every
+holder of the log, a contact among them (RFC 0005 gives that key to every holder). Such a holder
+on the link can tell that an ask was made for that person's words. A beacon it puts up with that
+knock is answered by a host there, which shows it that a host at that address would answer a
+claim for that person, and no key of the host's, since it cannot open the first message. Where
+it answers an ask as a host does, it is shown that the holder of those words asked, when and
+from which address, the claim RFC 0005 states, and a key made for that one connection. It is
+shown no word and no device's key, and what it serves is taken only where the phrase opens it.
+The host is shown what it is shown at any dial, and that an ask was made.
+
+- *Why.* A host at home is given its address by a network that changes it, and a person who
+  holds their words should need nothing else in their own home. The asker speaks first and the
+  host stays silent, so a home shows no host to one who merely looks. The handshake already
+  delivers its initiator's key sealed, so the host calls and no new exchange is made. A device
+  and its host share an exchange, and the knock is made from it; words share nothing with a
+  host but a key the log holds, which is the limit above.
+- *What is left out.* A host that answers beyond its link; a short address typed with no key,
+  on the home network or off it; a host found by a name. Each waits for its own page.
+- *Not built.* None of it. The reference makes no ask, and its hosts hear no beacon and answer
+  none. Its doors on a local network are looked for with a query, which a host here does not
+  send, and a recovery there makes its claim under the device's own key.
+
 **What the person is told, and what they can do.** A person is told, at enrolling, which of the
 roles each host they use plays for them, and `status` names each: the relays they stand at, the
 mailbox where what is sent to them waits, and the storage that keeps each drive. Where one host
@@ -2520,8 +2631,8 @@ answer this page gives is a relay a few people share, run by one of them.
   device, so that a relay that carries reads whether it joined and nothing else; a channel of
   the device's own to the far relay through the relay that carries; relays that prove themselves
   to each other, which this page sets aside for the reason given; how a person's own devices
-  reach each other, and doors on a local network but for a host at home, above; reaching
-  someone new without a spoken code;
+  reach each other, and doors on a local network but for a host at home and the ask that
+  finds one, above; reaching someone new without a spoken code;
   removing a contact, and the doors already handed for them (#66); a held door, for hours
   already handed, for a member of a channel who was never paired with; whether a device's own
   reservations take the ladder, which is *a device's reservations keep one shape* and is not in
