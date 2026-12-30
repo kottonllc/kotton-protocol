@@ -90,7 +90,9 @@ and learn whether they are the ones the log commits: match or no match and nothi
 nothing written, nothing sent off the device and the words not kept past the call, RFC 0005) ·
 `rotate` (new keys under the same identity, from a phrase; the other phrases are retired by it,
 but for one committed before the phrase it is from, which still stands against it in its
-holder's hands, RFC 0005) · `recover` (take an identity back on a new machine) · `session
+holder's hands, RFC 0005) · `recover` (take an identity back on a new machine, from the words;
+the machine asks the network it is on for the person's host, and asks for a host's line only
+where none answers, RFC 0007) · `session
 list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
 release) · `rm` · `whoami`. `id` is the short form.
 

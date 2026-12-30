@@ -41,7 +41,8 @@ handle is already derived from, or at a contact's door the key the pair derives 
 The initiator holds the responder's key before it begins, from enrolment for a drive, or from
 the line printed beside a recovery phrase where it holds no more than the phrase, from pairing
 or the identity's log for a device, and from the pair's own derivation for a contact's door, and
-the pattern never sends it.
+the pattern never sends it. A host that answers an ask on its home network begins one too, to a
+key it admits, below.
 
 ```text
 initiator                                   responder
@@ -1123,19 +1124,41 @@ admits the host or in one before it; holds the host's key from that program's ow
 was set up, kept on the device since, and refuses any other before anything is handed; runs the
 ceremony on that machine alone, with its offer at no relay and no frame of it leaving the
 machine; and compares all six digits each end derived, ending where they differ. The device
-hands the code to the host's door itself. The person's yes is their own act: the one that asked
-for the host and, where the host was set up before, the one that asks for it to be admitted. No
-host is started or admitted without it. A host the device did not start is not covered, on that
-machine or on any other. No frame of the ceremony changes, and what is admitted is what a
-carried code admits and no more. A host on any other machine, on whatever network and however
-near, and every device, is admitted by a code a person carries, the six digits that person
-compares and their yes, as they are. That ceremony is pairing's own, which this page does not
-state.
+hands the code to the host itself, over the channel it started it with. The person's yes is
+their own act: the one that asked for the host and, where the host was set up before, the one
+that asks for it to be admitted. No host is started or admitted without it. A host the device
+did not start is not covered, on that machine or on any other. No frame of the ceremony changes,
+and what is admitted is what a carried code admits and no more. A host on any other machine, on
+whatever network and however near, and every device, is admitted by a code a person carries, the
+six digits that person compares and their yes, as they are. That ceremony is pairing's own,
+which this page does not state.
 
 - *Why.* The code carries an offer between two machines and the digits show a person that
   nothing stands between them. Here no path runs between machines and the key is held
   beforehand, which the digits never gave; the digits are compared all the same.
 - *Not built.* The reference admits no host this way.
+
+**A host that answers an ask is the initiator, and the answer admits nobody.** RFC 0007 has a
+device, or a machine that holds only a person's words, ask the network it is on where its host
+is, and has a host at home answer by this handshake. The host opens the connection, so it is
+the initiator, and the responder's key is the one the ask was made for: a device's key that a
+log the host holds admits, or the key a recovery authority shows, in its Montgomery form, which
+the host holds from the event that commits it. The pattern is not changed. The host's payload
+names no identity and no event and carries the address the host listens at. The responder
+sends no frame after the third message: it asks for no events and states no versions, and both
+sides close. The pattern delivers the host's key to the holder of the responder's key and to no
+one else, and shows the host that the asker holds the key the ask was made for. Nothing is
+admitted by it on either side. A device then dials its host under the key it already held, and
+closes on an answer from any other. A machine that holds words dials under the key delivered,
+and what it takes there is what a recovery claim gives it, below, and no more. To a host it has
+found and has not yet proved, that machine presents a static key made for that connection
+alone, and the device key its rotation names is first shown to the host whose sealed copy its
+phrase opened.
+
+- *Why.* The pattern keeps its initiator's key from everyone but the responder it named. At
+  home the side whose key must not be shown to a stranger is the host, so the host begins.
+- *Not built.* The reference's hosts begin no handshake, and its recovery presents the device's
+  own key at every dial.
 
 **Who stands at a door and is in no log.** The operator of a mailbox or of a storage acts for no
 identity. Its payload names none, in the place the identity would be, and the mailbox or the
@@ -1364,7 +1387,8 @@ made there by a device that holds the withdrawal.
   its log, at most how many authorities it commits, by the length of a path, with hashes over
   the others' leaves by which an authority already known can be recognised, and no device's key.
   Asked again it learns whether the log has moved, and no drive counts the asking. The landlord
-  learns that a holder of the authority asked and when, the key of the device that asked, and no
+  learns that a holder of the authority asked and when, the key of the device that asked or, at
+  a host found by an ask and not yet proved, a key made for that connection (RFC 0007), and no
   address it asked from but for a device set to dial that storage (RFC 0007), and holds nothing
   that shows any of it to anyone else. A listener on the path can tell a claim's connection from
   another by the lengths of its frames, and learns nothing of whose it is. The claim's exchange
@@ -1413,8 +1437,10 @@ made there by a device that holds the withdrawal.
   dials it. The wait above is every holder's, not only a drive's.
 - A key takes part in an exchange in its Montgomery form and signs in its Ed25519 form
   elsewhere, and a pair handle already uses the first form between two static keys. The key a
-  recovery authority shows is now such a key: it signs beside a device and takes part in a
-  claim's exchange. The key it keeps does neither. The known analyses of one key in both uses
+  recovery authority shows is now such a key: it signs beside a device, takes part in a claim's
+  exchange and, where its holder asks a network for a host (RFC 0007), answers a handshake as
+  its responder's key. The key it keeps does none of these. A device's key and its host's make
+  the exchange a knock of that ask is derived from. The known analyses of one key in both uses
   hold while an exchange's output goes only into the key derivation and is never released, which
   is true of every use here.
 - RFC 0002 called the handshake the signed form of the ceremony the browser's door runs. It is
