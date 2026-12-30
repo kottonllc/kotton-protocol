@@ -2122,8 +2122,10 @@ it does anywhere, and sends one who is not admitted nothing but the ask for its 
 - *Why.* A relay is for a party that must not be shown where a device is, and for a path a
   network will not carry inward. At home the host is the person's own and the network carries
   the path. What a router lets in stays its person's to say.
-- *Not built.* The reference keeps a host its person set up on loopback alone: it asks about no
-  network and keeps no mark for a host, and it reads a router's address on Linux alone.
+- *Not built.* The reference holds these rules for a host kept on Windows and on Linux. It does
+  not yet admit a host a device started on its own machine with no code carried (RFC 0005), keep
+  a host on a Mac, have a device ask its home network where its host is, or keep a host up while
+  Kotton is closed.
 
 **What the person is told, and what they can do.** A person is told, at enrolling, which of the
 roles each host they use plays for them, and `status` names each: the relays they stand at, the
