@@ -2143,14 +2143,14 @@ nothing more. That is the form a door on a local network is announced in, which 
 not yet state. The first 8 bytes of the name are random and drawn for this ask. The last 8 are
 its knock: the first 8 of the 24 bytes HKDF-SHA256 yields with those 8 random bytes as its salt.
 The info is a label and then the hour, which is the count of whole hours since the start of 1970
-in UTC by the maker's clock, as 8 bytes, most significant first. A device that seeks a host
-whose key it holds makes them from the exchange between the Montgomery forms of its own key and
-of that host's, under the ASCII bytes `kotton-find-device` as the label, and makes no ask where
-the exchange yields all zeros. Only that device and that host can make them. A machine that
-holds only words makes them from the 32 bytes of the key its phrase's authority shows (RFC
-0005), under the ASCII bytes `kotton-find-authority`. That key is in the identity's log, so
-whoever holds the log can make them too, which is said below. The other 16 bytes front the
-answer.
+in UTC by the maker's clock, as 8 bytes, most significant first. The info ends with the address
+and port the beacon carries, as carried. A device that seeks a host whose key it holds makes
+them from the exchange between the Montgomery forms of its own key and of that host's, under the
+ASCII bytes `kotton-find-device` as the label, and makes no ask where the exchange yields all
+zeros. Only that device and that host can make them. A machine that holds only words makes them
+from the 32 bytes of the key its phrase's authority shows (RFC 0005), under the ASCII bytes
+`kotton-find-authority`. That key is in the identity's log, so whoever holds the log can make
+them too, which is said below. The other 16 bytes front the answer.
 
 A device asks only on the network where it last reached that host, by a mark of it kept as the
 home mark is and sent nowhere, or when its person asks. It makes one ask for each host it seeks.
