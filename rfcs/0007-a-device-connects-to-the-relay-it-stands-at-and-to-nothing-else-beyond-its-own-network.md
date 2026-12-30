@@ -2085,9 +2085,11 @@ itself. That is inside a device's own network, which the first sentence of this 
 alone, and no relay is in it: such a host need stand at none, its person need add none, and a
 device enrols it with no relay to meet at, by the code, the six digits and its person's yes on
 that network or, where the host is one the device started on its own machine, as RFC 0005 has
-it. Neither a device nor a host asks a router for anything: no port is mapped, by UPnP, NAT-PMP,
-PCP or any other means, and nothing is asked to pass a connection inward. Reach from beyond that
-network is a separate choice of the person's, and it is a relay they add, as above.
+it. Neither a device nor a host asks a router to open or to change anything: no port is mapped,
+by UPnP, NAT-PMP, PCP or any other means, and nothing is asked to pass a connection inward. A
+device may ask the network for its router's hardware address, as any machine on it does. Reach
+from beyond that network is a separate choice of the person's, and it is a relay they add, as
+above.
 
 A host on a person's own machine is there by that person's act. A device makes one when its
 person asks for it, at `host here` (RFC 0003), and never because the device started; asked
@@ -2107,8 +2109,11 @@ machine holds on that network, never at every address of the machine, and answer
 only from an address on that link. While the device reads another mark or none, the host is
 down and not merely quiet: no program of it runs and nothing of it listens, and its person is
 asked nothing about that network. A person who answered no has a host all the same, and it stays
-down until they say which network is home. A device that can read no mark of its network keeps
-no host up.
+down until they say which network is home, at `host home` (RFC 0003). A network whose mark
+cannot be read is not home, and a device that can read no mark of its network keeps no host up.
+A home network's address is a private one: where the address the device holds on the network is
+neither private nor link-local, the device cannot tell that the network is home, and keeps no
+host up.
 
 Being on that network admits to nothing. What answers there is the host, under its own key, by
 RFC 0005's handshake: it admits a device by the identity's log and an operator by its key, as
@@ -2117,8 +2122,8 @@ it does anywhere, and sends one who is not admitted nothing but the ask for its 
 - *Why.* A relay is for a party that must not be shown where a device is, and for a path a
   network will not carry inward. At home the host is the person's own and the network carries
   the path. What a router lets in stays its person's to say.
-- *Not built.* Any of it. The reference starts no host for its person, asks about no network and
-  keeps no mark for a host; it reads a router's address on Linux alone.
+- *Not built.* The reference keeps a host its person set up on loopback alone: it asks about no
+  network and keeps no mark for a host, and it reads a router's address on Linux alone.
 
 **What the person is told, and what they can do.** A person is told, at enrolling, which of the
 roles each host they use plays for them, and `status` names each: the relays they stand at, the

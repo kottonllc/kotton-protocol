@@ -1135,7 +1135,7 @@ state.
 - *Why.* The code carries an offer between two machines and the digits show a person that
   nothing stands between them. Here no path runs between machines and the key is held
   beforehand, which the digits never gave; the digits are compared all the same.
-- *Not built.* The reference starts no host from a device.
+- *Not built.* The reference admits no host this way.
 
 **Who stands at a door and is in no log.** The operator of a mailbox or of a storage acts for no
 identity. Its payload names none, in the place the identity would be, and the mailbox or the
