@@ -200,7 +200,9 @@ with a verb a person reaches for; passkeys wait for a browser or an OS to presen
 all three unless told fewer, and a host's one line for those it runs; a storage so stood up
 keeps its bytes on its own disk unless its operator says otherwise, RFC 0007) · `host enrol
 <line>` (the operator completes the key `mint` made, from a relay's line, a mailbox's, a
-storage's, or a host's one line for all it runs; no digits, since it is their own) · `host list`
+storage's, or a host's one line for all it runs; no digits, since it is their own) · `host here`
+(sets up a host on this machine and prints its line; said again, it prints the same line and
+makes nothing; RFC 0007) · `host list`
 · `host health` · `host relay add|remove|status` (the relays this person added, any number and
 one being enough; a device stands at each, RFC 0007; `status` lists them, each with its
 addresses, of which a person says one beside a contact's code, and what is held there) · `host

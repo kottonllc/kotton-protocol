@@ -1612,8 +1612,8 @@ a circuit a device opened.
 
 - *The first knock.* A device enrolling a mailbox or a storage by its invite meets it as first
   contact meets, at a door the invite's code derives, at the relay the invite names. A host on
-  the device's own network is enrolled there with no relay, below. An invite
-  from a host that runs both may hold both, and the device enrols each in turn. A device that a
+  the device's own network is enrolled there with no relay, below. An invite from a host that
+  runs both may hold both, and the device enrols each in turn. A device that a
   mailbox or a storage has not met otherwise, one recovering from a phrase, one admitted by an
   event that program does not hold yet or one that has handed a mailbox no key to ask, opens
   that program's door for the hour: a door for strangers under a label made from the program's
@@ -2084,23 +2084,31 @@ that machine is on, at the address the device holds for it and by a connection t
 itself. That is inside a device's own network, which the first sentence of this Decision leaves
 alone, and no relay is in it: such a host need stand at none, its person need add none, and a
 device enrols it with no relay to meet at, by the code, the six digits and its person's yes on
-that network or, a host on the device's own machine, as RFC 0005 has it. Neither a device nor a
-host asks a router for anything: no port is mapped, by UPnP, NAT-PMP, PCP or any other means,
-and nothing is asked to pass a connection inward. Reach from beyond that network is a separate
-choice of the person's, and it is a relay they add, as above.
+that network or, where the host is one the device started on its own machine, as RFC 0005 has
+it. Neither a device nor a host asks a router for anything: no port is mapped, by UPnP, NAT-PMP,
+PCP or any other means, and nothing is asked to pass a connection inward. Reach from beyond that
+network is a separate choice of the person's, and it is a relay they add, as above.
+
+A host on a person's own machine is there by that person's act. A device makes one when its
+person asks for it, at `host here` (RFC 0003), and never because the device started; asked
+again, it makes no second. The host is made for an operator's key that the device mints and
+keeps, and it is handed the public half of that key and nothing else of it.
 
 A network is home because its person said so, once. A device cannot prove what network it is on,
-so nothing else makes one home. When a host is set up, its machine asks its person whether the
-network it is on is their home network, and on their yes keeps a mark of it: what that network
-shows a machine on it, which in the reference is a hash of the hardware address of its router.
-The mark is kept on that machine, is sent to nobody, and is changed only by that person's saying
-so again. "The same network" means this and no more: the machine reads now the mark it kept
-then. A network that shows the same mark is taken for the one named, so the mark decides when a
-host is quiet and never who is admitted. While its machine reads that mark, the host listens at
-the address the machine holds on that network and at no other, and answers a connection only
-from an address on that link. While the machine reads another mark or none, the host listens
-nowhere and announces nothing, and its person is asked nothing about that network. A machine
-that can read no mark of its network keeps no host up this way.
+so nothing else makes one home. When a host is set up, the device that sets it up asks its
+person whether the network it is on is their home network, and on their yes keeps a mark of it:
+what that network shows a machine on it, which in the reference is a hash of the hardware
+address of its router. The mark is kept on that device, is sent nowhere and handed to nobody,
+the host included, and is changed only by that person's saying so again. "The same network"
+means this and no more: the device reads now the mark it kept then. A network that shows the
+same mark is taken for the one named, so the mark decides when a host is up and never who is
+admitted. While the device reads that mark, the host is up: it listens at the one address its
+machine holds on that network, never at every address of the machine, and answers a connection
+only from an address on that link. While the device reads another mark or none, the host is
+down and not merely quiet: no program of it runs and nothing of it listens, and its person is
+asked nothing about that network. A person who answered no has a host all the same, and it stays
+down until they say which network is home. A device that can read no mark of its network keeps
+no host up.
 
 Being on that network admits to nothing. What answers there is the host, under its own key, by
 RFC 0005's handshake: it admits a device by the identity's log and an operator by its key, as

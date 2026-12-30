@@ -1114,20 +1114,23 @@ recovers, the key on the mailbox's line in what it recovers. Another of the pers
 a key among the devices their log names. A contact's door is the key the pair derives for the
 hour, below.
 
-**A host a device starts on its own machine is admitted there with no code carried.** A code is
+**A host a device started on its own machine is admitted there with no code carried.** A code is
 carried by a person from one machine to another, and the six digits let that person see that the
-two machines hold one exchange. Where a device sets up a host on the machine it runs on, there
-is no second machine, and its person types no code. This holds only where the device started the
-host's program itself, on its own machine, in the act that admits it; holds the host's key from
-that process, made there in that act, and refuses any other before anything is handed; runs the
-ceremony between loopback addresses of that machine alone, with its offer at no relay and on no
-network; and compares all six digits each end derived, ending where they differ. The device
-hands the code to the host's door itself. The person's yes is the act that asked for the host,
-and no host is started or admitted without it. No frame of the ceremony changes, and what is
-admitted is what a carried code admits and no more. A host on any other machine, on whatever
-network and however near, and every device, is admitted by a code a person carries, the six
-digits that person compares and their yes, as they are. That ceremony is pairing's own, which
-this page does not state.
+two machines hold one exchange. Where a device admits a host it set up on the machine it runs
+on, there is no second machine, and its person types no code. This holds only where the device
+started the host's program itself, on its own machine, at its person's asking, in the act that
+admits the host or in one before it; holds the host's key from that program's own answer when it
+was set up, kept on the device since, and refuses any other before anything is handed; runs the
+ceremony on that machine alone, with its offer at no relay and no frame of it leaving the
+machine; and compares all six digits each end derived, ending where they differ. The device
+hands the code to the host's door itself. The person's yes is their own act: the one that asked
+for the host and, where the host was set up before, the one that asks for it to be admitted. No
+host is started or admitted without it. A host the device did not start is not covered, on that
+machine or on any other. No frame of the ceremony changes, and what is admitted is what a
+carried code admits and no more. A host on any other machine, on whatever network and however
+near, and every device, is admitted by a code a person carries, the six digits that person
+compares and their yes, as they are. That ceremony is pairing's own, which this page does not
+state.
 
 - *Why.* The code carries an offer between two machines and the digits show a person that
   nothing stands between them. Here no path runs between machines and the key is held
