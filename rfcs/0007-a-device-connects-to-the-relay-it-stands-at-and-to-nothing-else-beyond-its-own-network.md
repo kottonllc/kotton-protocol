@@ -2049,8 +2049,10 @@ while that one waits. The storage answers when something it keeps for that perso
 the request arrived: a carry changed a drive there, or its listing changed. The answer says one
 of two things, changed or not changed, and nothing else: no drive, no object and no count. On
 changed the device makes the request again and then passes with that storage as it does on a
-note, in that order, so nothing falls between. A request is not answered by a change its own
-device carried.
+note, in that order, so nothing falls between. A device answered changed whose pass finds
+nothing changed waits before it asks again as it does when a channel closes. A request is not
+answered by a change its own device carried. So changed tells a device that another of its
+person's devices carried, which that person's devices may know.
 
 Nothing of this goes through a relay. A device makes the request on no circuit, a storage
 answers not known one that came by a circuit, and the note and the wake above stay the way a
@@ -2099,7 +2101,8 @@ conform.
   how long and from where. Three things bound it. The host is one the person chose, can leave,
   and that this device connected to itself already. It is shown no content, no name and nothing of
   a change that it did not hold already. And the person can set the device to hold no channel
-  and lose only speed. It is conceded, in Consequences.
+  and lose only speed. The network the device is on, and the host's, are shown one connection
+  held for as long as the unlock lasts. It is conceded, in Consequences.
 - *Not built.* All of it. The reference's device holds no channel: inside an unlock it passes
   with `kvaultd` every 300 seconds and hands and takes every 60, so its host hears from an
   unlocked device about once a minute, and dials `kvaultd` directly with no setting. Its
@@ -2113,7 +2116,8 @@ for each can tell, after the device has come on a few times, that they share a m
 needs no relay for it: it is so where the device stands at a relay someone else runs. Nothing a
 device does removes it. Where that host also runs the relay the device stands at, the two stands
 are at one address as well. A host that keeps only storage for the two is shown nothing by which
-to tell. It is conceded, in Consequences, in a row of its own. The way back is the two people's
+to tell, unless their devices connect to it themselves, when it is shown one address under both.
+It is conceded, in Consequences, in a row of its own. The way back is the two people's
 own: a mailbox each at a different host.
 
 **A mailbox and a storage are infrastructure and not devices, and neither delivers anything for
@@ -2573,7 +2577,8 @@ answer this page gives is a relay a few people share, run by one of them.
   another host is open to the person. This protocol builds no hop of its own. (9) A host that
   holds a mailbox for each of two people of one device can tell that they share it, whoever runs
   their relay: both ask each time the device comes to stand, and each hour after. Nothing a
-  device does removes it. A host that keeps only their storage cannot tell. The way back is a
+  device does removes it. A host that keeps only their storage cannot tell, unless their devices
+  connect to it themselves, when it is shown one address under both. The way back is a
   mailbox each at a different host, and Kotton cannot tell two hosts that are one. (10) A device
   keeps, for each person and their mailbox, a key that reads with no unlock, and stands under a
   label made from it, for one stand, whoever is unlocked. Whoever reads the device's store is

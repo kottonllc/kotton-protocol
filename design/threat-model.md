@@ -96,7 +96,9 @@ the device holds there, one for each door it stands at, a number that follows it
 one more for each of the device's people who keeps a mailbox, with a sealed frame on it when
 something comes to wait; and on each connection a version byte, fresh values, lengths and sealed
 bytes. Cannot learn which relays the person reaches, or whom. A device whose person set it to
-dial directly shows this network each relay, mailbox or storage it connects to. Today a device
+dial directly shows this network each relay, mailbox or storage it connects to. The network the
+device is on, and the host's, are shown one connection held for as long as the unlock lasts.
+Today a device
 connects to each contact's relay and to `kvaultd` itself, and this network sees each of them,
 until the reference's issue under that RFC lands.
 
@@ -153,7 +155,8 @@ By design (RFC 0007) one that holds a mailbox for each holds no key, no label an
 common to the two, and can tell that they share a machine all the same: both ask each time the
 device comes on, wakes or finds its network again, and each hour after. It needs no relay for
 that. Where it also runs the relay the device stands at, it is shown both waiting at one
-address. One that keeps only storage for the two cannot tell. This is conceded, in a row of its
+address. One that keeps only storage for the two cannot tell, unless their devices connect to it
+themselves, when it is shown one address under both. This is conceded, in a row of its
 own, and the way out is a mailbox each at a different host.
 
 ## An app
