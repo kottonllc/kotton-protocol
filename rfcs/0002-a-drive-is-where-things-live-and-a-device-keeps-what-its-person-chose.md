@@ -257,18 +257,29 @@ that keeps every folder of a drive holds the whole of it, and needs nobody. A de
 is whole on its device from the day it is made, and a drive whose keeper is a storage on a
 computer of the person's is whole there. Every device of the person's sees every drive a storage
 keeps for them and every device-only folder, by default; a device's aperture, set at pairing,
-may narrow that. What differs otherwise is whether a device keeps such a drive whole or fetches
-on demand. The software picks neither. When such a drive first shows on a device, at its making
-or from a storage's listing, the device asks its person which, and until they answer it fetches
-the drive's index and nothing else. An open or a `cat` then fetches that one thing and keeps
-nothing of it, and the question stands. A device with nobody to answer stays unanswered until
-`pin` is set for the drive or for the device's default; no wait ends in either answer. The
-answer is changed on that device at any time, either way: a drive kept whole that has grown is
-set to on demand, and the device lets go of what it need not hold; one on demand is set to
-whole, and the device fetches what it lacks. A person may give a device one answer for every
-drive it has not been told about, its default, and none is set until they set it. The nearest
-setting wins, a folder's over its drive's over the device's default, and `default` at any level
-means follow the one above. The drive's keeper is not a device's setting: the storage holds the
+may narrow that. To see a drive is to list it for the person: a drive a device has not answered
+for is listed there, and is given to no app there. What differs otherwise is whether a device
+keeps such a drive whole or fetches on demand. The software picks neither. When such a drive
+first shows on a device, at its making or from a storage's listing, the device asks its person
+which, and until they answer it fetches the drive's index and nothing else. An open or a `cat`
+at a terminal then fetches that one thing and keeps nothing of it, and the question stands. A
+device with nobody to answer stays unanswered until `pin` sets the drive whole or on demand; no
+wait ends in either answer, and no setting but the drive's own answers for it. The answer is
+changed on that device at any time, either way: a drive kept whole that has grown is set to on
+demand, and the device lets go of what it need not hold; one on demand is set to whole, and the
+device fetches what it lacks. The answer is taken back on that device, on its person's word,
+at any time. The drive is then given to no app there. The device sends what it has not sent,
+withdraws its claim where it made one, and lets go of the person's things in the drive that the
+drive's keeper holds; what the keeper does not yet hold the device keeps until it does, however
+long that is. The drive is unanswered on that device again: listed, its index kept, its changes
+passed both ways, and the question stands. A device that keeps a drive does not take its answer
+back: that is a device of the person's on the computer whose storage keeps the drive, and the
+last device that keeps a device-only folder whole. A drive leaves its keeper by a move. A person
+may give a device a default, and none is set until they set it. It says how the device holds a
+drive it has answered for whose own setting is `default`, and it answers for no drive. The
+nearest setting wins, a folder's over its drive's over the device's default, and `default` at
+any level means follow the one above. The drive's keeper is not a device's setting: the storage
+holds the
 whole whatever each device was told, and which storage that is is changed at any time by a move.
 A drive moved from a device to a storage is whole on that device still, and stays so until its
 person says otherwise. Whenever no device of the person's keeps a drive whole, the person is
@@ -279,7 +290,9 @@ taken all the same: it is a fact shown, not a question the device must be answer
 obeys. When a device that keeps a drive whole runs short of room, it says so and names the
 setting that keeps less. One verb collects: a person tells any device to keep a drive whole, and
 it fetches what it lacks. A device's pin settings, its default and its exceptions, are its own:
-they are kept on that device, and nothing of them replicates. What a device publishes is one
+they are kept on that device, and nothing of them replicates. Which drives a device has answered
+for is its own in the same way, kept there by each drive's id and sent nowhere. What a device
+publishes is one
 claim for each drive it keeps whole, that this device keeps this drive whole: a sealed record in
 that drive, written by that device alone, withdrawn when the device stops keeping the drive
 whole, and counted for nothing once the device is removed. The telling, and which devices keep a
@@ -317,8 +330,9 @@ drive a storage keeps and in the person's store on the device for a drive of the
   drive's verbs' question, when `kotton-storage` is cut, and with it whether a storage lets go
   of older versions on one device's asking or by the rule RFC 0007 gives a removal.
 - A second device joins by being paired, and nothing moves: it has a drive of its own, empty,
-  and sees every drive a storage keeps for its person, each of which it asks about once: whole
-  here, or on demand. What its person had on the first device's own drive stays there until they
+  and sees every drive a storage keeps for its person, each of which it asks about when it first
+  shows: whole here, or on demand. What its person had on the first device's own drive stays
+  there until they
   move or copy it to a drive both see, or hand it across. The nine lines' second-device line,
   which is `kotton-dist`'s, says that, and `enrol` asks nothing about what is kept: a storage is
   a place for drives, and holds none until its person makes or moves one there.
@@ -389,7 +403,8 @@ drive a storage keeps and in the person's store on the device for a drive of the
   under the person's key, as the sealed name carries it, and is shown to no storage. The move
   can check the copy it made by content id, which is the same in both drives.
 - Not built: a removal taken only where the content is still the one checked; a move of a drive to
-  one device's own keeping; the asking when a drive first shows; the reseal of one of two trees that
+  one device's own keeping; the asking when a drive first shows; that a drive a device has not
+  answered for is given to no app; the taking back of an answer; the reseal of one of two trees that
   carry `first`; a device-only folder; and the transfer. The reference makes one drive a storage
   keeps, `personal`, at the first storage enrolled, and a device paired later starts with that drive
   on demand.
@@ -407,9 +422,10 @@ drive a storage keeps and in the person's store on the device for a drive of the
   storage is new work there), the pins and budget the daemon enforces, the claims a device keeps
   a drive whole as records and the fetch that collects a drive whole, the two notices, `enrol`,
   which makes no drive, the drive of a device's own, made and named when an identity comes to
-  the device and kept in the person's store there, the asking when a drive first shows, the move
-  of a thing between drives that checks before it removes, and the daemon's side of the
-  transfer: the offer received, the prompt asked, the bytes placed.
+  the device and kept in the person's store there, the asking when a drive first shows, which
+  drives a device has answered for and the taking back of an answer, the move of a thing between
+  drives that checks before it removes, and the daemon's side of the transfer: the offer
+  received, the prompt asked, the bytes placed.
 - `kotton-cli`: the pin policy's verbs and its default as a setting, the collecting verb, the
   bare `sync`, the place `drive create` is told, `drive rename`, where each drive is kept as
   `drive list` and `status` say it, and the transfer verb.
@@ -421,13 +437,15 @@ drive a storage keeps and in the person's store on the device for a drive of the
   shipping in the first tag, `v0.1.0`, which follows the golden-encoding check, or in a patch
   after it, since each is a new request.
 - `kotton-compositor`: the transfer's prompt, where a device has one, the card a drive is made on,
-  and the card that shows and renames one. `kotton-desktop`: each drive shown with where it is kept,
+  the card that shows and renames one, the card a drive is answered for on, and the taking back
+  of an answer. `kotton-desktop`: each drive shown with where it is kept,
   the pin settings and the collecting verb as a surface, one desktop among any.
 - `kotton-relay`, `kotton-storage` and `kotton-mailbox` when cut.
 - `design/processes.md` and `design/threat-model.md` here describe the system as it is and are
   corrected in the pull request that changes it.
 - RFC 0003, edited in place (no tag exists): `drive create` is told a place, `drive rename`,
-  `drive move --here`, that no pin setting is the software's, which drives every device sees,
+  `drive move --here`, that no pin setting is the software's, that a device's default answers
+  for no drive, which drives every device sees,
   and that a storage keeps the recovery copy until it is left. RFC 0007: no note is sent for a
   drive of a device's own, where a person's contacts are kept is named as open here, and a move
   of a drive does not move the recovery copy.

@@ -139,11 +139,13 @@ both, saying which before it is so, and saying where a host's invite says it ren
 asks nothing else). A folder inside a drive is kept where its drive is kept: a verb that would
 set it otherwise is refused and names the drive.
 
-**What this device holds.** `pin default whole|on-demand` (this device's answer for every drive
-it has not been told about; none is set until its person sets one, and without one the device
-asks when a drive first shows, RFC 0002) · `pin <drive>[:/<folder>] whole|on-demand|default`
-(the nearest setting wins, folder over drive over the device's default; `default` follows the
-one above) · `pin list` (what this device keeps, its default and its exceptions, and the notice
+**What this device holds.** `pin default whole|on-demand` (how this device holds a drive it has
+answered for whose own setting is `default`; none is set until its person sets one, and it
+answers for no drive: the device asks when a drive first shows, RFC 0002) · `pin
+<drive>[:/<folder>] whole|on-demand|default` (`whole` or `on-demand` for a drive is this
+device's answer for it; the nearest setting wins, folder over drive over the device's default;
+`default` follows the one above) · `pin list` (what this device keeps, its default and its
+exceptions, and the notice
 when no device pins a drive whole). Every device sees every drive a storage keeps and every
 device-only folder, and no drive of another device's own; a drive on this device alone is whole here and takes no pin; a setting
 that leaves no device keeping a drive whole says so and is taken; a full device short of room
