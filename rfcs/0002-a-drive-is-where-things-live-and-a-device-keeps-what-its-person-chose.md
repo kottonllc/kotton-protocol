@@ -268,19 +268,21 @@ wait ends in either answer, and no setting but the drive's own answers for it. T
 changed on that device at any time, either way: a drive kept whole that has grown is set to on
 demand, and the device lets go of what it need not hold; one on demand is set to whole, and the
 device fetches what it lacks. The answer is taken back on that device, on its person's word,
-at any time. The drive is then given to no app there. The device sends what it has not sent,
-withdraws its claim where it made one, and lets go of the person's things in the drive that the
-drive's keeper holds; what the keeper does not yet hold the device keeps until it does, however
-long that is. The drive is unanswered on that device again: listed, its index kept, its changes
-passed both ways, and the question stands. A device that keeps a drive does not take its answer
-back: that is a device of the person's on the computer whose storage keeps the drive, and the
-last device that keeps a device-only folder whole. A drive leaves its keeper by a move. A person
-may give a device a default, and none is set until they set it. It says how the device holds a
-drive it has answered for whose own setting is `default`, and it answers for no drive. The
-nearest setting wins, a folder's over its drive's over the device's default, and `default` at
-any level means follow the one above. The drive's keeper is not a device's setting: the storage
-holds the
-whole whatever each device was told, and which storage that is is changed at any time by a move.
+at any time, and is taken at once, whether or not the drive's keeper can be reached. The drive
+is then given to no app there, and the device withdraws its claim where it made one. It sends
+what it has not sent, and lets go of each of the person's things in the drive once the drive's
+keeper has answered that it holds it; what the keeper does not yet hold the device keeps until
+it does, however long that is, and tells its person so. The drive is unanswered on that device
+again: listed, its index kept, its changes passed both ways, and the question stands. Where a
+storage on a computer of the person's keeps a drive, a device of theirs on that computer does
+not take its answer back for it, and neither does the last device that keeps a device-only
+folder whole. A drive leaves its keeper by a move. A person may give a device a default, and
+none is set until they set it. It says how the device holds a drive it has answered for whose
+own setting is `default`, and it answers for no drive. `pin <drive> default` is refused where
+the device has no default, and names `pin default`. The nearest setting wins, a folder's over
+its drive's over the device's default, and `default` at any level means follow the one above.
+The drive's keeper is not a device's setting: the storage holds the whole whatever each device
+was told, and which storage that is is changed at any time by a move.
 A drive moved from a device to a storage is whole on that device still, and stays so until its
 person says otherwise. Whenever no device of the person's keeps a drive whole, the person is
 shown that, where they choose what each device keeps: that the only whole copy is at the storage
@@ -292,19 +294,18 @@ setting that keeps less. One verb collects: a person tells any device to keep a 
 it fetches what it lacks. A device's pin settings, its default and its exceptions, are its own:
 they are kept on that device, and nothing of them replicates. Which drives a device has answered
 for is its own in the same way, kept there by each drive's id and sent nowhere. What a device
-publishes is one
-claim for each drive it keeps whole, that this device keeps this drive whole: a sealed record in
-that drive, written by that device alone, withdrawn when the device stops keeping the drive
-whole, and counted for nothing once the device is removed. The telling, and which devices keep a
-drive whole, are read from the claims and nothing else, and the drive learns nothing from them.
-A device fetches a drive's index before it consults any claim or setting, so neither can
+publishes is one claim for each drive it keeps whole, that this device keeps this drive whole: a
+sealed record in that drive, written by that device alone, withdrawn when the device stops keeping
+the drive whole, and counted for nothing once the device is removed. The telling, and which devices
+keep a drive whole, are read from the claims and nothing else, and the drive learns nothing from
+them. A device fetches a drive's index before it consults any claim or setting, so neither can
 withhold the index. This is the shape a person knows from the switch other services give each
-device, keep on this device or online only; the telling is the one thing those lack, because
-here a whole copy can be on the person's own device, and they are shown when none is. Two more
-things help and are not exits: a drive may be exported whole, sealed, to another drive or a
-disk, which needs the landlord to be serving; and a person may have several drives, which are as
-full as something filled them. The first release has the asking, the telling and the collecting
-verb; the export is the drive's verbs' when `kotton-storage` is cut.
+device, keep on this device or online only; the telling is the one thing those lack, because here a
+whole copy can be on the person's own device, and they are shown when none is. Two more things help
+and are not exits: a drive may be exported whole, sealed, to another drive or a disk, which needs
+the landlord to be serving; and a person may have several drives, which are as full as something
+filled them. The first release has the asking, the telling and the collecting verb; the export is
+the drive's verbs' when `kotton-storage` is cut.
 
 **The types.** A claim is one record per device and drive, in that drive: the device, by the
 identifier of the key it presents, and the drive it is about, and nothing else; that it exists
@@ -404,10 +405,10 @@ drive a storage keeps and in the person's store on the device for a drive of the
   can check the copy it made by content id, which is the same in both drives.
 - Not built: a removal taken only where the content is still the one checked; a move of a drive to
   one device's own keeping; the asking when a drive first shows; that a drive a device has not
-  answered for is given to no app; the taking back of an answer; the reseal of one of two trees that
-  carry `first`; a device-only folder; and the transfer. The reference makes one drive a storage
-  keeps, `personal`, at the first storage enrolled, and a device paired later starts with that drive
-  on demand.
+  answered for is given to no app; the taking back of an answer, and a verb for it at a terminal,
+  which follows the first release (RFC 0003); the reseal of one of two trees that carry `first`; a
+  device-only folder; and the transfer. The reference makes one drive a storage keeps, `personal`,
+  at the first storage enrolled, and a device paired later starts with that drive on demand.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
   decided by its own RFC; nothing here forecloses them.
@@ -428,7 +429,8 @@ drive a storage keeps and in the person's store on the device for a drive of the
   received, the prompt asked, the bytes placed.
 - `kotton-cli`: the pin policy's verbs and its default as a setting, the collecting verb, the
   bare `sync`, the place `drive create` is told, `drive rename`, where each drive is kept as
-  `drive list` and `status` say it, and the transfer verb.
+  `drive list` and `status` say it, the transfer verb, and, after the first release, a verb that
+  takes a device's answer for a drive back.
 - `kotton-dist`: the nine lines' second-device line, and the guide's account of a first drive.
 - `kotton-protocol`: the handshake, the drive's verbs, the pin policy's types, and the
   transfer's offer, acceptance, refusal and stream, the record a claim is, the drive as a device
