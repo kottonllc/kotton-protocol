@@ -1850,8 +1850,11 @@ mailbox has it. A note is taken by the first device that carries, which may be t
 it, so a note is a prompt and not the record. The record is the storage's listing, and every
 device reads it, at each storage its person has enrolled, whenever it comes to stand
 inside an unlock and at each unlock. So a note that is missed is a delay and never a lost
-change. A storage tells nobody anything: it is asked, by a device that carries. A person who
-keeps storage and no mailbox is told of a change by nothing, and finds it by that reading. No
+change. A storage tells nobody anything they did not ask: it begins no connection, sends no
+frame that is not an answer, and answers the device that asked and nobody else. One answer it
+may give late, to a device that holds a channel open to it for that, below. A person who keeps
+storage and no mailbox, and whose device holds no such channel, is told of a change by nothing,
+and finds it by that reading. No
 note is sent for a drive of one device's own (RFC 0002). A device-only folder (RFC 0002), a
 drive several of a person's devices keep and no storage does, is told of as a drive a storage
 keeps is: the note
@@ -1891,9 +1894,12 @@ a relay to carry. Where a rule forbids it, the device's relay admitting no such 
 mailbox's relay carrying for nobody, the device asks on the clock, and `status` says so.
 
 The stand, the knock and the ask are the same whoever is unlocked and whether or not anyone is:
-one label for a stand, one key, the same frames. This is the one wake signal Kotton has. A
+one label for a stand, one key, the same frames. This is the one wake signal Kotton has: the
+one thing that reaches a device that did not ask. A
 device whose person is not unlocked is woken by it, a person who keeps something for another is
-told by it that they are asked, and there is no second. It rests on no platform's push service
+told by it that they are asked, and there is no second. A storage's late answer, below, is not
+one: it answers a request an unlocked device made, on a connection that device opened, passes
+through no relay and reaches no device that did not ask. It rests on no platform's push service
 and on no party this page does not already have. At once means within the transport's delay, for
 as long as the stand holds. Noticing that it no longer holds is the device's: its leg to its
 relay is a stream whose transport shows, with no frame of this protocol's, that it still stands,
@@ -1931,7 +1937,8 @@ set it. `status` says which a device does: told as things arrive, or asking ever
   a device stood then, by the answer to the knock and, of a device nobody has unlocked, by the
   ask that follows. It is shown when something arrives, which it held already, and, where
   something waits, the moment the person unlocks, by the carry. A storage's host is shown none
-  of these. A relay the device stands at, and the network the device is on, are shown one more
+  of these; what a channel a device holds open to it shows is said with that channel, below. A
+  relay the device stands at, and the network the device is on, are shown one more
   reservation for each of the device's people who keeps a mailbox; the relay is shown an open at
   it when something comes to wait, from its own side or from the relay the mailbox stands at.
   Where the mailbox's host and the relay's are two, the two hold one value in common for the
@@ -2011,11 +2018,13 @@ or a relay the device stands at changed. It takes what waited and hands the hour
 relays. To a storage: the person changed a drive kept there; a note from another of their
 devices says a drive changed there; or the device came to stand inside the unlock or the unlock
 opened, when it reads the listing, above. It moves the drive and reads the listing. Each is made
-at once. No carry is made otherwise. So what a mailbox is shown under a person's keys is the
+at once. No carry is made otherwise, but the one channel a device holds open to a storage to
+be told of a change, below. So what a mailbox is shown under a person's keys is the
 moment its tenant takes what waited, and nothing of an unlock in which nothing waited. A
 storage is shown when its tenant's bytes move, which a host that keeps bytes
 is shown already, and it is shown each unlock, by the listing read then: that is what it costs
-for a missed note to be a delay and no more. Three things a person begins are outside this:
+for a missed note to be a delay and no more. A storage a device holds a channel open to is
+shown more, below. Three things a person begins are outside this:
 enrolling a mailbox or a storage by its invite, the first knock and a recovery.
 
 - *Why.* A device that connected under a person's keys whenever that person unlocked would show
@@ -2028,6 +2037,78 @@ enrolling a mailbox or a storage by its invite, the first knock and a recovery.
   programs close together. Where two hosts run them, each holds the identity already, by the
   log, and the nearness adds nothing either did not hold.
 
+**A device holds one channel open to a storage it connects to itself, and the storage answers
+one request on it late.** A storage begins no connection and sends no frame that was not asked
+for, as RFC 0005 has it of every channel; this changes neither. It adds one request whose answer
+may wait. Where a device reaches a storage by a connection it opens itself, a host at home or a
+storage it is set to dial directly, below, it holds one channel to that storage for as long as
+its person is unlocked: a carry's channel, under that person's device key, at the door the
+storage holds for that device, opened when the unlock opens and closed when it ends. On it the
+device makes one request, to be told, which carries nothing but its kind, and makes no other
+while that one waits. The storage answers when something it keeps for that person changes after
+the request arrived: a carry changed a drive there, or its listing changed. The answer says one
+of two things, changed or not changed, and nothing else: no drive, no object and no count. On
+changed the device makes the request again and then passes with that storage as it does on a
+note, in that order, so nothing falls between. A device answered changed whose pass finds
+nothing changed waits before it asks again as it does when a channel closes. A request is not
+answered by a change its own device carried. So changed tells a device that another of its
+person's devices carried, which that person's devices may know.
+
+Nothing of this goes through a relay. A device makes the request on no circuit, a storage
+answers not known one that came by a circuit, and the note and the wake above stay the way a
+device that reaches its storage through a relay is told. A device whose person is not unlocked
+holds no such
+channel. Whether one ever may is not decided here, and no line of this page rests on its
+absence.
+
+A storage holds one waiting request on a channel and closes on a second. It answers a waiting
+request not changed when 240 seconds have passed, and the device asks again. The transport's
+keep-alive, 20 seconds in the reference, already shows each end that the path is gone, and the
+240 seconds are not for that: they are long beside the keep-alive so that the request is no
+poll, and they end so that a storage reads the device's standing again at each round and a
+device finds a storage that lost its request. A device not answered within 300 seconds closes
+the channel. A storage answers a waiting
+request only while the log it holds admits that device, and closes the channel when the log
+withdraws the device or the tenant is dropped. It holds as many waiting requests as its operator
+set, for one tenant and in all, and may close a channel that holds one at any time. A device
+whose channel closes, or will not open, tries again after 1 second, doubling to 300, and loses
+nothing but speed: every reading above is made as it was, so a telling missed is a delay and
+never a lost change. A storage that does not know the request answers not known (RFC 0005), and
+the device makes it of that storage no more until its person next unlocks. A device that does
+not know it never asks. It is a request added as VERSIONING.md has one added, and no version of
+the handshake or of any record moves.
+
+The setting is the person's, for each device: `device hold off`, or `device hold off <storage>`
+for one storage, and `device hold on`. It is on until they set it off, wherever the device
+already connects to that storage itself, and `status` says which storages a device holds a
+channel to. A device that holds none, and a storage that answers every such request not known,
+conform.
+
+- *Why.* A person who keeps a host at home and no mailbox was told of a change by nothing until
+  its device next read the listing, and a note needs a mailbox and a relay. With the channel a
+  change made on one
+  unlocked device shows on another in seconds, with no party added.
+- *Why it is not a second wake.* The storage still dials nothing, knocks nowhere and holds
+  nothing by which to reach a device. What it holds is a question, on a connection the asker
+  opened and can close, and it holds it for 240 seconds.
+- *What it shows.* A storage a device holds a channel to is shown that the device is connected
+  and its person unlocked from the second the unlock opens to the second it ends, the lock
+  itself among them, and the address the device connects from for all of that time. Without the
+  channel it is shown that an unlock opened, by the listing read then, never when it ended, and
+  an address at each carry. At a host the person keeps, the record is their own: they hold it,
+  and nobody else can be asked for it. At a host someone else keeps it is that keeper's, held
+  under who the tenant is, and it composes: kept, it is when a person sat at each device, for
+  how long and from where. Three things bound it. The host is one the person chose, can leave,
+  and that this device connected to itself already. It is shown no content, no name and nothing of
+  a change that it did not hold already. And the person can set the device to hold no channel
+  and lose only speed. The network the device is on, and the host's, are shown one connection
+  held for as long as the unlock lasts. It is conceded, in Consequences.
+- *Not built.* All of it. The reference's device holds no channel: inside an unlock it passes
+  with `kvaultd` every 300 seconds and hands and takes every 60, so its host hears from an
+  unlocked device about once a minute, and dials `kvaultd` directly with no setting. Its
+  `kvaultd` answers a request it does not know with an error of its own and not yet with not
+  known.
+
 **Two people who share a device, and one host of both their mailboxes.** Each person's stand is
 its own, under its own label, made from its own key, and each asks at its own door; no value is
 common to the two. Both ask each time the device comes to stand, so a host that keeps a mailbox
@@ -2035,7 +2116,8 @@ for each can tell, after the device has come on a few times, that they share a m
 needs no relay for it: it is so where the device stands at a relay someone else runs. Nothing a
 device does removes it. Where that host also runs the relay the device stands at, the two stands
 are at one address as well. A host that keeps only storage for the two is shown nothing by which
-to tell. It is conceded, in Consequences, in a row of its own. The way back is the two people's
+to tell, unless their devices connect to it themselves, when it is shown one address under both.
+It is conceded, in Consequences, in a row of its own. The way back is the two people's
 own: a mailbox each at a different host.
 
 **A mailbox and a storage are infrastructure and not devices, and neither delivers anything for
@@ -2076,7 +2158,8 @@ each be reached by either, where the method reaches them. What differs from one 
 another is the policy, and the policy is this page's until the person sets another: through a
 relay the device stands at. A device set to dial its mailbox directly makes its asks and its
 carries that way and waits at its relay all the same, as above; that mailbox is shown the
-device's address at each ask and each carry and not between.
+device's address at each ask and each carry and not between. A storage it holds a channel open
+to, above, is shown the address for as long as the channel is held.
 
 **A host a person keeps at home needs no relay, and being on its network admits nothing.** A
 mailbox or a storage on a machine of the person's own is reached, by a device on the network
@@ -2264,7 +2347,9 @@ their place there and nothing that was sent to them.
 Of any mailbox a person is told, at enrolling it, that its host is shown when each of their
 devices comes on and, within the hour, when it goes off, and when something arrives for them,
 and nothing of what it is or who sent it; of any storage, that its host is shown how much they
-keep, when it moves and when they unlock, and nothing of what it is; and where a storage's host
+keep, when it moves and when they unlock, and nothing of what it is; of a storage a device
+holds a channel open to, before the first is held, that its host is shown for how long they are
+unlocked on that device and its address for all of that time; and where a storage's host
 says that it rents its disks, that another party holds their sealed bytes too, that this is the
 host's word, and that nothing proves it either way. Where the two are with two hosts, that those
 hosts can tell they serve one person. `status` says, for each device, whether it is told as
@@ -2299,7 +2384,9 @@ What they can do is named with the command that does it. Asking no one: stand at
 other than the mailbox's operator runs, and remove this one; run a relay and stand at it; put a
 network of their own choosing beneath, which changes the address that operator is handed and
 nothing else; set a device to ask on the clock, `device ask on`, so that it stands under no wake
-label and a host is shown a moment in each five minutes; or move the mailbox alone to another
+label and a host is shown a moment in each five minutes; set a device to hold no channel to a
+storage, `device hold off`, so that its host is shown when an unlock opens and not how long it
+lasts; or move the mailbox alone to another
 host or to a machine of their own, which needs nothing from the host they leave, and is done
 when the hours already handed it have passed, at most a week, as above. Asking another: move a
 drive to a storage at another host, which holds only where another host is open to them, and
@@ -2321,7 +2408,7 @@ surface: does what is held there compose into a record, and whose would it be?
 | A contact's relay; each relay a contact stands at | the address of each relay that carried for the sender, which is every relay the sender stands at, within one hour's labels; the two labels for their hour, when and how much; the address the door's holder connects from | those relays' addresses, and that they are one set: they arrive together, within one hour's labels | the sender's set of relays, seen together each hour. Where every relay in it carries many, a crowd; where any one of them carries that person alone, or no one else stands at the same set, that person, the same at every relay their contacts stand at. Nothing of where a device is |
 | A contact's mailbox | at a door it holds, the key made for that door and hour, and sealed bytes | the sealed bytes, until a device of its tenant's takes them | nothing; it is handed no address of the sender or of any relay of the sender's, and nothing it holds for the sender, where the sender is its tenant too, equals or makes what it holds for the contact, until a message passes |
 | The person's own mailbox | who, by the log; a key to ask for each device of each tenant; for each hour a set of doors at the ladder's count; an ask from each device of a tenant's each time it comes to stand and once an hour while it stands, and in it the value its label is made from; each carry, and how much; at which door of which hour something arrived, when and how much; when it knocks, whether a device stood; where it stands at a relay its tenant does not, the line of each relay the tenant's device stands at and the key that opens there | the log; when each device asked; when something arrived and when it was taken; the tenant's relays, where handed | no address: it is handed no device's. Not how many people its tenant knows, not one contact from hour to hour, nothing of an unlock in which nothing was carried, and nothing of a drive or of where one is kept. When each device came on and, within the hour, when it went off (the row for a host). Which relay its tenant stands at, where the two hosts differ. Where two tenants share a device, that they do (concession 9) |
-| The person's own storage | who, by the log; a door for each device of each tenant; each carry, and how much; how many trees it keeps and the size of each; a listing read at each unlock of a tenant's and each time a device comes to stand inside one | the log; the sealed trees; when its tenant's bytes moved and when they unlocked | no address, and no relay of its tenant's. Nothing of what arrives for them, of when a device is on, of their contacts or of where their mailbox is. How much they keep, when it moves and when they unlock (the row for a host). Where its host rents its disks, the party it rents from holds the sealed trees and when they moved, and not whose they are |
+| The person's own storage | who, by the log; a door for each device of each tenant; each carry, and how much; how many trees it keeps and the size of each; a listing read at each unlock of a tenant's and each time a device comes to stand inside one; from a device that holds a channel open to it, which is one that connects to it itself, that the device is connected for as long as its person is unlocked, and its address for that time | the log; the sealed trees; when its tenant's bytes moved and when they unlocked; where a channel is held, when each unlock on that device began and ended, to the second, and the address | no address, and no relay of its tenant's, but from a device that connects to it itself. Nothing of what arrives for them, of when a device is on, of their contacts or of where their mailbox is. How much they keep, when it moves and when they unlock (the row for a host); where a channel is held, when they sat at that device, for how long and from where, which is the person's own at a host they keep and that keeper's at one they do not (concession 11). Where its host rents its disks, the party it rents from holds the sealed trees and when they moved, and not whose they are |
 | The relay a mailbox or a storage stands at | every byte to and from it, by label and hour; the address of each relay that carries to it | those relays' addresses; that program's endpoint | a node of a mailbox's or a storage's shape beside the relays that reach it; its key, where the relay holds its line; not a person, unless one landlord runs that program too |
 | One who holds the line of a mailbox or a storage and stands at the relay it stands at | when a first knock is made there | that program's key | that mailbox or storage; no person and no address |
 | One landlord running a relay a person stands at and their mailbox | the second row and the person's own mailbox's, joined by the label the device waits under to be woken, for as long as that stand lasts, and at each ask and each carry by the door the mailbox stands under and the value of the circuit; no other value the mailbox holds is among what the relay is shown. Where it keeps their storage too, that row beside these, by who the tenant is | the identity, the address the device connects from, and the relays it reaches | who the person is beside the address their device connects from, which relays they reach and are reached from, and when (concession 8) |
@@ -2423,7 +2510,7 @@ answer this page gives is a relay a few people share, run by one of them.
   party they chose and leave asking no one. What a person's own relays are handed then turns on
   that person's choices. What is handed about a relay they stand at, its address, goes to the
   relays their contacts chose.
-- **Ten concessions, each with its way back, on the concessions page in this pull request.** (1)
+- **Eleven concessions, each with its way back, on the concessions page in this pull request.** (1)
   A relay a person rents and stands at is handed which relays that person's device reaches, with
   times and sizes, beside the address the device connects from: no content and no identity. What
   lasts of it is the device's address and the far relays' addresses and keys. If its operator
@@ -2490,7 +2577,8 @@ answer this page gives is a relay a few people share, run by one of them.
   another host is open to the person. This protocol builds no hop of its own. (9) A host that
   holds a mailbox for each of two people of one device can tell that they share it, whoever runs
   their relay: both ask each time the device comes to stand, and each hour after. Nothing a
-  device does removes it. A host that keeps only their storage cannot tell. The way back is a
+  device does removes it. A host that keeps only their storage cannot tell, unless their devices
+  connect to it themselves, when it is shown one address under both. The way back is a
   mailbox each at a different host, and Kotton cannot tell two hosts that are one. (10) A device
   keeps, for each person and their mailbox, a key that reads with no unlock, and stands under a
   label made from it, for one stand, whoever is unlocked. Whoever reads the device's store is
@@ -2498,9 +2586,19 @@ answer this page gives is a relay a few people share, run by one of them.
   of the device has and which relays the device stands at, and not where a drive is kept; they
   take nothing, open nothing and sign nothing. The seam is a key that is made again at each
   carry, and a mailbox that tells its tenant how often their key asked; neither is designed.
+  (11) A storage a device holds a channel open to can tell when that device is unlocked and
+  connected, to the second, the moment it locks among them, and is shown its address for all of
+  that time; with no channel a storage is shown that an unlock opened and not how long it
+  lasted. At a host the person keeps the record is theirs. At a host someone else keeps it is
+  that keeper's, and it composes over time into when a person sat at each device, for how long
+  and from where. It is held only by a device already set to connect to that storage itself, so
+  only at a host the person chose to show an address to; the host is shown no content and no
+  name; and `device hold off` ends it and costs only speed. The seam is to be told through a
+  relay and a mailbox, by the wake, which shows a storage none of it.
   With these, the page's row for a host says what each host is shown: a mailbox's, each ask of
   each device, when something arrives and when it is taken; a storage's, how much is kept, when
-  a tenant's bytes move and when they unlock; and whoever a storage's host rents its disks from,
+  a tenant's bytes move and when they unlock, and (11); and
+  whoever a storage's host rents its disks from,
   the sealed bytes and when they move, with nothing that says whose. The page's last row says
   what holds of every host: it may keep what it is shown. Knocks that cover a knock, which would
   keep an arrival from a relay another runs and from the network, are left out, and stay
@@ -2553,7 +2651,8 @@ answer this page gives is a relay a few people share, run by one of them.
   instead is the adapter's RFC's to say.
 - **RFC 0003 is amended in this pull request:** `host relay add|remove` in place of `set|clear`,
   with its row in the table of renamed verbs, `contact pair` and `contact join`, `device
-  direct`, `device ask`, `identity mailbox`, `host mailbox` and `host storage` in place of `host
+  direct`, `device ask`, `device hold`, `identity mailbox`, `host mailbox`
+  and `host storage` in place of `host
   vault`, what `host mint` prints, what `host relay invite` hands, `status`, the test of the
   release, in which each person stays at their own relay, and the tag's conditions, which gain
   this page. RFC 0005's sentences on the path, RFC 0002's on which transport reaches a drive and
@@ -2798,6 +2897,7 @@ reached when this page was written, the entry says so and asserts nothing.
   something waits and whether the values held were those handed, each way, at its one length;
   the byte by which a line says that it is a mailbox's or a storage's, and a host's one line
   that holds three; the bit by which an invite and a listing say that a host rents its disks;
+  the request to be told and its two answers, changed and not changed;
   and a person's own door for an hour, its label and the key it admits. Owed, in a change of its
   own: the threat model's passage on an unlocked device says what such a device can ask of a
   storage at each count, and what ends it. In this pull request: the threat model's rows for a
@@ -2856,7 +2956,11 @@ reached when this page was written, the entry says so and asserts nothing.
   other is; a key to ask for each person and mailbox, kept in the device's own store, and a
   storage's line read only inside an unlock; a drive's change told by a note at the person's own
   door, tried again until the mailbox has it, and the listing read at each storage at each
-  coming to stand inside an unlock and at each unlock; what a host says of its disks told at
+  coming to stand inside an unlock and at each unlock; one channel held open, inside an unlock,
+  to a storage the device connects to itself, the request to be told made on it and made again
+  at each answer, a pass on changed, the channel closed at lock, and the setting that holds
+  none; a storage that answers that request late, within 240 seconds, to the tenant's own
+  admitted devices and within the counts its operator set; what a host says of its disks told at
   `drive enrol` and in `status`; the warning before the last drive leaves a storage, and the
   refusal to leave one that holds the only whole copy of a drive, with its override; the relays
   a device stands at handed to a mailbox that stands elsewhere; nothing unsent handed to a
@@ -2924,7 +3028,8 @@ reached when this page was written, the entry says so and asserts nothing.
   person's mailbox and which keeps each drive, that one operator runs any of them and the relay
   this device stands at where the lines show it, what waits to be sent as waiting on this
   person's devices, and whether each device is told as things arrive or asks on the clock, with
-  `device ask` for it; `identity mailbox`, `host mailbox` and `host storage`; `drive enrol`,
+  `device ask` for it, and which storages it holds a channel open to, with `device hold` for it;
+  `identity mailbox`, `host mailbox` and `host storage`; `drive enrol`,
   `host relay add` and the acceptance of an invite to stand say the same before it is so; `host
   relay rule|invite|forget` and `host enrol` say each answer to an operator by name, not
   admitted with both things it may mean.

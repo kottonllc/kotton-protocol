@@ -1194,7 +1194,10 @@ they are; requests begin after them. Only the initiator makes requests, and the 
 answers: a side that has something to ask of the one that opened a channel opens a channel of
 its own. That is so in every channel: in none does a side send a frame that was not asked for. A
 mailbox that has something to tell a device sends it no frame: it knocks at the device's relay
-(RFC 0007), and the device opens a channel. A request made in a channel admitted under a key to
+(RFC 0007), and the device opens a channel. An answer may wait: a storage holds one request, to
+be told of a change, for at most 240 seconds before it answers (RFC 0007), and what it then
+sends is the answer to that request and nothing else. A request made in a
+channel admitted under a key to
 ask is answered not known. The rule is so at a contact's door, which is the pair's channel, at a
 drive, at a mailbox, and between a person's own devices alike. A request begins with its kind,
 two bytes, and then its length, four bytes, the number of bytes that follow; each is written

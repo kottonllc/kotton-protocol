@@ -114,7 +114,12 @@ at, RFC 0007; the person is told before it is set that each machine it then reac
 device's address, and it is said back at every `status`) · `ask off|on [<mailbox>]` (whether
 this device asks its person's mailbox every five minutes whether something waits, in place of
 waiting at its relay to be woken; off until told, since a device that is on is told as things
-arrive, RFC 0007; said back at every `status`) · `reset` (start this device fresh).
+arrive, RFC 0007; said back at every `status`) · `hold on|off [<storage>]` (whether this device
+keeps one connection open, while its person is unlocked, to a storage it connects to itself, to
+be told when something kept there changes; on until told, and only where the device already
+connects to that storage itself; off, the device finds a change at its next reading and its
+host is not shown how long an unlock lasts, RFC 0007; said back at every `status`) · `reset`
+(start this device fresh).
 
 **Drives.** `drive create <name> --on <storage> | --here | --device-only` (it is told where the
 drive is kept, at a storage, on this device alone or on this person's devices and at no storage,

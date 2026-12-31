@@ -120,7 +120,9 @@ authority for which drives that storage keeps, and a device reads it after every
 storage and whenever it is asked for its drives, so a drive made, renamed or moved on one device is
 known to the others at their next pass. A device passes with a storage when its person changes a
 drive there, and when another of their devices leaves it a note that one changed, which waits at the
-person's mailbox as anything sent to them does (RFC 0007); a storage tells nobody. Two finished
+person's mailbox as anything sent to them does (RFC 0007); a storage tells nobody that did not
+ask, and a device that holds a channel open to one passes when it answers that something
+changed (RFC 0007). Two finished
 copies that share an id are one drive kept twice, as a move leaves it for a moment; two that do not
 are two drives. No id is constant and no drive is the first. The id `first` is minted by no device,
 and a sealed name that carries it names a drive like any other, under the name sealed with it. What
