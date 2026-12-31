@@ -39,7 +39,11 @@ a relay its tenant does not, it is handed which relay its tenant stands at. A st
 nowhere, dials nothing and is handed no relay. A person's keys are used toward either only when
 something is carried, so a mailbox learns the moment its tenant takes what waited and nothing
 of an unlock in which nothing waited. A storage learns when its tenant's bytes
-move and when its tenant unlocks, since each device reads its listing then. Where a storage's
+move and when its tenant unlocks, since each device reads its listing then. From a device that
+holds a channel open to it to be told of a change, which only a device that connects to it
+itself does, it learns more: that the device is connected and unlocked, to the second, until
+the moment it locks, and its address for all of that time. It answers on that channel what it
+was asked and tells nobody else. Where a storage's
 landlord rents its disks, the party it rents from holds the sealed trees and learns how much
 there is and when it moves, and nothing that says whose; it can be asked for them without the
 landlord hearing of it, and a tenant is told what the landlord says of it. Both admit by the
