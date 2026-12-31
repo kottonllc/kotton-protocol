@@ -139,12 +139,16 @@ both, saying which before it is so, and saying where a host's invite says it ren
 asks nothing else). A folder inside a drive is kept where its drive is kept: a verb that would
 set it otherwise is refused and names the drive.
 
-**What this device holds.** `pin default whole|on-demand` (this device's answer for every drive
-it has not been told about; none is set until its person sets one, and without one the device
-asks when a drive first shows, RFC 0002) · `pin <drive>[:/<folder>] whole|on-demand|default`
-(the nearest setting wins, folder over drive over the device's default; `default` follows the
-one above) · `pin list` (what this device keeps, its default and its exceptions, and the notice
-when no device pins a drive whole). Every device sees every drive a storage keeps and every
+**What this device holds.** `pin default whole|on-demand` (how this device holds a drive it has
+answered for whose own setting is `default`; none is set until its person sets one, and it
+answers for no drive: the device asks when a drive first shows, RFC 0002) · `pin
+<drive>[:/<folder>] whole|on-demand|default` (`whole` or `on-demand` for a drive is this
+device's answer for it; the nearest setting wins, folder over drive over the device's default;
+`default` follows the one above; `pin <drive> default` is refused where the device has no
+default, and names `pin default`) · a verb that takes this device's answer for a drive back
+(follows the first release; RFC 0002 says what it does, and its name is not given here) · `pin
+list` (what this device keeps, its default and its exceptions, and the notice when no device
+pins a drive whole). Every device sees every drive a storage keeps and every
 device-only folder, and no drive of another device's own; a drive on this device alone is whole here and takes no pin; a setting
 that leaves no device keeping a drive whole says so and is taken; a full device short of room
 says so and names the setting. `pin <drive> whole` is "collect all my things". `sync` syncs this
@@ -298,8 +302,10 @@ what the platform is from the command line.
 
 What follows the first release is decided here and is not required for its tag: `identity
 session list|end`; `send` and `device receive`; `search`; `versions` and `restore`; an `.ics`
-calendar through `record import`; and `doctor` with `doctor logs`. Each keeps the name and the
-meaning this RFC gives it, and each line of the Decision that names one says so where it stands.
+calendar through `record import`; `doctor` with `doctor logs`; and a verb that takes a device's
+answer for a drive back, which is given its name when it is built. Each other keeps the name and
+the meaning this RFC gives it, and each line of the Decision that names one says so where it
+stands.
 
 ## Consequences
 
