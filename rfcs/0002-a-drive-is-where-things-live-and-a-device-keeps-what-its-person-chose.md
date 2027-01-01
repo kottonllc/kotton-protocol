@@ -166,13 +166,14 @@ copies byte for byte as one of the two held it. The device holds no words: it co
 bytes and opens nothing. The move is refused, with nothing of the drive moved and nothing
 retired, where the two logs are not one the beginning of the other, where the new storage holds
 a log longer than both, where the only copy for a set of words is one the device cannot check,
-and where the new storage does not serve back what it was handed; the person is told that the
-drive is kept where it was. A move cut off and run again makes the same check before the storage
-left lets go. So the storage left retires nothing until the new one serves every sealed copy
-that the device held or checked. A copy made before this carries no signature, and the device
-that made it and holds the identity signs it when it next hands its copies to a storage. The
-storage left is not left by the move: it keeps the log and its copies, above, until its person
-leaves it.
+where a copy filed under no words is one it cannot check and the device holds no copy of its
+own, and where the new storage does not serve back what it was handed; the person is told that
+the drive is kept where it was. A move cut off and run again makes the same check before the
+storage left lets go. So the storage left retires nothing until the new one serves every sealed
+copy that the device held or checked. A copy made before this carries no signature, and the
+device that made it and holds the identity signs it when it next hands its copies to a storage.
+One a device took from a storage with no signature it hands on as it came. The storage left is
+not left by the move: it keeps the log and its copies, above, until its person leaves it.
 A move from a storage to one device's own keeping leaves every other
 device what it holds, changes it had not sent included: each shows the drive as kept nowhere it
 reaches, and lets go of what it holds only on its person's word. The move says before it runs that
