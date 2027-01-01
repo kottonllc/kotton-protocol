@@ -152,13 +152,14 @@ the new one holds all of it: a tree at a storage is retired then, and a device t
 may then be set to on demand.
 A move from one storage to another carries what recovery needs before it carries the drive.
 Before anything of the drive is copied, the device hands the new storage the identity's log and
-the sealed copy recovery needs: the copy it holds, or where it holds none, the one the storage
-left serves it, sealed as it is. It then reads both back from the new storage and goes on only
-where they come back the same, byte for byte. Where they do not, nothing of the drive is moved,
-nothing is retired, and the person is told that the drive is kept where it was. So through every
-step of such a move at least one storage holds the whole of the drive and a copy that words made
-before the move open. The storage left is not left by the move: it keeps the log and the copy,
-above, and its person's host records (RFC 0007), until its person leaves it.
+every sealed copy recovery needs: the copies it holds, or where it holds none, those the storage
+left serves it, each sealed as it is. It then reads them back from the new storage and goes on
+only where the log and every copy come back the same, byte for byte. Where they do not, nothing
+of the drive is moved, nothing is retired, and the person is told that the drive is kept where
+it was. So through every step of such a move at least one storage holds the whole of the drive
+and a copy that words made before the move open. The storage left is not left by the move: it
+keeps the log and its copies, above, and its person's host records (RFC 0007), until its person
+leaves it.
 A move from a storage to one device's own keeping leaves every other
 device what it holds, changes it had not sent included: each shows the drive as kept nowhere it
 reaches, and lets go of what it holds only on its person's word. The move says before it runs that
@@ -411,7 +412,7 @@ drive a storage keeps and in the person's store on the device for a drive of the
   messaging is built on this model.
 - Left open: whether every device of a person's holds the sealed copy recovery needs. In the
   reference the device the words were made on holds one and a device that joined holds none, so
-  a move run from a device that joined carries the copy the storage left serves.
+  a move run from a device that joined carries the copies the storage left serves.
 - Left open, for the move of a device's own drive to a storage: whether the drive keeps there
   the keys made from its id, or is sealed again under the person's as it goes. Where it keeps
   them, every device that opens it makes them from the id, so the id goes with the drive sealed

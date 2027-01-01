@@ -72,9 +72,9 @@ phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · 
 `mailbox [--to <mailbox>]` (where what is sent to this person waits while their devices sleep,
 and moving it to another, which needs nothing from the host that is left and says until when
 that host can still answer for this person; RFC 0007) · `recovery` (show the recovery phrase, 24
-words, and ask for the words typed back; with the words it prints the identity's name and
-nothing else, and no storage's line, so what a person writes down is written once and no change
-of storage changes it; where no storage keeps the recovery copy, which may be one kept for that
+words, and ask for the words typed back; with the words it prints nothing else to write down,
+and no storage's line, so what a person writes down is written once and no change of storage
+changes it; where no storage keeps the recovery copy, which may be one kept for that
 copy alone, it says that the words then recover nothing of the person's things and still count
 as a signer once saved; a storage's line is kept apart from the words, in a host file, RFC
 0007; until they are and

@@ -1453,16 +1453,17 @@ left behind by it.
   who the tenant is: the sum of the concessions page's rows for a host and for one operator, and
   nothing those rows do not say. Most people will rent all three from one host, so nothing below
   rests on the three being run apart, and the person is told, below.
-- *Leaving.* A storage is left by a move, which needs the first host to serve while it runs; the
-  tree left behind is removed by that storage as any removal a tenant asks is, by the rule
-  below. A mailbox is left without its help, and not at once. Nothing is needed from it: what it
-  held is still in its senders' outboxes, since a delivery leaves an outbox only when a device
-  of the recipient's acknowledges it, and a sender's device tries again what was carried and not
-  acknowledged. What it costs is time: for the hours already handed, at most a week, the host
-  that is left can still answer at the person's doors, is shown what arrives there and whatever
-  else a mailbox's host is shown, since each device still asks it, and may hold what arrives, so
-  what is sent while every device of the person's is off can wait with its sender until one is
-  on. The person is told so at the move, with the hour it ends, and `status` says it until then.
+- *Leaving.* A drive leaves a storage by a move, which needs the first host to serve while it
+  runs; the tree left behind is removed by that storage as any removal a tenant asks is, by the
+  rule below. The storage itself is left by its person's word, afterwards (RFC 0002). A mailbox
+  is left without its help, and not at once. Nothing is needed from it: what it held is still in
+  its senders' outboxes, since a delivery leaves an outbox only when a device of the recipient's
+  acknowledges it, and a sender's device tries again what was carried and not acknowledged. What
+  it costs is time: for the hours already handed, at most a week, the host that is left can
+  still answer at the person's doors, is shown what arrives there and whatever else a mailbox's
+  host is shown, since each device still asks it, and may hold what arrives, so what is sent
+  while every device of the person's is off can wait with its sender until one is on. The person
+  is told so at the move, with the hour it ends, and `status` says it until then.
 - *Not built.* The two roles. The reference has one program, `kvaultd`, that plays both under
   one key and one line.
 
@@ -1489,9 +1490,10 @@ another address.
 A device takes a record whose signature it takes by RFC 0005's rule under its own person's log:
 so one signed under another log, by a key the log does not admit, or made under a root the
 device's copy of the log has seen replaced, a withdrawn device's among them, is not taken. Of
-the records it has taken for one key it holds one, the one with the highest number, and where
+the records it has taken for one key it holds one: the one made under the later set, as a reach
+note's set is read, above; of two made under one set the one with the higher number; and where
 the numbers are equal, the one whose signed message has the lower SHA-256, as bytes; a record
-with a lower number than the one held changes nothing. A record whose line is no line is refused
+that does not stand over the one held changes nothing. A record whose line is no line is refused
 whole. Taking a record does one of two things. Where the device holds no storage under that key,
 it adds the storage, as one that another of its person's devices enrolled: it holds the key and
 the line, the storage admits it by the log (RFC 0005), and no code is carried and nothing is
@@ -1500,8 +1502,9 @@ place of the one it held and dials the storage there. It does nothing else. A re
 drive, removes no storage and changes no setting: a storage added by one is reached through the
 relay the device stands at until its person sets that device otherwise, above. A record a device
 took stays taken. When an event gives the log another signers' root, a device that still stands
-writes each record it holds again, under that root and with its number raised, so that a device
-which first reads one afterwards can take it.
+writes again, under that root and with its number as it was, each record it holds that it signed
+itself or took from a device that still stands, so that a device which first reads one
+afterwards can take it. A record whose signer that event withdrew is written again by no device.
 
 A record is kept in three places. It is kept with what is the system's own, sealed under the
 person's key, where every device of theirs reads it (RFC 0002). It is kept at every storage the
@@ -1537,7 +1540,11 @@ mailbox is handed no set and no record.
   that the set is one sealed thing and not a record each.
 - *What is left out.* Whether a machine that recovers takes a record made under a root its own
   rotation replaced. By RFC 0005's rule it does not, and it then learns a storage it holds no
-  line for from another of its person's devices or from a line its person gives.
+  line for from another of its person's devices or from a line its person gives. Left open with
+  it, and no rule: whether, after a recovery, which sets the devices anew, a recovered machine
+  may show the lines of a set it opened and take one on its person's word. And what becomes of a
+  record when its person leaves the storage it names: until that is said, a device may take a
+  record for a storage left elsewhere.
 - *Not built.* All of it. In the reference a device learns a storage that another enrolled from
   a record of the person's own that is not signed and holds no address, is handed addresses at
   its join alone, and takes a new address for a storage it holds, by its key, only from the
