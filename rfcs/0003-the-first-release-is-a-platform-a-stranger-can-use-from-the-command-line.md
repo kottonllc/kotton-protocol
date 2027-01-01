@@ -72,11 +72,10 @@ phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · 
 `mailbox [--to <mailbox>]` (where what is sent to this person waits while their devices sleep,
 and moving it to another, which needs nothing from the host that is left and says until when
 that host can still answer for this person; RFC 0007) · `recovery` (show the recovery phrase, 24
-words, and ask for the words typed back; with the words it prints the line of each storage that
-keeps the recovery copy, which may be one kept for that copy alone, and where none keeps it, no
-line, saying that the words then recover nothing of the person's things and still count as a
-signer once saved; when a storage that keeps the copy is left, the
-person is told that the line beside their words is no longer the one to keep; until they are and
+words, and ask for the words typed back; with the words it prints the name they were made for and no
+storage's line, since where a storage is reached is kept in a host file, `host file` below, and not
+with the words; where no storage keeps the recovery copy it says that a new device then has nowhere
+to recover from, and the words still count as a signer once saved; until they are and
 they match, the device keeps the words sealed and says the phrase is not yet saved, which is the
 weaker state, and from then it keeps none and never shows them again; or discard them unseen,
 for good; typing them back writes a recovery rotation, after which a change to the identity
@@ -93,7 +92,7 @@ but for one committed before the phrase it is from, which still stands against i
 holder's hands, RFC 0005) · `recover` (take an identity back on a new machine, from the words;
 the machine asks the network it is on for the person's host only where its person says that
 network is their home, and otherwise, or where no host answers, dials the line its person
-gives, RFC 0007) · `session
+gives, typed or read from a host file, RFC 0007) · `session
 list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
 release) · `rm` · `whoami`. `id` is the short form.
 
@@ -219,7 +218,20 @@ storage's, or a host's one line for all it runs; no digits, since it is their ow
 (sets up a host on this machine and prints its line; said again, it prints the same line and
 makes nothing; RFC 0007) · `host home` (asks whether the network this machine is on is its person's
 home network: a yes keeps its mark in place of any kept, a no drops the mark kept where it is this
-network's, and no answer changes nothing; RFC 0007) · `host list` · `host health` · `host relay
+network's, and no answer changes nothing; RFC 0007) · `host file [<host>]` (writes a host file into
+the folder it is run in: the key of a host of this person's and the first address this device holds
+for it, and nothing else, so it names no person, drive or device, and being handed one admits nobody
+to anything; with no host named it is the host this person's drives are on, and where this device
+holds no address for the host it writes nothing) · `host open <file>` (takes a host file, or its
+line typed, and no invite; for a host this device already holds as its person's it dials the host at
+the address in the file, keeps that address only once the host has answered there under its key and
+admitted this device, and then starts a pass; where the host does not answer, or answers and does
+not take this device, it says which and changes nothing; for any other key it dials nothing and adds
+nothing, so a device that holds no row for a host, as one that made no pass between the host's
+enrolment and a drive's move to it, adds the host by pairing again with a device that has it; the
+dial is a connection this device opens itself with no setting, which stands under RFC 0007's *Not
+built* note that the reference dials a storage directly with no setting, and goes by `device direct`
+when that is built) · `host list` · `host health` · `host relay
 add|remove|status` (the relays this person added, any number and one being enough; a device stands
 at each, RFC 0007; `status` lists them, each with its addresses, of which a person says one beside a
 contact's code, and what is held there) · `host relay rule|invite|forget`, `host mailbox
