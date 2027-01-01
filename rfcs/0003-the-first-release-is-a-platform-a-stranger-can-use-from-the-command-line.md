@@ -74,8 +74,8 @@ and moving it to another, which needs nothing from the host that is left and say
 that host can still answer for this person; RFC 0007) · `recovery` (show the recovery phrase, 24
 words, and ask for the words typed back; with the words it prints the name they were made for and no
 storage's line, since where a storage is reached is kept in a host file, `host file` below, and not
-with the words; where no storage keeps the recovery copy it says that the words then recover nothing
-of the person's things and still count as a signer once saved; until they are and
+with the words; where no storage keeps the recovery copy it says that a new device then has nowhere
+to recover from, and the words still count as a signer once saved; until they are and
 they match, the device keeps the words sealed and says the phrase is not yet saved, which is the
 weaker state, and from then it keeps none and never shows them again; or discard them unseen,
 for good; typing them back writes a recovery rotation, after which a change to the identity
