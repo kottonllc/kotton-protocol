@@ -2300,8 +2300,8 @@ host serves only as RFC 0005 has it: the sealed copy its phrase opens,
 under a log that commits the phrase's authority. Where one host's copy opens, that host is the
 one it keeps, by the key and the address the answer gave, as it would keep a line; its own
 device's key is first shown there, with its rotation. Where the copies of more than one open,
-or the ask made its claim to all 16, its person is asked which host to keep, and none is kept
-unasked. A host whose answer serves
+or one opens and the ask made its claim to all 16, its person is asked which host to keep, and
+none is kept unasked. A host whose answer serves
 nothing the phrase opens is dropped, and nothing of it is kept. The find shows a host no further
 than a line does: the words decide what is taken, and any host that serves what they open is a
 host that keeps that person's copy.
