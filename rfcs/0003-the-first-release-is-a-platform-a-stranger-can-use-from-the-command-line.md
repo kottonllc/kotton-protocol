@@ -126,7 +126,10 @@ drive is kept, at a storage, on this device alone or on this person's devices an
 and is refused without; RFC 0002) · `rename <drive> <name>` · `list` (where each is kept, at
 which storage, on this device alone, which it says is one copy, or on which of this person's
 devices, its size, which devices pin it whole) · `show` · `move <drive> --to <storage>` (under
-the same key; every device follows; the tree at the storage left is removed there by the rule
+the same key; from one storage to another the log and every sealed recovery copy go first and
+are read back, and the storage left keeps its own, so nothing kept beside the recovery words
+changes, RFC 0002; every device follows; the tree at the storage left is removed there by the
+rule
 RFC 0007 gives a storage, which at counts of two asks a second device or the phrase and at
 counts of one holds it for 72 hours more) · `move <drive> --here` (to this device's own keeping,
 from a device that holds the whole of it; no other device sees it afterwards) · `move <drive>

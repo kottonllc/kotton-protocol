@@ -1449,16 +1449,17 @@ left behind by it.
   who the tenant is: the sum of the concessions page's rows for a host and for one operator, and
   nothing those rows do not say. Most people will rent all three from one host, so nothing below
   rests on the three being run apart, and the person is told, below.
-- *Leaving.* A storage is left by a move, which needs the first host to serve while it runs; the
-  tree left behind is removed by that storage as any removal a tenant asks is, by the rule
-  below. A mailbox is left without its help, and not at once. Nothing is needed from it: what it
-  held is still in its senders' outboxes, since a delivery leaves an outbox only when a device
-  of the recipient's acknowledges it, and a sender's device tries again what was carried and not
-  acknowledged. What it costs is time: for the hours already handed, at most a week, the host
-  that is left can still answer at the person's doors, is shown what arrives there and whatever
-  else a mailbox's host is shown, since each device still asks it, and may hold what arrives, so
-  what is sent while every device of the person's is off can wait with its sender until one is
-  on. The person is told so at the move, with the hour it ends, and `status` says it until then.
+- *Leaving.* A drive leaves a storage by a move, which needs the first host to serve while it
+  runs; the tree left behind is removed by that storage as any removal a tenant asks is, by the
+  rule below. The storage itself is left by its person's word, afterwards (RFC 0002). A mailbox
+  is left without its help, and not at once. Nothing is needed from it: what it held is still in
+  its senders' outboxes, since a delivery leaves an outbox only when a device of the recipient's
+  acknowledges it, and a sender's device tries again what was carried and not acknowledged. What
+  it costs is time: for the hours already handed, at most a week, the host that is left can
+  still answer at the person's doors, is shown what arrives there and whatever else a mailbox's
+  host is shown, since each device still asks it, and may hold what arrives, so what is sent
+  while every device of the person's is off can wait with its sender until one is on. The person
+  is told so at the move, with the hour it ends, and `status` says it until then.
 - *Not built.* The two roles. The reference has one program, `kvaultd`, that plays both under
   one key and one line.
 
