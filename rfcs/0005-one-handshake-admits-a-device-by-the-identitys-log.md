@@ -1586,10 +1586,11 @@ made there by a device that holds the withdrawal.
   (RFC 0010), and is checked on that device and nowhere else. The key it is checked by is the
   one the device's own daemon reads, not yet one shown under a signers' root, and the event its
   message names is of the log in the form held today. Everything else a device signs for its
-  person outside the log is still signed under the identity's key. A sealed copy still lists an
-  entry it calls the identity key, above: the copy written once this is built lists none, and
-  lists the seed of the receiving and sending keys, sealed as the device key is, which no copy
-  holds today (RFC 0007).
+  person outside the log is still signed under the identity's key, and the sealed recovery copy
+  is among it: the device that makes a copy signs it there, under `kotton-recovery-copy-v1` (RFC
+  0010). A sealed copy still lists an entry it calls the identity key, above: the copy written
+  once this is built lists none, and lists the seed of the receiving and sending keys, sealed as
+  the device key is, which no copy holds today (RFC 0007).
 - Left open, each a follow-up and not a reason to wait: whether a contest window, should one be
   designed, is to decide between two rotations of the same standing; whether a drive should
   name, and `identity rotate` write over, the last event before any authority was added after
