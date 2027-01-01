@@ -154,17 +154,26 @@ A move from one storage to another carries what recovery needs before it carries
 Before anything of the drive is copied, the device reads the identity's log and the sealed
 copies recovery needs as the storage left serves them, and sets them beside its own. Of the two
 logs one must be the beginning of the other, and the device hands the new storage the longer,
-which that storage checks for itself, event by event, as it checks any log. With it the device
-hands every sealed copy that it or the storage left holds and the log still answers a claim for,
-each sealed as it is. It then reads them back and goes on only where the new storage serves that
-log, and each of those copies byte for byte as one of the two held it. The device holds no
-words: it compares sealed bytes and opens nothing. The move is refused, with nothing of the
-drive moved and nothing retired, where the two logs are not one the beginning of the other,
-where the new storage holds a log longer than both, and where it does not serve back what it was
-handed; the person is told that the drive is kept where it was. A move cut off and run again
-makes the same check before the storage left lets go. So the storage left retires nothing until
-the new one serves every sealed copy that the device and the storage left held. The storage left
-is not left by the move: it keeps the log and its copies, above, until its person leaves it.
+which that storage checks for itself, event by event, as it checks any log. A sealed copy
+carries the event of the log it was made at and the identity's signature over that event, the
+words the copy is filed under and the copy as sealed (RFC 0010), so whoever holds the log checks
+a copy against it and opens nothing. With the log the device hands its own sealed copies and
+those the storage left holds that it has checked against the log, of each only what the log
+still answers a claim for, and each sealed as it is. For a set of words a storage keeps a copy
+its person's identity signed over one it cannot check, and otherwise the one it had. The device
+then reads them back and goes on only where the new storage serves that log, and each of those
+copies byte for byte as one of the two held it. The device holds no words: it compares sealed
+bytes and opens nothing. The move is refused, with nothing of the drive moved and nothing
+retired, where the two logs are not one the beginning of the other, where the new storage holds
+a log longer than both, where the only copy for a set of words is one the device cannot check,
+where a copy filed under no words is one it cannot check and the device holds no copy of its
+own, and where the new storage does not serve back what it was handed; the person is told that
+the drive is kept where it was. A move cut off and run again makes the same check before the
+storage left lets go. So the storage left retires nothing until the new one serves every sealed
+copy that the device held or checked. A copy made before this carries no signature, and the
+device that made it and holds the identity signs it when it next hands its copies to a storage.
+One a device took from a storage with no signature it hands on as it came. The storage left is
+not left by the move: it keeps the log and its copies, above, until its person leaves it.
 A move from a storage to one device's own keeping leaves every other
 device what it holds, changes it had not sent included: each shows the drive as kept nowhere it
 reaches, and lets go of what it holds only on its person's word. The move says before it runs that
@@ -416,8 +425,9 @@ drive a storage keeps and in the person's store on the device for a drive of the
   messaging is built on this model.
 - Left open: whether every device of a person's holds the sealed copy recovery needs. In the
   reference the device the words were made on holds one and a device that joined holds none, so
-  a move run from a device that joined carries the copies the storage left serves. Where neither
-  the device nor the storage left holds a copy there is none to carry, and the move goes on.
+  a move run from a device that joined carries the copies the storage left serves that it has
+  checked. Where neither the device nor the storage left holds a copy there is none to carry,
+  and the move goes on.
 - Left open, for the move of a device's own drive to a storage: whether the drive keeps there
   the keys made from its id, or is sealed again under the person's as it goes. Where it keeps
   them, every device that opens it makes them from the id, so the id goes with the drive sealed
