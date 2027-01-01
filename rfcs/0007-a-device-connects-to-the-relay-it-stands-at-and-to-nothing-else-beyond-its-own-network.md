@@ -2207,14 +2207,15 @@ it does anywhere, and sends one who is not admitted nothing but the ask for its 
   the path. What a router lets in stays its person's to say.
 - *Not built.* The reference makes and keeps a host by these rules on Windows and on Linux. It does
   not yet enrol a host with no relay to meet at, by a carried code or as RFC 0005 has it for one a
-  device started on its own machine; nor keep a host on a Mac, have a device ask its home network
-  where its host is, or keep a host up while Kotton is closed.
+  device started on its own machine; nor keep a host on a Mac, or keep a host up while Kotton is
+  closed.
 
 **A device asks the network it is on where its host is, and a host answers only an ask made for
 a key it admits.** Two askers have a host at home and no address for it that answers: a device
 whose host no longer answers at the address the device holds, and a machine that holds a
-person's recovery words and nothing else of theirs. Each may ask the network it is on, once
-and for less than a minute, and a host that is up there, above, answers it. No host announces
+person's recovery words and nothing else of theirs. Each may ask the network it is on, for less
+than a minute at each ask and no oftener than is said below, and a host that is up there, above,
+answers it. No host announces
 itself, on any network: a host puts up no beacon, asks the network for nothing, and sends
 nothing to anyone but the maker of an ask it recognises.
 
@@ -2223,7 +2224,9 @@ which carries a name of 16 bytes written as 32 hexadecimal digits, the address t
 on that network, and a port at which the asker listens for answers to this ask and for nothing
 else. The host name the announcement must carry is the beacon's name again, and it carries
 nothing more. That is the form a door on a local network is announced in, which this page does
-not yet state. The first 8 bytes of the name are random and drawn for this ask. The last 8 are
+not yet state. A beacon is announced on the one interface that holds the address it carries, as
+a device's own door is, and on no other. The first 8 bytes of the name are random and drawn for
+this ask. The last 8 are
 its knock: the first 8 of the 24 bytes HKDF-SHA256 yields with those 8 random bytes as its salt.
 The info is a label and then the hour, which is the count of whole hours since the start of 1970
 in UTC by the maker's clock, as 8 bytes, most significant first. The info ends with the address
@@ -2233,13 +2236,17 @@ link-local, and then the port's 2 bytes, most significant first. A device that s
 whose key it holds makes them from the exchange between the Montgomery forms of its own key and
 of that host's, under the ASCII bytes `kotton-find-device` as the label, and makes no ask where
 the exchange yields all zeros. Only that device and that host can make them. A machine that
-holds only words makes them from the 32 bytes of the key its phrase's authority shows (RFC
-0005), under the ASCII bytes `kotton-find-authority`. That key is in the identity's log, so
+holds only words makes them from the 32 bytes of the key its phrase's authority shows at its
+first rung (RFC 0005), under the ASCII bytes `kotton-find-authority`. That key is in the
+identity's log, so
 whoever holds the log can make them too, which is said below. The other 16 bytes front the
 answer.
 
 A device asks only on the network where it last reached that host, by a mark of it kept as the
-home mark is and sent nowhere, or when its person asks. It makes one ask for each host it seeks.
+home mark is and sent nowhere, or when its person asks. It makes one ask for each host it seeks
+in each unlock of its person, when a dial finds that host not answering, and the one is spent
+only where an ask was made. It makes one more where it has since missed that host on another
+network and is again on the network where it last reached it. No clock makes it ask again.
 A machine that holds words keeps no such mark and cannot tell whether the network it is on is
 its person's home, so it never asks by itself: it makes the ask only on its person's own act,
 saying that this network is their home, and otherwise makes no ask and dials the line its person
@@ -2251,35 +2258,50 @@ that took the words, and those keys are dropped when the beacon comes down; the 
 follows is made from the words as any recovery's is.
 
 A host answers on its home network and nowhere else, since it is up nowhere else. While it is up
-it hears what is announced on that link and sends no query for it. For each beacon it hears it
+it hears what is announced on that link and sends no query for it. It takes exactly one beacon
+from a packet, and only from a sender on its link: a beacon that shares its packet with another
+is not heard. For each beacon it hears it
 makes the 24 bytes, for the hour its own clock reads and no other, from each key it admits
 there: each device's key that a log it holds admits, by the exchange with its own key, and each
 key a recovery authority shows to which it would answer a claim. A beacon whose knock is none of
 these is no ask of its people's, and the host sends nothing to it or about it. So an ask made by
 a clock an hour off, or heard across the turn of an hour, is not answered. A host keeps each
-name it heard in an hour until that hour ends, and answers no name twice. Where a knock matches
+name it has answered in an hour until that hour ends, and answers no name twice. It weighs no
+more than a set number of beacons in a second, 32 in the reference, and one past that number is
+not weighed. Where a knock matches
 and the beacon's address is on the host's link, the host opens one connection to it, from the
 address it listens at, and each datagram of that connection begins with the other 16 bytes; the
 asker drops, unread and unanswered, a datagram that does not. On that connection the host begins
 RFC 0005's handshake as its initiator, to the key the knock was made from as the responder's.
 Its payload names no identity and no event, and carries the address and port the host listens at
-on that network. After the third message neither side sends anything, and both close. So the
+on that network and the host's own Ed25519 key: a first byte that marks an answer, the length of
+the address, which is 4 or 16, 16 bytes that are the address and then zeros, the port's 2 bytes,
+most significant first, the key's 32 bytes, and zeros to the length every third message's
+payload has, as the golden encodings hold it. The asker closes on an answer where the Montgomery
+form of that key is not the key the pattern delivered. A key and its negative share that form
+and that holder. After the third message neither side sends anything, and both close. So the
 host's key crosses sealed to the asker's key and is read by nobody else on the link.
 
 What the asker does with an answer is decided by what it already holds. A device closes on an
-answer whose initiator is not the host it seeks, by the key it holds for that host. From that
+answer whose initiator is not the host it seeks, by the key it holds for that host: it takes
+only the very key it seeks, and not that key's negative. From that
 host it takes the address, where that is an address on its own link, keeps it in place of the
 one that did not answer, and dials the host there as it always has: the answer admits nothing
 and carries nothing else. A machine that holds words holds no host's key, so it hears every
-answer until the beacon comes down. To each host that answered, at the address the answer gave
-where that is on its own link, it then opens RFC 0005's handshake under the key the answer
-delivered, held before anything else is sent, and makes its recovery claim as it would to a host
-whose line was typed. For that connection its own static key is one made for it alone, used
-once. It takes what a host serves only as RFC 0005 has it: the sealed copy its phrase opens,
+answer until the beacon comes down or it has made its claim to 16 hosts, a key and its negative
+being one host. To each host that answered, at the address the answer gave where that is on its
+own link, it then opens RFC 0005's handshake under the key the answer delivered, held before
+anything else is sent, and makes its recovery claim as it would to a host whose line was typed,
+but from the first rung of its phrase's authority alone, on one connection to each host. For
+that connection
+its own static key is one made for it alone, used once. Each claim ends within 10 seconds of its
+beginning, so one begun as the beacon comes down ends within 10 seconds of that. It takes what a
+host serves only as RFC 0005 has it: the sealed copy its phrase opens,
 under a log that commits the phrase's authority. Where one host's copy opens, that host is the
 one it keeps, by the key and the address the answer gave, as it would keep a line; its own
 device's key is first shown there, with its rotation. Where the copies of more than one open,
-its person is asked which host to keep, and none is kept unasked. A host whose answer serves
+or the ask made its claim to all 16, its person is asked which host to keep, and none is kept
+unasked. A host whose answer serves
 nothing the phrase opens is dropped, and nothing of it is kept. The find shows a host no further
 than a line does: the words decide what is taken, and any host that serves what they open is a
 host that keeps that person's copy.
@@ -2317,9 +2339,10 @@ The host is shown what it is shown at any dial, and that an ask was made.
   host but a key the log holds, which is the limit above.
 - *What is left out.* A host that answers beyond its link; a short address typed with no key,
   on the home network or off it; a host found by a name. Each waits for its own page.
-- *Not built.* None of it. The reference makes no ask, and its hosts hear no beacon and answer
-  none. Its doors on a local network are looked for with a query, which a host here does not
-  send, and a recovery there makes its claim under the device's own key.
+- *Not built.* The reference's hosts answer, its device that is set up asks, and its recovery
+  asks where its person says they are at home. It does not yet read on a Mac which network the
+  Mac is on, so a Mac makes no ask; nor have a device ask when its person asks, have `recover`
+  at a terminal ask (RFC 0003), or ask or answer at an address of 16 bytes.
 
 **What the person is told, and what they can do.** A person is told, at enrolling, which of the
 roles each host they use plays for them, and `status` names each: the relays they stand at, the

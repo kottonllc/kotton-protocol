@@ -1143,7 +1143,9 @@ is, and has a host at home answer by this handshake. The host opens the connecti
 the initiator, and the responder's key is the one the ask was made for: a device's key that a
 log the host holds admits, or the key a recovery authority shows, in its Montgomery form, which
 the host holds from the event that commits it. The pattern is not changed. The host's payload
-names no identity and no event and carries the address the host listens at. The responder
+names no identity and no event and carries the address the host listens at and the host's own
+Ed25519 key, which the responder takes only where its Montgomery form is the key the pattern
+delivered. The responder
 sends no frame after the third message: it asks for no events and states no versions, and both
 sides close. The pattern delivers the host's key to the holder of the responder's key and to no
 one else, and shows the host that the asker holds the key the ask was made for. Nothing is
@@ -1156,8 +1158,8 @@ phrase opened.
 
 - *Why.* The pattern keeps its initiator's key from everyone but the responder it named. At
   home the side whose key must not be shown to a stranger is the host, so the host begins.
-- *Not built.* The reference's hosts begin no handshake, and its recovery presents the device's
-  own key at every dial.
+- *Not built.* The reference does not yet read on a Mac which network the Mac is on, so a Mac
+  makes no ask (RFC 0007).
 
 **Who stands at a door and is in no log.** The operator of a mailbox or of a storage acts for no
 identity. Its payload names none, in the place the identity would be, and the mailbox or the
