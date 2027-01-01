@@ -149,7 +149,17 @@ run from a device that holds the whole of the drive: to a storage, which then ke
 any drive, and every device of the person's then sees it; from one storage to another; or from a
 storage, to that device's own keeping or to a device-only folder. The keeper left lets go only once
 the new one holds all of it: a tree at a storage is retired then, and a device that was the keeper
-may then be set to on demand. A move from a storage to one device's own keeping leaves every other
+may then be set to on demand.
+A move from one storage to another carries what recovery needs before it carries the drive.
+Before anything of the drive is copied, the device hands the new storage the identity's log and
+the sealed copy recovery needs: the copy it holds, or where it holds none, the one the storage
+left serves it, sealed as it is. It then reads both back from the new storage and goes on only
+where they come back the same, byte for byte. Where they do not, nothing of the drive is moved,
+nothing is retired, and the person is told that the drive is kept where it was. So through every
+step of such a move at least one storage holds the whole of the drive and a copy that words made
+before the move open. The storage left is not left by the move: it keeps the log and the copy,
+above, and its person's host records (RFC 0007), until its person leaves it.
+A move from a storage to one device's own keeping leaves every other
 device what it holds, changes it had not sent included: each shows the drive as kept nowhere it
 reaches, and lets go of what it holds only on its person's word. The move says before it runs that
 changes other devices have not sent are not in it. The drive keeps its id and its name. The storage
@@ -357,7 +367,8 @@ drive a storage keeps and in the person's store on the device for a drive of the
   none does, and losing the one storage a drive lives on loses it unless a device keeps it
   whole. A device's own drive is one copy, and a copy of anything in it elsewhere is one its
   person made. How a device that keeps a drive whole places it on a storage when the drive's
-  storage is gone is a later verb, left open.
+  storage is gone is a later verb, left open. That a storage is gone is its person's word, said
+  of that one storage by its key: no device concludes it from a storage that does not answer.
 - A storage learns how many drives a tenant keeps there and the size of each, which it sees
   already, and never their names or their ids. Of a device's own drive a storage, a mailbox and
   a relay learn nothing: not that it exists, how many a device has, a size or a time, and a
@@ -398,6 +409,9 @@ drive a storage keeps and in the person's store on the device for a drive of the
   drive kept at a storage for recovery alone, which no other device reads; a drive two people
   hold as one (RFC 0003); and where a person's contacts are kept, which is settled before
   messaging is built on this model.
+- Left open: whether every device of a person's holds the sealed copy recovery needs. In the
+  reference the device the words were made on holds one and a device that joined holds none, so
+  a move run from a device that joined carries the copy the storage left serves.
 - Left open, for the move of a device's own drive to a storage: whether the drive keeps there
   the keys made from its id, or is sealed again under the person's as it goes. Where it keeps
   them, every device that opens it makes them from the id, so the id goes with the drive sealed
@@ -407,7 +421,9 @@ drive a storage keeps and in the person's store on the device for a drive of the
   one device's own keeping; the asking when a drive first shows; that a drive a device has not
   answered for is given to no app; the taking back of an answer, and a verb for it at a terminal,
   which follows the first release (RFC 0003); the reseal of one of two trees that carry `first`; a
-  device-only folder; and the transfer. The reference makes one drive a storage keeps, `personal`,
+  device-only folder; the host records a storage keeps, and the record a device follows a
+  storage by (RFC 0007); and the transfer.
+  The reference makes one drive a storage keeps, `personal`,
   at the first storage enrolled, and a device paired later starts with that drive on demand.
 - The direct transfer is the first nearby-device verb. Two devices on one network sharing a
   fetch, or working together with no drive reachable, are later verbs on the same layers, each
@@ -450,4 +466,5 @@ drive a storage keeps and in the person's store on the device for a drive of the
   for no drive, which drives every device sees,
   and that a storage keeps the recovery copy until it is left. RFC 0007: no note is sent for a
   drive of a device's own, where a person's contacts are kept is named as open here, and a move
-  of a drive does not move the recovery copy.
+  of a drive from one storage to another carries the recovery copy to the new one first, and
+  the storage left keeps its own.

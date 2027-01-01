@@ -38,8 +38,10 @@ sees the address a device connects from. The path is RFC 0007's.
 pattern (revision 34), `Noise_XK_25519_ChaChaPoly_SHA256`. The side that opens the connection is
 the initiator. A side's static key is the Montgomery form of its Ed25519 key, the form a pair
 handle is already derived from, or at a contact's door the key the pair derives for the hour.
-The initiator holds the responder's key before it begins, from enrolment for a drive, or from
-the line printed beside a recovery phrase where it holds no more than the phrase, from pairing
+The initiator holds the responder's key before it begins, from enrolment for a drive, from a
+host record for a drive's storage that another of its person's devices enrolled (RFC 0007), or
+from the storage's line, which its person gives, where it holds no more than the phrase, from
+pairing
 or the identity's log for a device, and from the pair's own derivation for a contact's door, and
 the pattern never sends it. A host that answers an ask on its home network begins one too, to a
 key it admits, below.
@@ -1109,8 +1111,9 @@ keeps from a device is the key to ask that device hands it for itself, which is 
 admits to one channel, which says whether something waits and closes, below.
 
 A responder is checked by what the initiator already holds for it. A drive is the key the device
-enrolled its storage under, or the key on the line printed beside a recovery phrase, which is
-the storage's. A mailbox is the key the device enrolled it under, or, for a device that
+enrolled its storage under, the key of the line in a host record it took (RFC 0007), or the key
+on the line that a person who holds only a recovery phrase gives, which is the storage's.
+A mailbox is the key the device enrolled it under, or, for a device that
 recovers, the key on the mailbox's line in what it recovers. Another of the person's devices is
 a key among the devices their log names. A contact's door is the key the pair derives for the
 hour, below.
@@ -1233,7 +1236,8 @@ one build answers there.
 **Recovery keeps its door, and the door opens less.** A device that holds only a recovery
 authority, the phrase or a guardian's, is not among the identity's devices, and cannot write the
 rotation that makes it one without the event its rotation is to extend and the sealed copy a
-drive keeps. It holds the drive's key, from the line printed beside the phrase, and it does not
+drive keeps. It holds the drive's key, from the storage's line, which its person gives, or from
+the answer of a host at home (RFC 0007), and it does not
 hold the identity, which no phrase derives. So its payload names no identity and no event, the
 drive's first frame asks for its events as it asks any initiator a log does not admit, and the
 device answers with an answer of kind 2, which carries a claim in place of events: the kind of
