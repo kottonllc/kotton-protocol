@@ -64,10 +64,8 @@ added by a pull request to this page; after it, by an RFC that says so.
 | `kotton-app-v1` | the 32-byte BLAKE3 of the app's manifest in canonical form, then the 32-byte BLAKE3 of its code | the app's publisher | a device that installs or runs the app |
 | `kotton-kdeviced-auth-v2` | the 32-byte challenge, then the person's identifier, or nothing where the caller names no one | a client that logs in at the device daemon's socket | the device daemon |
 | `kotton-app-grant-v1` | the 32-byte digest of the latest event of the person's log that the signer holds (RFC 0005), then the UTF-8 bytes of the grant's envelope without its signature, which the row's vector fixes | a device of the person's, by its device key | the device the grant was made on, at the runner's host side |
-| `kotton-host-record-v1` | the 32-byte digest of the latest event of the person's log that the signer holds (RFC 0005), then the record's bytes, which the golden encodings fix (RFC 0007) | a device of the person's, by its device key | each device of the person's that reads the record |
 
-*Not built.* The device daemon's row, a host record's row, which no device signs yet, and a log
-event's row for a log in the form held today.
+*Not built.* The device daemon's row, and a log event's row for a log in the form held today.
 The log that names devices (RFC 0005) is signed under its row: the reference builds a form of
 it, refuses a signature over its bare bytes, and commits its vectors, each the covered bytes,
 the digest and a signature. No daemon writes or reads that form yet, and the form the reference

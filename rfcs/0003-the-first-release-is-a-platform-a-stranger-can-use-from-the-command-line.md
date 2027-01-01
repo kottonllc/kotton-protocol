@@ -72,12 +72,11 @@ phrase with it, RFC 0005) · `list` · `use` · `show` · `lock` · `unlock` · 
 `mailbox [--to <mailbox>]` (where what is sent to this person waits while their devices sleep,
 and moving it to another, which needs nothing from the host that is left and says until when
 that host can still answer for this person; RFC 0007) · `recovery` (show the recovery phrase, 24
-words, and ask for the words typed back; with the words it prints nothing else to write down,
-and no storage's line, so what a person writes down is written once and no change of storage
-changes it; where no storage keeps the recovery copy, which may be one kept for that
-copy alone, it says that the words then recover nothing of the person's things and still count
-as a signer once saved; a storage's line is kept apart from the words, in a host file, RFC
-0007; until they are and
+words, and ask for the words typed back; with the words it prints the line of each storage that
+keeps the recovery copy, which may be one kept for that copy alone, and where none keeps it, no
+line, saying that the words then recover nothing of the person's things and still count as a
+signer once saved; when a storage that keeps the copy is left, the
+person is told that the line beside their words is no longer the one to keep; until they are and
 they match, the device keeps the words sealed and says the phrase is not yet saved, which is the
 weaker state, and from then it keeps none and never shows them again; or discard them unseen,
 for good; typing them back writes a recovery rotation, after which a change to the identity
@@ -94,7 +93,7 @@ but for one committed before the phrase it is from, which still stands against i
 holder's hands, RFC 0005) · `recover` (take an identity back on a new machine, from the words;
 the machine asks the network it is on for the person's host only where its person says that
 network is their home, and otherwise, or where no host answers, dials the line its person
-gives, typed or in a host file, RFC 0007) · `session
+gives, RFC 0007) · `session
 list|end` (the sessions the daemon holds for this identity, and ending one; follows the first
 release) · `rm` · `whoami`. `id` is the short form.
 
@@ -128,8 +127,9 @@ and is refused without; RFC 0002) · `rename <drive> <name>` · `list` (where ea
 which storage, on this device alone, which it says is one copy, or on which of this person's
 devices, its size, which devices pin it whole) · `show` · `move <drive> --to <storage>` (under
 the same key; from one storage to another the log and every sealed recovery copy go first and
-are read back, RFC 0002; every device follows; the tree at the storage left is removed there by
-the rule
+are read back, and the storage left keeps its own, so nothing kept beside the recovery words
+changes, RFC 0002; every device follows; the tree at the storage left is removed there by the
+rule
 RFC 0007 gives a storage, which at counts of two asks a second device or the phrase and at
 counts of one holds it for 72 hours more) · `move <drive> --here` (to this device's own keeping,
 from a device that holds the whole of it; no other device sees it afterwards) · `move <drive>
@@ -139,10 +139,7 @@ gives up, names the device that keeps it whole, and is refused where none does; 
 (accept what a host's invite holds: its storage as a place for drives, or with `--recovery-only`
 for the recovery copy and no drive, its mailbox as where what is sent to this person waits, or
 both, saying which before it is so, and saying where a host's invite says it rents its disks; it
-asks nothing else; the line may be given in a host file, and the line of a storage this device
-already holds, by its key, enrols nothing and gives that storage its new address, RFC 0007) · a
-verb that writes a storage's host file (RFC 0007 says what the file holds, and its name is not
-given here). A folder inside a drive is kept where its drive is kept: a verb that would
+asks nothing else). A folder inside a drive is kept where its drive is kept: a verb that would
 set it otherwise is refused and names the drive.
 
 **What this device holds.** `pin default whole|on-demand` (how this device holds a drive it has

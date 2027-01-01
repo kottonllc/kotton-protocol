@@ -1026,13 +1026,11 @@ off it. Pairing by invitation onto one relay stays, for people who mean to share
 for a person (RFC 0005). Whatever is signed for one outside their log is signed by one of their
 devices, by its own key, in the form RFC 0005 gives a signature outside the log, and is checked
 by the log as an event's is. What is signed so: the record a person sends at a contact's
-pairing; a reach note; a host record, below; a grant handed to another person; the sealed
-recovery copy a storage
+pairing; a reach note; a grant handed to another person; the sealed recovery copy a storage
 keeps, when it is replaced; and the act that asks a storage to remove, with its cancel, below.
 Each is an everyday act, which one device makes alone whatever the counts in the log say, but
 for the one this page holds to the counts, the act that asks a storage to remove. So enrolling a
-mailbox or a storage, moving the mailbox and signing a reach note or a host record are each one
-device's: a
+mailbox or a storage, moving the mailbox and signing a reach note are each one device's: a
 person leaves a host from whichever device they have in hand, and a note one device signed is
 put right by a later note from another. Replacing the sealed recovery copy is one device's too,
 as RFC 0005 has it. A message, a channel copy, a share, an acknowledgement and an answer that
@@ -1061,7 +1059,7 @@ which RFC 0005 concedes for the log's first form.
   first release has no verb by which an app is handed a grant (RFC 0003), and a page that adds
   one says who checks it.
 - *Not built.* All of it. In the reference each of these is signed under one key that stands for
-  the identity, but a host record, which it does not make.
+  the identity.
 
 **A reach note is one device's word, is made for one contact, and names no device.** A reach
 note is what a person tells one contact of where they are reached and what to seal to. It holds
@@ -1417,9 +1415,7 @@ line and nothing of a drive, and a storage is handed no mailbox's line, no label
 and no relay of its tenant's. A device learns its person's mailbox as it learns where their
 drives are kept: from another of the person's devices when it joins them, and, where it recovers
 from a phrase, from what it recovers, in which the mailbox's line is kept sealed with the
-person's own things, so a storage that keeps it cannot open it. A storage enrolled after a
-device joined, and one whose address has changed, the device learns from a host record, below.
-A person who keeps no storage
+person's own things, so a storage that keeps it cannot open it. A person who keeps no storage
 has no sealed copy anywhere, and so nothing a phrase recovers from (RFC 0005), unless they enrol
 a storage for the recovery copy alone (RFC 0002): a new device of theirs learns the mailbox from
 another of their devices, and where none is left and no copy is kept the person enrols a mailbox
@@ -1466,113 +1462,6 @@ left behind by it.
   is told so at the move, with the hour it ends, and `status` says it until then.
 - *Not built.* The two roles. The reference has one program, `kvaultd`, that plays both under
   one key and one line.
-
-**A host record is one device's word for where a storage of its person's is reached, and names
-no drive.** A host record is what a person's devices tell each other of one storage: that the
-storage under this key is one of their person's, and where it is reached. It holds two things: a
-number, eight bytes, most significant first, kept for that storage's key alone and raised with
-each record made for that key; and the storage's line, as a line is written, which holds the
-storage's key, its own addresses where it gives any and the relay it stands at. It names no
-drive, no device and nothing a person named: which drives a storage keeps stays what its listing
-says, by each drive's id (RFC 0002), and the one key of a device that a record shows is its
-signer's, beside the signature. It carries no hour, so no clock ends one: a record stands until
-a later one for the same key. A person has one record for each storage they have, any number,
-each under that storage's key, and nothing in a record or in how one is kept says that a storage
-is the only one or the first.
-
-A record is signed by one device of the person's, in the form RFC 0005 gives a signature outside
-the log: the message is the tag `kotton-host-record-v1` (RFC 0010), a zero byte, the digest of
-the latest event of the log that device holds, and the record's bytes, which the golden
-encodings fix. A device writes one when it enrols a storage, when it moves a drive to one, and
-when its person gives it a line that names, by its key, a storage the device already holds, at
-another address.
-
-A device takes a record whose signature it takes by RFC 0005's rule under its own person's log:
-so one signed under another log, by a key the log does not admit, or made under a root the
-device's copy of the log has seen replaced, a withdrawn device's among them, is not taken. Of
-the records it has taken for one key it holds one: the one made under the later set, as a reach
-note's set is read, above; of two made under one set the one with the higher number; and where
-the numbers are equal, the one whose signed message has the lower SHA-256, as bytes; a record
-that does not stand over the one held changes nothing. A record whose line is no line is refused
-whole. Taking a record does one of two things. Where the device holds no storage under that key,
-it adds the storage, as one that another of its person's devices enrolled: it holds the key and
-the line, the storage admits it by the log (RFC 0005), and no code is carried and nothing is
-asked of its person. Where it holds a storage under that key, it keeps the record's line in
-place of the one it held and dials the storage there. It does nothing else. A record moves no
-drive, removes no storage and changes no setting: a storage added by one is reached through the
-relay the device stands at until its person sets that device otherwise, above. A record a device
-took stays taken. When an event gives the log another signers' root, a device that still stands
-writes again, under that root and with its number as it was, each record it holds that it signed
-itself or took from a device that still stands, so that a device which first reads one
-afterwards can take it. A record whose signer that event withdrew is written again by no device.
-
-A record is kept in three places. It is kept with what is the system's own, sealed under the
-person's key, where every device of theirs reads it (RFC 0002). It is kept at every storage the
-person has, one enrolled for the recovery copy alone among them: the records a device holds, one
-for each storage, sealed together as one set under the person's key and padded as the golden
-encodings fix, which the storage keeps beside the log and the recovery copy, hands to a device
-it admits by the log, and replaces whole when such a device hands it another. And it is kept in
-a host file, below. A device that writes a record hands the set to each storage it reaches, and
-a device that finds a storage's set without a record it holds hands that storage the set at its
-next pass; it reads a storage's set when it reads that storage's listing, and takes each record
-in it by the rule above and not by where it was kept. A storage a drive was moved away from is
-not left by the move (RFC 0002) and keeps the set as it keeps the log, so a device that was off
-while a drive moved finds at the storage it knew where the storage that now keeps the drive is.
-The storage lets go of the set when its person leaves it, by the rule it removes anything by,
-below.
-
-A storage that keeps a set holds bytes it cannot open. The set is sealed again for each storage,
-so no two storages hold the same bytes for one person. A storage is shown that a set was handed
-to it, by which of its tenant's devices and when, and its length, which bounds how many storages
-the set names and says no more. It is shown nothing the set holds: no key, no address, no line
-of another storage, nothing of a drive, and not what changed. It reads nothing from the set,
-looks nothing up by it and hands it to no one but a device it admits by that tenant's log: a
-recovery claim is answered with the log and the recovery copy, as RFC 0005 has it, and no set. A
-mailbox is handed no set and no record.
-
-- *Why a record and not the storage's word.* Where a storage is reached is said by its line,
-  which is its operator's word. That a storage is a person's own is that person's to say, so a
-  device of theirs signs it and their log checks it, and no host and no third party is asked.
-- *Changeable with a new version.* What a record holds beside the line, by its next tag (RFC
-  0010); how a set is sealed and padded; how often a set is handed.
-- *Chosen here.* That a record is for one storage, by its key, and names no drive; that it has
-  no hour; that it is kept at every storage a person has and not only at one a drive left; and
-  that the set is one sealed thing and not a record each.
-- *What is left out.* Whether a machine that recovers takes a record made under a root its own
-  rotation replaced. By RFC 0005's rule it does not, and it then learns a storage it holds no
-  line for from another of its person's devices or from a line its person gives. Left open with
-  it, and no rule: whether, after a recovery, which sets the devices anew, a recovered machine
-  may show the lines of a set it opened and take one on its person's word. And what becomes of a
-  record when its person leaves the storage it names: until that is said, a device may take a
-  record for a storage left elsewhere.
-- *Not built.* All of it. In the reference a device learns a storage that another enrolled from
-  a record of the person's own that is not signed and holds no address, is handed addresses at
-  its join alone, and takes a new address for a storage it holds, by its key, only from the
-  answer of a host at home, below.
-
-**A host file is a storage's line, and beside it that storage's record, sealed.** A host file is
-what a person keeps of where a storage of theirs is reached. It is text, in a file named
-`<name>.kotton-host` where the name is the person's to give, and it holds two things: the
-storage's line, in the clear, as a line is written; and, where a device of the person's wrote
-the file, that storage's host record, sealed under the person's key. How the two are set apart
-is the golden encodings'. The line admits to nothing: what answers at it is the storage, under
-its own key, which admits a device by the log and answers a recovery claim as RFC 0005 has it. A
-machine that holds only words reads the line and makes its claim there. A device of the person's
-opens the record and takes it by the rule above, with no code and no digits. A file whose sealed
-part does not open, or holds a record for another key than its line's, is read as its line
-alone. An invite may be kept in a file of the same ending; it says in its first word that it is
-an invite, as an invite does, and holds no record. Whoever holds a host file holds what its line
-says, that storage's key and where it is reached, and is shown no person, no drive and no device
-by it.
-
-A person keeps a host file apart from their recovery words. The words are written once and no
-change of storage changes them (RFC 0003); a host file is written again when a storage's line
-changes or a drive moves to another storage. On the home network of a host the words are enough,
-below. Away from it, a person who holds only words needs a storage's line as well, and a host
-file is where it is kept.
-
-- *Not built.* All of it. The reference's recovery at a terminal takes a line typed or read from
-  a path its person names.
 
 **Where a storage rests what it keeps is its host's setting, and no wire names it.** A storage
 keeps its tenants' sealed trees on a disk of its host's own or with another party the host rents
@@ -2506,11 +2395,8 @@ storage keeps the recovery copy; and which device, by name, keeps each such driv
 0002). Where the storage to be left holds the only whole copy of a drive, they are told that the
 device refuses, that the move is offered first, and what an override takes and will destroy; and
 at counts of one, that nothing is removed for 72 hours and that any of their devices can cancel
-until then. Where the storage left kept the recovery copy, they are told which storage keeps
-it now, or that none does, and that their words are as they were (RFC 0003). Where a drive has
-moved to another storage they are told once, where the move is done, that a host file for that
-storage is theirs to save, apart from their words. A device that adds or re-addresses a storage
-by a host record tells its person so once, naming the storage and the device that signed.
+until then. Where the storage left kept the recovery copy, they are told that the
+line beside their words is no longer the one to keep, and which is, or that none is (RFC 0003).
 At pairing, where an hour already handed has no spare place left for the new contact, each of
 the two is told by their own device that what the contact sends while every device of the
 person's is off will wait with the contact, and until when. A member of a channel who was never
@@ -2546,7 +2432,7 @@ surface: does what is held there compose into a record, and whose would it be?
 | A contact's relay; each relay a contact stands at | the address of each relay that carried for the sender, which is every relay the sender stands at, within one hour's labels; the two labels for their hour, when and how much; the address the door's holder connects from | those relays' addresses, and that they are one set: they arrive together, within one hour's labels | the sender's set of relays, seen together each hour. Where every relay in it carries many, a crowd; where any one of them carries that person alone, or no one else stands at the same set, that person, the same at every relay their contacts stand at. Nothing of where a device is |
 | A contact's mailbox | at a door it holds, the key made for that door and hour, and sealed bytes | the sealed bytes, until a device of its tenant's takes them | nothing; it is handed no address of the sender or of any relay of the sender's, and nothing it holds for the sender, where the sender is its tenant too, equals or makes what it holds for the contact, until a message passes |
 | The person's own mailbox | who, by the log; a key to ask for each device of each tenant; for each hour a set of doors at the ladder's count; an ask from each device of a tenant's each time it comes to stand and once an hour while it stands, and in it the value its label is made from; each carry, and how much; at which door of which hour something arrived, when and how much; when it knocks, whether a device stood; where it stands at a relay its tenant does not, the line of each relay the tenant's device stands at and the key that opens there | the log; when each device asked; when something arrived and when it was taken; the tenant's relays, where handed | no address: it is handed no device's. Not how many people its tenant knows, not one contact from hour to hour, nothing of an unlock in which nothing was carried, and nothing of a drive or of where one is kept. When each device came on and, within the hour, when it went off (the row for a host). Which relay its tenant stands at, where the two hosts differ. Where two tenants share a device, that they do (concession 9) |
-| The person's own storage | who, by the log; a door for each device of each tenant; each carry, and how much; how many trees it keeps and the size of each; a listing read at each unlock of a tenant's and each time a device comes to stand inside one; a sealed set of host records, each time a device hands it another, and its length; from a device that holds a channel open to it, which is one that connects to it itself, that the device is connected for as long as its person is unlocked, and its address for that time | the log; the sealed trees; the sealed set, which it cannot open, and when it was replaced; when its tenant's bytes moved and when they unlocked; where a channel is held, when each unlock on that device began and ended, to the second, and the address | no address, and no relay of its tenant's, but from a device that connects to it itself. Nothing of what arrives for them, of when a device is on, of their contacts or of where their mailbox or another storage of theirs is. How much they keep, when it moves and when they unlock (the row for a host); where a channel is held, when they sat at that device, for how long and from where, which is the person's own at a host they keep and that keeper's at one they do not (concession 11). Where its host rents its disks, the party it rents from holds the sealed trees and when they moved, and not whose they are |
+| The person's own storage | who, by the log; a door for each device of each tenant; each carry, and how much; how many trees it keeps and the size of each; a listing read at each unlock of a tenant's and each time a device comes to stand inside one; from a device that holds a channel open to it, which is one that connects to it itself, that the device is connected for as long as its person is unlocked, and its address for that time | the log; the sealed trees; when its tenant's bytes moved and when they unlocked; where a channel is held, when each unlock on that device began and ended, to the second, and the address | no address, and no relay of its tenant's, but from a device that connects to it itself. Nothing of what arrives for them, of when a device is on, of their contacts or of where their mailbox is. How much they keep, when it moves and when they unlock (the row for a host); where a channel is held, when they sat at that device, for how long and from where, which is the person's own at a host they keep and that keeper's at one they do not (concession 11). Where its host rents its disks, the party it rents from holds the sealed trees and when they moved, and not whose they are |
 | The relay a mailbox or a storage stands at | every byte to and from it, by label and hour; the address of each relay that carries to it | those relays' addresses; that program's endpoint | a node of a mailbox's or a storage's shape beside the relays that reach it; its key, where the relay holds its line; not a person, unless one landlord runs that program too |
 | One who holds the line of a mailbox or a storage and stands at the relay it stands at | when a first knock is made there | that program's key | that mailbox or storage; no person and no address |
 | One landlord running a relay a person stands at and their mailbox | the second row and the person's own mailbox's, joined by the label the device waits under to be woken, for as long as that stand lasts, and at each ask and each carry by the door the mailbox stands under and the value of the circuit; no other value the mailbox holds is among what the relay is shown. Where it keeps their storage too, that row beside these, by who the tenant is | the identity, the address the device connects from, and the relays it reaches | who the person is beside the address their device connects from, which relays they reach and are reached from, and when (concession 8) |
@@ -3036,10 +2922,7 @@ reached when this page was written, the entry says so and asserts nothing.
   the byte by which a line says that it is a mailbox's or a storage's, and a host's one line
   that holds three; the bit by which an invite and a listing say that a host rents its disks;
   the request to be told and its two answers, changed and not changed;
-  and a person's own door for an hour, its label and the key it admits. They carry a host record
-  with what its signature is made over, one with a lower number and one made under a root since
-  replaced, each not taken, a sealed set, and a host file with its record and without. Owed, in
-  a change of its
+  and a person's own door for an hour, its label and the key it admits. Owed, in a change of its
   own: the threat model's passage on an unlocked device says what such a device can ask of a
   storage at each count, and what ends it. In this pull request: the threat model's rows for a
   mailbox's host and a storage's, a relay's operator, one landlord running both, a contact and
@@ -3102,8 +2985,7 @@ reached when this page was written, the entry says so and asserts nothing.
   at each answer, a pass on changed, the channel closed at lock, and the setting that holds
   none; a storage that answers that request late, within 240 seconds, to the tenant's own
   admitted devices and within the counts its operator set; what a host says of its disks told at
-  `drive enrol` and in `status`; a host record signed, kept and taken, the set a storage keeps
-  sealed, and the host file; the warning before the last drive leaves a storage, and the
+  `drive enrol` and in `status`; the warning before the last drive leaves a storage, and the
   refusal to leave one that holds the only whole copy of a drive, with its override; the relays
   a device stands at handed to a mailbox that stands elsewhere; nothing unsent handed to a
   mailbox or a storage, and a message no device has handed on shown as waiting; what the person
