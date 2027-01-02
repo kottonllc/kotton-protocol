@@ -1416,9 +1416,10 @@ and no relay of its tenant's. A device learns its person's mailbox as it learns 
 drives are kept: from another of the person's devices when it joins them, and, where it recovers
 from a phrase, from what it recovers, in which the mailbox's line is kept sealed with the
 person's own things, so a storage that keeps it cannot open it. A person who keeps no storage
-has no sealed copy anywhere, and so nothing a phrase recovers from (RFC 0005), unless they enrol
-a storage for the recovery copy alone (RFC 0002): a new device of theirs learns the mailbox from
-another of their devices, and where none is left and no copy is kept the person enrols a mailbox
+has a sealed copy on their devices and nowhere else, so a phrase recovers nothing on a new
+device (RFC 0005), unless they enrol a storage for the recovery copy alone (RFC 0002): a new
+device of theirs learns the mailbox from another of their devices, and where none is left and no
+copy is kept the person enrols a mailbox
 again. Each of the two admits a device by the identity's log, as RFC 0005 has it, so each holds
 what a holder of the log holds: the identity's identifier, each device's key, the counts, the
 form and the key each recovery authority shows. The two hold no other value in common. Where a
@@ -2390,9 +2391,10 @@ with its sender; `status` says it until that hour. Where their mailbox and their
 two hosts, that the mailbox's host is told which relay they stand at so that it can knock there.
 Before the last drive leaves a storage, before a drive is set device-only and before a storage
 is left, what ends with it: that the devices then hold the only copies and meet only while two
-of them are on, unlocked and on one network; that a phrase then recovers nothing, where no
-storage keeps the recovery copy; and which device, by name, keeps each such drive whole (RFC
-0002). Where the storage to be left holds the only whole copy of a drive, they are told that the
+of them are on, unlocked and on one network; that a phrase then recovers nothing on a new
+device, where no storage keeps the recovery copy; and which device, by name, keeps each such
+drive whole (RFC 0002). Where the storage to be left holds the only whole copy of a drive, they
+are told that the
 device refuses, that the move is offered first, and what an override takes and will destroy; and
 at counts of one, that nothing is removed for 72 hours and that any of their devices can cancel
 until then. Where the storage left kept the recovery copy, they are told that the

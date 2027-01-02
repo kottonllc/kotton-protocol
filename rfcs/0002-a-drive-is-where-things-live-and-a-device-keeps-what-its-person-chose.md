@@ -429,11 +429,27 @@ drive a storage keeps and in the person's store on the device for a drive of the
   drive kept at a storage for recovery alone, which no other device reads; a drive two people
   hold as one (RFC 0003); and where a person's contacts are kept, which is settled before
   messaging is built on this model.
-- Left open: whether every device of a person's holds the sealed copy recovery needs. In the
-  reference the device the words were made on holds one and a device that joined holds none, so
-  a move run from a device that joined carries the copies the storage left serves that it has
-  checked. Where neither the device nor the storage left holds a copy there is none to carry,
-  and the move goes on.
+- Every device of a person's holds the sealed copies recovery needs, and it is not a setting. A
+  device that joins is handed them with the log by the device that admits it (RFC 0005). At each
+  pass a device takes from each storage it is admitted at the events of the log it lacks and the
+  copies that storage serves. When words are made or the identity rotates, the device it is done
+  on hands the log and the copies to each storage a drive of the person's is reached through and
+  to each other device of theirs that answers with their log. By each of the three a device keeps
+  by one rule, and opens nothing: it takes a copy only where its own log holds the event the copy
+  was made at and the key the log named at that event signed the copy; it puts none in place of a
+  signed copy it holds; and it drops a copy only where the copy is filed under words its log
+  answers no claim for. From a log that parts from its own it takes neither events nor copies. A
+  device that joined holds no key of the identity's: it checks a copy and signs none. A device
+  whose identity key its log shows replaced makes no words and admits no device; it stays one of
+  the person's devices, and its passes go on as before. The copy is the sealed keys and no files;
+  whoever takes a device takes it, and it opens under the words alone. A move carries the copies
+  of the device it is run from and those the storage left serves that it has checked. Where
+  neither holds a copy there is none to carry, and the move goes on.
+- Not built: a device that is off when words are made or the identity rotates is handed nothing
+  then. The device they are made on asks each other device once and goes on when it has answered
+  or the dial has given up, so making words takes as long as that; a device that was not reached
+  takes the log and the copy at its next pass, from a storage, and a person who keeps no storage
+  hands them to it by joining it again.
 - Left open, for the move of a device's own drive to a storage: whether the drive keeps there
   the keys made from its id, or is sealed again under the person's as it goes. Where it keeps
   them, every device that opens it makes them from the id, so the id goes with the drive sealed
