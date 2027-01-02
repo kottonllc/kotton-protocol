@@ -125,8 +125,12 @@ it is handed none of the person's keys and no copy of theirs stands there, its d
 what the device already held of theirs), in a copy of version 7, or 8 where it is bound to the
 device, which lists what it seals in a fixed order: the master secret, the identity key, the
 content key and the device key. A join hands the joining device no part of the identity's key,
-and no device holds a share of one. Every entry is sealed with the copy's version, its own name,
-the list and that secret's identifier as associated data, and the content key with its epoch
+and no device holds a share of one. A join that hands the data keys hands the sealed recovery
+copies with the log, each as sealed, in a member of the join's payload that is left out where
+the admitting device holds none and that a device which does not know it passes over; the
+joining device keeps those its log shows the identity signed (RFC 0002). Every entry is sealed
+with the copy's version, its own name, the list and that secret's identifier as associated data,
+and the content key with its epoch
 too, so an entry opens only in the copy it was sealed in. A copy holds the device key and that
 secret's identifier always, the master secret and the content key together or neither, and the
 identity key only beside the master secret and the content key; any other list is refused before
@@ -1274,6 +1278,12 @@ its rotation, which names its own key, and connects again as a device that holds
 drive lacks; where more than one log answered, its own is the one whose sealed copy its phrase
 opens. Once the drive holds the rotation the log admits the device, the drive sends it the rest
 of the log, and the device checks from the inception what it could not check before.
+
+A device that holds the identity's log makes the same claim at its drive before it rotates. Where
+the drive answers, one of the two logs must be the beginning of the other and the longer is rotated,
+under a sealed copy the words open, the drive's or the device's own. Where nothing answers as that
+drive, or it answers no claim for the words, the device opens the copy it holds and rotates the log
+it holds, and offers the drive the rotation when it next reaches it.
 
 A guardian's authority is one leaf under the commitment, so its claim is the same tag, and the
 exchange behind it is made by as many guardians as that key takes, while the connection is open;
