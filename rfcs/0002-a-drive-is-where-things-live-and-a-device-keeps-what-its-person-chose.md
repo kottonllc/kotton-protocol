@@ -381,8 +381,14 @@ drive a storage keeps and in the person's store on the device for a drive of the
   keep it whole beside the keeper is what the person answered on each, the telling says when
   none does, and losing the one storage a drive lives on loses it unless a device keeps it
   whole. A device's own drive is one copy, and a copy of anything in it elsewhere is one its
-  person made. How a device that keeps a drive whole places it on a storage when the drive's
-  storage is gone is a later verb, left open.
+  person made. When the storage a drive lives on is gone, which only its person can say, a device of
+  theirs that holds the identity's key places the drive on another storage: it enrols that storage,
+  hands it the log and every sealed recovery copy it holds and reads them back, only then removes
+  the storage that is gone from its person's set, and makes the drive at the other under the drive's
+  id, where its passes carry what that device holds. What only the storage that is gone held is
+  lost, and the person is told whether this device holds all of the drive, and whether recovery
+  words made earlier will still open a copy, before they say it is gone. Should that storage answer
+  again, nothing it keeps is merged.
 - A storage learns how many drives a tenant keeps there and the size of each, which it sees
   already, and never their names or their ids. Of a device's own drive a storage, a mailbox and
   a relay learn nothing: not that it exists, how many a device has, a size or a time, and a
