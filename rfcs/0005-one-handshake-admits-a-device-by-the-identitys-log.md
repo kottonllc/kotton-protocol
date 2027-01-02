@@ -126,11 +126,11 @@ what the device already held of theirs), in a copy of version 7, or 8 where it i
 device, which lists what it seals in a fixed order: the master secret, the identity key, the
 content key and the device key. A join hands the joining device no part of the identity's key,
 and no device holds a share of one. A join that hands the data keys hands the sealed recovery
-copies with the log, each as sealed, in a member of the join's payload named `recovery_bundle`,
-which is left out where the admitting device holds none and which a device that does not know it
-passes over; the joining device keeps those its log shows the identity signed (RFC 0002). Every
-entry is sealed with the copy's version, its own name, the list and that secret's identifier as
-associated data, and the content key with its epoch
+copies with the log, each as sealed, in a member of the join's payload that is left out where
+the admitting device holds none and that a device which does not know it passes over; the
+joining device keeps those its log shows the identity signed (RFC 0002). Every entry is sealed
+with the copy's version, its own name, the list and that secret's identifier as associated data,
+and the content key with its epoch
 too, so an entry opens only in the copy it was sealed in. A copy holds the device key and that
 secret's identifier always, the master secret and the content key together or neither, and the
 identity key only beside the master secret and the content key; any other list is refused before

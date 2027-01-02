@@ -440,10 +440,11 @@ drive a storage keeps and in the person's store on the device for a drive of the
   signed copy it holds; and it drops a copy only where the copy is filed under words its log
   answers no claim for. From a log that parts from its own it takes neither events nor copies. A
   device that joined holds no key of the identity's: it checks a copy and signs none. A device
-  whose identity key its log shows replaced makes no words and admits no device; it stays one of
-  the person's devices, and its passes go on as before. The copy is the sealed keys and no files;
-  whoever takes a device takes it, and it opens under the words alone. A move carries the copies
-  of the device it is run from and those the storage left serves that it has checked. Where
+  whose identity key its log shows replaced makes no words and admits no device. Where the log
+  still admits it, it stays one of the person's devices and its passes go on as before; whether a
+  recovery rotation withdraws a device is RFC 0005's to say. The copy is the sealed keys and no
+  files; whoever takes a device takes it, and it opens under the words alone. A move carries the
+  copies of the device it is run from and those the storage left serves that it has checked. Where
   neither holds a copy there is none to carry, and the move goes on.
 - Not built: a device that is off when words are made or the identity rotates is handed nothing
   then. The device they are made on asks each other device once and goes on when it has answered
